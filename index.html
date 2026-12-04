@@ -33,22 +33,23 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.45;
-      padding-bottom: 84px;
+      padding-bottom: 92px;
     }
+
+    /* Compact Sticky Header + Data Dropdown */
     header {
       position: sticky;
       top: 0;
-      z-index: 20;
+      z-index: 25;
       background: rgba(20, 16, 13, 0.92);
       backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
-      padding: 14px 16px;
+      padding: 12px 16px;
     }
     .header-inner {
       max-width: 1040px;
       margin: 0 auto;
       display: flex;
-      flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
       gap: 10px;
@@ -67,6 +68,7 @@
       place-items: center;
       font-size: 19px;
       font-weight: 700;
+      flex-shrink: 0;
     }
     .brand h1 {
       margin: 0;
@@ -76,14 +78,52 @@
     .brand small {
       display: block;
       color: var(--muted);
-      font-size: 0.75rem;
+      font-size: 0.74rem;
     }
     .header-actions {
       display: flex;
-      flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
+    .desktop-only {
+      display: inline-flex;
+    }
+    @media (max-width: 680px) {
+      .desktop-only { display: none !important; }
+    }
+
+    .data-menu-wrap {
+      position: relative;
+    }
+    .data-dropdown {
+      position: absolute;
+      right: 0;
+      top: calc(100% + 8px);
+      min-width: 195px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 6px;
+      box-shadow: 0 14px 32px rgba(0, 0, 0, 0.55);
+      display: none;
+      flex-direction: column;
+      gap: 4px;
+      z-index: 40;
+    }
+    .data-dropdown.open { display: flex; }
+    .data-dropdown button {
+      width: 100%;
+      justify-content: flex-start;
+      background: transparent;
+      border: none;
+      padding: 9px 11px;
+      border-radius: 8px;
+      font-size: 0.85rem;
+    }
+    .data-dropdown button:hover {
+      background: var(--surface-2);
+    }
+
     button, .btn {
       border: 1px solid var(--border);
       background: var(--surface-2);
@@ -111,7 +151,40 @@
       color: #fff;
     }
     button.danger { color: var(--red); }
-    #installBtn { display: none; background: rgba(76, 175, 125, 0.16); border-color: var(--green); color: #8be0b4; }
+    #installBtn {
+      display: none;
+      background: rgba(76, 175, 125, 0.16);
+      border-color: var(--green);
+      color: #8be0b4;
+    }
+
+    /* Mobile Floating Bottom Thumb Dock */
+    .mobile-dock {
+      display: none;
+    }
+    @media (max-width: 680px) {
+      .mobile-dock {
+        position: fixed;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        z-index: 30;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 10px;
+        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        background: rgba(20, 16, 13, 0.94);
+        backdrop-filter: blur(14px);
+        border-top: 1px solid var(--border);
+      }
+      .mobile-dock button {
+        justify-content: center;
+        padding: 12px 14px;
+        font-size: 0.92rem;
+        border-radius: 12px;
+      }
+    }
+
     main {
       max-width: 1040px;
       margin: 0 auto;
@@ -177,7 +250,7 @@
 
     .grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
       gap: 14px;
     }
     .card {
@@ -231,15 +304,99 @@
       border: 1px solid var(--border);
       color: var(--text);
     }
-    .badge.rest-ok { border-color: rgba(76, 175, 125, 0.45); color: #8ce0b5; }
-    .badge.rest-wait { border-color: rgba(240, 180, 41, 0.45); color: #f7cf68; }
     .meta-line {
       font-size: 0.82rem;
       color: var(--muted);
       margin-top: 8px;
     }
+
+    /* Rest-Window Progress Bar */
+    .rest-box {
+      margin-top: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 10px;
+    }
+    .rest-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.76rem;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    .rest-stage-wait { color: #f7cf68; }
+    .rest-stage-peak { color: #8ce0b5; }
+    .rest-stage-past { color: #e89b6c; }
+    .rest-track {
+      height: 6px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      position: relative;
+    }
+    .rest-fill {
+      height: 100%;
+      border-radius: 99px;
+      transition: width 0.3s ease;
+    }
+    .rest-fill.wait { background: linear-gradient(90deg, #d9823b, #f0b429); }
+    .rest-fill.peak { background: linear-gradient(90deg, #3da36e, #6be3a4); }
+    .rest-fill.past { background: linear-gradient(90deg, #c9723c, #9e5329); }
+
+    /* Flavour-Wheel Colour-Coded Tasting Note Chips */
+    .notes-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 9px;
+    }
+    .note-chip {
+      font-size: 0.76rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .flavour-citrus {
+      background: rgba(255, 196, 54, 0.14);
+      border-color: rgba(255, 196, 54, 0.38);
+      color: #ffd875;
+    }
+    .flavour-berry {
+      background: rgba(235, 87, 128, 0.15);
+      border-color: rgba(235, 87, 128, 0.4);
+      color: #ff9ab5;
+    }
+    .flavour-stone {
+      background: rgba(245, 142, 84, 0.15);
+      border-color: rgba(245, 142, 84, 0.4);
+      color: #ffb88c;
+    }
+    .flavour-floral {
+      background: rgba(183, 132, 245, 0.15);
+      border-color: rgba(183, 132, 245, 0.4);
+      color: #d8b8ff;
+    }
+    .flavour-sweet {
+      background: rgba(196, 130, 74, 0.18);
+      border-color: rgba(196, 130, 74, 0.45);
+      color: #e6b88a;
+    }
+    .flavour-spice {
+      background: rgba(88, 184, 138, 0.15);
+      border-color: rgba(88, 184, 138, 0.38);
+      color: #93e3bc;
+    }
+    .flavour-default {
+      background: var(--surface-2);
+      border-color: var(--border);
+      color: #dfd3c7;
+    }
+
     .notes {
-      font-size: 0.86rem;
+      font-size: 0.85rem;
       color: #dfd3c7;
       background: var(--surface-2);
       padding: 8px 10px;
@@ -251,7 +408,7 @@
       align-items: center;
       justify-content: space-between;
       font-size: 0.88rem;
-      margin-top: 6px;
+      margin-top: 8px;
     }
     .stars { color: var(--gold); font-weight: 700; letter-spacing: 1px; }
     .card-actions {
@@ -485,16 +642,27 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="installBtn" type="button">📲 Install App</button>
-        <button class="wrapped-btn" type="button" onclick="openWrapped()">✨ Coffee Wrapped</button>
-        <button class="primary" type="button" onclick="openAddModal()">+ Add Beans</button>
-        <button type="button" onclick="exportData()">Export</button>
-        <button type="button" onclick="document.getElementById('importFile').click()">Import</button>
-        <button type="button" onclick="toggleDemoData()">Demo Year</button>
+        <button id="installBtn" type="button">📲 Install</button>
+        <button class="wrapped-btn desktop-only" type="button" onclick="openWrapped()">✨ Coffee Wrapped</button>
+        <button class="primary desktop-only" type="button" onclick="openAddModal()">+ Add Beans</button>
+        <div class="data-menu-wrap">
+          <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)">⚙ Data ▾</button>
+          <div class="data-dropdown" id="dataDropdown">
+            <button type="button" onclick="closeDataMenu(); exportData()">📤 Export JSON Backup</button>
+            <button type="button" onclick="closeDataMenu(); document.getElementById('importFile').click()">📥 Import JSON Backup</button>
+            <button type="button" onclick="closeDataMenu(); toggleDemoData()">🗓 Demo Year / Clear</button>
+          </div>
+        </div>
         <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)" />
       </div>
     </div>
   </header>
+
+  <!-- Mobile Floating Bottom Thumb Dock -->
+  <nav class="mobile-dock" aria-label="Primary mobile actions">
+    <button class="wrapped-btn" type="button" onclick="openWrapped()">✨ Coffee Wrapped</button>
+    <button class="primary" type="button" onclick="openAddModal()">+ Add Beans</button>
+  </nav>
 
   <main>
     <section class="stats-bar" id="statsBar"></section>
@@ -565,7 +733,7 @@
             <input id="brewMethod" placeholder="e.g. V60 · 1Zpresso 6.5" />
           </div>
           <div class="full">
-            <label>Roaster Tasting Notes</label>
+            <label>Roaster Tasting Notes (comma-separated)</label>
             <input id="tastingNotes" placeholder="e.g. Bergamot, white peach, jasmine" />
           </div>
           <div class="full">
@@ -694,6 +862,17 @@
       document.getElementById('installBtn').style.display = 'none';
     });
 
+    function toggleDataMenu(e) {
+      e.stopPropagation();
+      document.getElementById('dataDropdown').classList.toggle('open');
+    }
+    function closeDataMenu() {
+      document.getElementById('dataDropdown').classList.remove('open');
+    }
+    document.addEventListener('click', (e) => {
+      if (!e.target.closest('.data-menu-wrap')) closeDataMenu();
+    });
+
     const DEMO_BEANS = [
       { id: 'b1', roaster: 'Curve Roasters', name: 'Bumba Hill', origin: 'Burundi, Kayanza', variety: 'Red Bourbon', process: 'Natural', roastDate: '2026-11-29', weight: 250, price: 14.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.8', tastingNotes: 'Blood orange, dark honey, hibiscus', comment: 'Still resting — smells wildly fruity through the valve.', status: 'active', finishedDate: '', rating: null, favourite: false },
       { id: 'b2', roaster: 'Square Mile', name: 'Worka Sakaro', origin: 'Ethiopia, Gedeb', variety: '74110 & 74112', process: 'Washed', roastDate: '2026-11-18', weight: 350, price: 16.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.4', tastingNotes: 'Jasmine, white peach, lemon verbena', comment: 'Super clean floral clarity at 95°C.', status: 'active', finishedDate: '', rating: null, favourite: true },
@@ -744,7 +923,59 @@
       if (!dateStr) return 0;
       const d = new Date(dateStr + 'T00:00:00');
       const now = new Date();
-      return Math.floor((now - d) / 86400000);
+      return Math.max(0, Math.floor((now - d) / 86400000));
+    }
+
+    function classifyFlavour(note) {
+      const n = note.toLowerCase();
+      if (/(orange|lemon|lime|grapefruit|bergamot|mandarin|citrus|yuzu|pomelo)/.test(n)) return 'flavour-citrus';
+      if (/(berry|strawberry|raspberry|blueberry|currant|cherry|grape|rhubarb|plum|fig|hibiscus|cranberry)/.test(n)) return 'flavour-berry';
+      if (/(peach|apricot|nectarine|mango|passionfruit|pineapple|apple|tropical|melon|coconut)/.test(n)) return 'flavour-stone';
+      if (/(jasmine|floral|rose|honeysuckle|lavender|blossom|verbena|violet)/.test(n)) return 'flavour-floral';
+      if (/(chocolate|cacao|caramel|sugar|honey|toffee|nougat|almond|hazelnut|pecan|marzipan|vanilla|sponge|treacle|cream)/.test(n)) return 'flavour-sweet';
+      if (/(cardamom|pistachio|cinnamon|spice|clove|ginger|herbal|tea)/.test(n)) return 'flavour-spice';
+      return 'flavour-default';
+    }
+
+    function renderNoteChips(notesStr) {
+      if (!notesStr) return '';
+      const parts = notesStr.split(',').map(s => s.trim()).filter(Boolean);
+      if (!parts.length) return '';
+      return `<div class="notes-wrap">${parts.map(p =>
+        `<span class="note-chip ${classifyFlavour(p)}">${esc(p)}</span>`
+      ).join('')}</div>`;
+    }
+
+    function renderRestBar(b) {
+      if (b.status !== 'active') return '';
+      const age = daysSince(b.roastDate);
+      const target = Math.max(1, Number(b.restDays || 14));
+      const peakEnd = Math.max(target + 28, Math.round(target * 2.8));
+
+      let stageClass = 'wait';
+      let stageLabel = `⏳ Resting · ${target - age}d to peak`;
+      let pct = Math.min(100, Math.round((age / peakEnd) * 100));
+
+      if (age >= target && age <= peakEnd) {
+        stageClass = 'peak';
+        stageLabel = `✨ Peak Window`;
+      } else if (age > peakEnd) {
+        stageClass = 'past';
+        stageLabel = `🍂 Mature / Past Peak`;
+        pct = 100;
+      }
+
+      return `
+        <div class="rest-box">
+          <div class="rest-header">
+            <span class="rest-stage-${stageClass}">${stageLabel}</span>
+            <span style="color:var(--muted)">Day ${age} (Target ${target}d+)</span>
+          </div>
+          <div class="rest-track">
+            <div class="rest-fill ${stageClass}" style="width:${pct}%"></div>
+          </div>
+        </div>
+      `;
     }
 
     function setFilter(f, btn) {
@@ -787,13 +1018,9 @@
       }
 
       grid.innerHTML = filtered.map(b => {
-        const age = daysSince(b.roastDate);
-        const restTarget = Number(b.restDays || 14);
-        const restBadge = b.status === 'active'
-          ? (age >= restTarget
-              ? `<span class="badge rest-ok">✓ ${age}d off roast (Ready)</span>`
-              : `<span class="badge rest-wait">⏳ ${age}d / ${restTarget}d rest</span>`)
-          : `<span class="badge">Finished ${b.finishedDate || ''}</span>`;
+        const finishedBadge = b.status === 'finished'
+          ? `<span class="badge">✓ Finished ${b.finishedDate || ''}</span>`
+          : '';
 
         return `
           <article class="card ${b.status === 'finished' ? 'finished' : ''}">
@@ -811,13 +1038,14 @@
                 <span class="badge">🌍 ${esc(b.origin)}</span>
                 ${b.variety ? `<span class="badge">🌱 ${esc(b.variety)}</span>` : ''}
                 <span class="badge">⚗️ ${esc(b.process)}</span>
-                ${restBadge}
+                ${finishedBadge}
               </div>
               <div class="meta-line">
                 Roasted ${b.roastDate || '—'}${b.weight ? ` · ${b.weight}g` : ''}${b.price ? ` · £${Number(b.price).toFixed(2)}` : ''}${b.brewMethod ? ` · ${esc(b.brewMethod)}` : ''}
               </div>
-              ${b.tastingNotes ? `<div class="notes"><strong>Notes:</strong> ${esc(b.tastingNotes)}</div>` : ''}
-              ${b.comment ? `<div class="notes" style="margin-top:6px;">💬 ${esc(b.comment)}</div>` : ''}
+              ${renderRestBar(b)}
+              ${renderNoteChips(b.tastingNotes)}
+              ${b.comment ? `<div class="notes">💬 ${esc(b.comment)}</div>` : ''}
               ${b.status === 'finished' && b.rating ? `
                 <div class="rating-row">
                   <span style="color:var(--muted)">Rating</span>
