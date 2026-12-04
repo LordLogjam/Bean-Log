@@ -479,7 +479,7 @@
       margin-top: 16px;
     }
 
-    /* Full-Screen Swipeable Wrapped Overlay */
+    /* Full-Screen Swipeable Coffee Wrapped Overlay */
     .wrapped-backdrop {
       padding: 0;
       background: #14100d;
@@ -508,8 +508,8 @@
     }
     .story-progress-bars {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
-      gap: 6px;
+      grid-template-columns: repeat(6, 1fr);
+      gap: 5px;
       margin-bottom: 12px;
     }
     .progress-seg {
@@ -517,7 +517,7 @@
       border-radius: 99px;
       background: rgba(255, 255, 255, 0.16);
       cursor: pointer;
-      transition: background 0.2s ease;
+      transition: background 0.25s ease;
     }
     .progress-seg.filled { background: var(--accent); }
     .range-bar {
@@ -540,49 +540,170 @@
       min-height: 0;
       overflow-y: auto;
     }
+
+    /* Distinct Slide Themes */
     .story-viewport {
       flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      background: radial-gradient(circle at top right, rgba(217,130,59,0.28), rgba(31,25,21,0.92) 68%);
-      border: 1px solid rgba(217,130,59,0.45);
-      border-radius: 20px;
-      padding: 26px 22px;
+      border-radius: 22px;
+      padding: 24px 22px;
       touch-action: pan-y;
       user-select: none;
       cursor: grab;
-      transition: transform 0.22s ease, opacity 0.22s ease;
+      transition: transform 0.22s ease, background 0.35s ease;
       position: relative;
-      overflow: hidden;
+      overflow-y: auto;
     }
     .story-viewport:active { cursor: grabbing; }
+    .theme-amber {
+      background: radial-gradient(circle at 90% 10%, rgba(217, 130, 59, 0.36), rgba(28, 21, 16, 0.96) 70%);
+      border: 1px solid rgba(217, 130, 59, 0.5);
+    }
+    .theme-emerald {
+      background: radial-gradient(circle at 90% 10%, rgba(76, 175, 125, 0.32), rgba(20, 28, 24, 0.96) 70%);
+      border: 1px solid rgba(76, 175, 125, 0.45);
+    }
+    .theme-berry {
+      background: radial-gradient(circle at 90% 10%, rgba(224, 90, 130, 0.32), rgba(30, 19, 25, 0.96) 70%);
+      border: 1px solid rgba(224, 90, 130, 0.45);
+    }
+    .theme-violet {
+      background: radial-gradient(circle at 90% 10%, rgba(168, 118, 245, 0.32), rgba(24, 20, 32, 0.96) 70%);
+      border: 1px solid rgba(168, 118, 245, 0.45);
+    }
+    .theme-gold {
+      background: radial-gradient(circle at 90% 10%, rgba(240, 180, 41, 0.34), rgba(31, 25, 17, 0.96) 70%);
+      border: 1px solid rgba(240, 180, 41, 0.5);
+    }
+    .theme-persona {
+      background: radial-gradient(circle at 85% 15%, rgba(235, 120, 70, 0.38), rgba(24, 18, 28, 0.97) 72%);
+      border: 1px solid rgba(235, 145, 95, 0.55);
+    }
+
+    @keyframes slidePop {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
     .story-content {
       margin: auto 0;
+      animation: slidePop 0.28s ease;
     }
     .story-kicker {
-      font-size: 0.82rem;
+      font-size: 0.8rem;
       text-transform: uppercase;
       letter-spacing: 0.12em;
       color: var(--accent);
       font-weight: 700;
     }
+    .theme-emerald .story-kicker { color: #7ee0ae; }
+    .theme-berry .story-kicker { color: #ff94b4; }
+    .theme-violet .story-kicker { color: #cfaeff; }
+    .theme-gold .story-kicker { color: #ffd466; }
+    .theme-persona .story-kicker { color: #ffb380; }
+
     .story-big {
-      font-size: clamp(2rem, 6vw, 3.1rem);
+      font-size: clamp(1.85rem, 5.8vw, 2.9rem);
       font-weight: 800;
-      margin: 12px 0;
+      margin: 10px 0;
       line-height: 1.1;
     }
     .story-sub {
       color: #e4d6c9;
-      font-size: clamp(1rem, 2.8vw, 1.18rem);
-      max-width: 52ch;
+      font-size: clamp(0.95rem, 2.6vw, 1.12rem);
+      max-width: 54ch;
+      margin: 0 0 14px;
     }
+
+    /* Ranked Breakdown Bars inside Wrapped Slides */
+    .rank-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .rank-item {
+      background: rgba(0, 0, 0, 0.25);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .rank-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin-bottom: 6px;
+    }
+    .rank-badge {
+      display: inline-block;
+      min-width: 22px;
+      text-align: center;
+      font-size: 0.75rem;
+      padding: 1px 6px;
+      border-radius: 6px;
+      background: rgba(255, 255, 255, 0.12);
+      margin-right: 6px;
+    }
+    .rank-bar-bg {
+      height: 7px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+    .rank-bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), #f5b971);
+      transition: width 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .theme-emerald .rank-bar-fill { background: linear-gradient(90deg, #3da36e, #82ebb5); }
+    .theme-berry .rank-bar-fill { background: linear-gradient(90deg, #d64975, #ff99b8); }
+    .theme-violet .rank-bar-fill { background: linear-gradient(90deg, #8b5cf6, #d4baff); }
+
+    /* Crown Jewel Podium & Persona Card */
+    .podium-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+    .podium-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: rgba(0, 0, 0, 0.28);
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+    .podium-row.first {
+      border-color: rgba(240, 180, 41, 0.6);
+      background: rgba(240, 180, 41, 0.12);
+    }
+    .persona-pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 14px;
+    }
+    .persona-stat {
+      background: rgba(255, 255, 255, 0.08);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
     .swipe-hint {
       text-align: center;
-      font-size: 0.78rem;
+      font-size: 0.76rem;
       color: var(--muted);
-      margin-bottom: 8px;
+      margin: 10px 0 8px;
     }
     .story-nav {
       display: flex;
@@ -598,8 +719,9 @@
       border-radius: 99px;
       background: var(--border);
       transition: 0.2s ease;
+      cursor: pointer;
     }
-    .dot.active { background: var(--accent); width: 22px; }
+    .dot.active { background: var(--accent); width: 20px; }
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
@@ -614,7 +736,7 @@
       padding: 14px;
     }
     .sum-box h4 { margin: 0 0 4px; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
-    .sum-box p { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .sum-box p { margin: 0; font-size: 1.02rem; font-weight: 700; }
     .wrapped-footer {
       display: flex;
       justify-content: space-between;
@@ -838,6 +960,7 @@
 
   <script>
     const STORAGE_KEY = 'bean_log_v1';
+    const SLIDE_COUNT = 6;
     let currentFilter = 'all';
     let wrappedRange = 'year';
     let wrappedSlide = 0;
@@ -1210,7 +1333,7 @@
       reader.readAsText(file);
     }
 
-    // Coffee Wrapped Logic (Full Screen + Swipeable)
+    // Coffee Wrapped Upgraded Analytics + 6 Story Slides
     function openWrapped() {
       wrappedSlide = 0;
       const now = new Date();
@@ -1233,6 +1356,54 @@
       wrappedGridMode = !wrappedGridMode;
       document.getElementById('viewModeBtn').textContent = wrappedGridMode ? 'Story Slides' : 'View Full Grid';
       renderWrapped();
+    }
+
+    function rankList(arr, limit = 3) {
+      const map = {};
+      arr.filter(Boolean).forEach(v => { map[v] = (map[v] || 0) + 1; });
+      const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]).slice(0, limit);
+      const max = sorted[0] ? sorted[0][1] : 1;
+      return sorted.map(([name, count], idx) => ({
+        rank: idx + 1,
+        name,
+        count,
+        pct: Math.max(18, Math.round((count / max) * 100))
+      }));
+    }
+
+    function computePersona(items, topProcess, topOrigin) {
+      const proc = (topProcess || '').toLowerCase();
+      const notes = items.map(b => b.tastingNotes || '').join(' ').toLowerCase();
+      const varieties = items.map(b => b.variety || '').join(' ').toLowerCase();
+
+      if (/(thermal|anoxic|co-ferment|infused)/.test(proc)) {
+        return {
+          title: 'The Fermentation Explorer',
+          desc: 'You gravitate toward experimental thermal shocks, anoxic naturals, and boundary-pushing cup profiles.'
+        };
+      }
+      if (/(gesha|sidra|pink bourbon)/.test(varieties)) {
+        return {
+          title: 'The Terroir Purist',
+          desc: 'High-elevation florals, delicate Pink Bourbons, and competition-grade varietals define your daily rotation.'
+        };
+      }
+      if (/(natural|honey)/.test(proc)) {
+        return {
+          title: 'The Fruit-Forward Hedonist',
+          desc: 'Syrupy body, jammy berry aromatics, and sun-dried sweetness lead your pour-over ritual.'
+        };
+      }
+      if (/(jasmine|bergamot|peach|floral)/.test(notes)) {
+        return {
+          title: 'The Clarity Chaser',
+          desc: `Clean washed lots from ${topOrigin} with tea-like florals and bright citrus precision are your sweet spot.`
+        };
+      }
+      return {
+        title: 'The Dialled-In Connoisseur',
+        desc: 'Balanced, curious, and methodical—exploring standout lots across origins and roasters.'
+      };
     }
 
     function getWrappedStats() {
@@ -1268,33 +1439,68 @@
         return refDate >= start && refDate <= end;
       });
 
-      const topCount = (arr) => {
-        const map = {};
-        arr.filter(Boolean).forEach(v => { map[v] = (map[v] || 0) + 1; });
-        const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
-        return sorted[0] ? `${sorted[0][0]} (${sorted[0][1]})` : '—';
-      };
+      const roasterRanks = rankList(items.map(b => b.roaster), 3);
+      const originRanks = rankList(items.map(b => b.origin?.split(',')[0].trim()), 3);
+      const processRanks = rankList(items.map(b => b.process), 3);
+      const varietyRanks = rankList(items.map(b => b.variety), 3);
+
+      const allNotes = items.flatMap(b => (b.tastingNotes || '').split(',').map(n => n.trim()).filter(Boolean));
+      const noteRanks = rankList(allNotes, 4);
 
       const totalGrams = items.reduce((s, b) => s + (Number(b.weight) || 0), 0);
       const totalSpend = items.reduce((s, b) => s + (Number(b.price) || 0), 0);
+      const cups = Math.round(totalGrams / 15);
+      const costPerCup = cups > 0 && totalSpend > 0 ? (totalSpend / cups).toFixed(2) : '—';
+
       const rated = items.filter(b => b.rating);
       const avgRating = rated.length ? (rated.reduce((s, b) => s + Number(b.rating), 0) / rated.length).toFixed(2) : '—';
-      const topBean = [...rated].sort((a, b) => b.rating - a.rating)[0];
+      const podium = [...rated].sort((a, b) => b.rating - a.rating || (b.favourite ? 1 : 0) - (a.favourite ? 1 : 0)).slice(0, 3);
+
+      const topRoasterName = roasterRanks[0]?.name || '—';
+      const topOriginName = originRanks[0]?.name || '—';
+      const topProcessName = processRanks[0]?.name || '—';
+      const topVarietyName = varietyRanks[0]?.name || '—';
+      const persona = computePersona(items, topProcessName, topOriginName);
 
       return {
         label,
         count: items.length,
-        cups: Math.round(totalGrams / 15),
+        cups,
         totalGrams,
         totalSpend: totalSpend.toFixed(2),
-        topRoaster: topCount(items.map(b => b.roaster)),
-        topOrigin: topCount(items.map(b => b.origin?.split(',')[0].trim())),
-        topProcess: topCount(items.map(b => b.process)),
-        topVariety: topCount(items.map(b => b.variety)),
+        costPerCup,
+        uniqueRoasters: new Set(items.map(b => b.roaster).filter(Boolean)).size,
+        uniqueOrigins: new Set(items.map(b => b.origin?.split(',')[0].trim()).filter(Boolean)).size,
+        roasterRanks,
+        originRanks,
+        processRanks,
+        varietyRanks,
+        noteRanks,
+        topRoaster: roasterRanks[0] ? `${roasterRanks[0].name} (${roasterRanks[0].count})` : '—',
+        topOrigin: originRanks[0] ? `${originRanks[0].name} (${originRanks[0].count})` : '—',
+        topProcess: processRanks[0] ? `${processRanks[0].name} (${processRanks[0].count})` : '—',
+        topVariety: varietyRanks[0] ? `${varietyRanks[0].name} (${varietyRanks[0].count})` : '—',
         avgRating,
-        topBean: topBean ? `${topBean.roaster} — ${topBean.name} (${topBean.rating}★)` : '—',
-        favCount: items.filter(b => b.favourite).length
+        podium,
+        topBean: podium[0] ? `${podium[0].roaster} — ${podium[0].name} (${podium[0].rating}★)` : '—',
+        favCount: items.filter(b => b.favourite).length,
+        persona
       };
+    }
+
+    function renderRankBars(list, unit = 'bags') {
+      if (!list.length) return '';
+      return `<div class="rank-list">${list.map(item => `
+        <div class="rank-item">
+          <div class="rank-top">
+            <span><span class="rank-badge">#${item.rank}</span>${esc(item.name)}</span>
+            <span style="color:var(--muted)">${item.count} ${item.count === 1 ? unit.replace(/s$/, '') : unit}</span>
+          </div>
+          <div class="rank-bar-bg">
+            <div class="rank-bar-fill" style="width:${item.pct}%"></div>
+          </div>
+        </div>
+      `).join('')}</div>`;
     }
 
     function renderWrapped() {
@@ -1303,7 +1509,7 @@
       const prog = document.getElementById('wrappedProgress');
 
       prog.style.visibility = (!s.count || wrappedGridMode) ? 'hidden' : 'visible';
-      prog.innerHTML = [0, 1, 2, 3].map(i =>
+      prog.innerHTML = Array.from({ length: SLIDE_COUNT }, (_, i) =>
         `<div class="progress-seg ${i <= wrappedSlide ? 'filled' : ''}" onclick="goToSlide(${i})"></div>`
       ).join('');
 
@@ -1314,10 +1520,10 @@
 
       if (wrappedGridMode) {
         body.innerHTML = `
-          <div class="story-kicker" style="margin-bottom:8px;">${esc(s.label)}</div>
+          <div class="story-kicker" style="margin-bottom:8px;">${esc(s.label)} · ${esc(s.persona.title)}</div>
           <div class="summary-grid">
             <div class="sum-box"><h4>Bags Brewed</h4><p>${s.count} bags (~${s.cups} cups)</p></div>
-            <div class="sum-box"><h4>Total Beans &amp; Spend</h4><p>${(s.totalGrams/1000).toFixed(2)} kg · £${s.totalSpend}</p></div>
+            <div class="sum-box"><h4>Volume &amp; Spend</h4><p>${(s.totalGrams/1000).toFixed(2)} kg · £${s.totalSpend} (£${s.costPerCup}/cup)</p></div>
             <div class="sum-box"><h4>Top Roaster</h4><p>${esc(s.topRoaster)}</p></div>
             <div class="sum-box"><h4>Top Origin</h4><p>${esc(s.topOrigin)}</p></div>
             <div class="sum-box"><h4>Signature Process</h4><p>${esc(s.topProcess)}</p></div>
@@ -1331,37 +1537,80 @@
 
       const slides = [
         {
+          theme: 'theme-amber',
           kicker: s.label,
           big: `${s.count} Bags Brewed`,
-          sub: `That's ${(s.totalGrams / 1000).toFixed(2)} kg of specialty coffee — roughly ${s.cups} V60 pour-overs (£${s.totalSpend} invested in great mornings).`
+          sub: `${(s.totalGrams / 1000).toFixed(2)} kg of specialty beans — roughly ${s.cups} pour-overs across ${s.uniqueRoasters} roasters and ${s.uniqueOrigins} origins.`,
+          extra: `
+            <div class="persona-pill-row">
+              <div class="persona-stat">💷 £${s.totalSpend} total</div>
+              <div class="persona-stat">☕ £${s.costPerCup} / cup</div>
+              <div class="persona-stat">♥ ${s.favCount} Buy Again</div>
+            </div>`
         },
         {
-          kicker: 'Your Heavyweight Roaster',
-          big: s.topRoaster,
-          sub: `Leading your rotation alongside your favourite origin: ${s.topOrigin}.`
+          theme: 'theme-emerald',
+          kicker: 'Roaster Leaderboard',
+          big: s.roasterRanks[0]?.name || '—',
+          sub: `Your most-brewed roaster during this period, leading your top 3 lineup:`,
+          extra: renderRankBars(s.roasterRanks, 'bags')
         },
         {
-          kicker: 'Palate Profile',
-          big: s.topProcess,
-          sub: `Your most-brewed processing style, paired most frequently with ${s.topVariety}.`
+          theme: 'theme-berry',
+          kicker: 'Origin Passport',
+          big: s.originRanks[0]?.name || '—',
+          sub: `You explored ${s.uniqueOrigins} coffee-producing origins, led by these heavy hitters:`,
+          extra: renderRankBars(s.originRanks, 'bags')
         },
         {
-          kicker: 'Crown Jewel of the Period',
-          big: s.topBean,
-          sub: `Average rating across your finished bags: ${s.avgRating} ★, with ${s.favCount} marked Buy Again.`
+          theme: 'theme-violet',
+          kicker: 'Palate & Tasting Notes',
+          big: s.processRanks[0]?.name || '—',
+          sub: `Paired most frequently with ${s.topVariety}. Your recurring tasting notes:`,
+          extra: renderNoteChips(s.noteRanks.map(n => n.name).join(', ')) + renderRankBars(s.processRanks, 'bags')
+        },
+        {
+          theme: 'theme-gold',
+          kicker: 'Crown Jewel Podium',
+          big: s.podium[0] ? s.podium[0].name : 'Unrated Rotation',
+          sub: s.podium.length
+            ? `Average rating across finished bags: ${s.avgRating} ★. Your highest-scoring lots:`
+            : `Finish and rate bags to unlock your top-rated podium.`,
+          extra: s.podium.length ? `<div class="podium-list">${s.podium.map((b, i) => `
+            <div class="podium-row ${i === 0 ? 'first' : ''}">
+              <div>
+                <strong>${['🥇', '🥈', '🥉'][i]} ${esc(b.name)}</strong>
+                <div style="font-size:0.78rem;color:var(--muted)">${esc(b.roaster)} · ${esc(b.origin)}</div>
+              </div>
+              <div class="stars">${Number(b.rating).toFixed(1)} ★</div>
+            </div>
+          `).join('')}</div>` : ''
+        },
+        {
+          theme: 'theme-persona',
+          kicker: 'Your Brewer Archetype',
+          big: s.persona.title,
+          sub: s.persona.desc,
+          extra: `
+            <div class="persona-pill-row">
+              <div class="persona-stat">🏆 ${esc(s.roasterRanks[0]?.name || '—')}</div>
+              <div class="persona-stat">🌍 ${esc(s.originRanks[0]?.name || '—')}</div>
+              <div class="persona-stat">⚗️ ${esc(s.processRanks[0]?.name || '—')}</div>
+            </div>`
         }
       ];
 
-      const cur = slides[wrappedSlide % slides.length];
+      const cur = slides[wrappedSlide % SLIDE_COUNT];
       body.innerHTML = `
-        <div class="story-viewport" id="storyCard">
+        <div class="story-viewport ${cur.theme}" id="storyCard">
           <div class="story-content">
             <div class="story-kicker">${esc(cur.kicker)}</div>
             <div class="story-big">${esc(cur.big)}</div>
             <p class="story-sub">${esc(cur.sub)}</p>
+            ${cur.extra || ''}
           </div>
           <div>
-            <div class="swipe-hint">← Swipe or tap sides to flip cards →</div>
+            <div class="swipe-hint">← Swipe or tap sides (${wrappedSlide + 1} / ${SLIDE_COUNT}) →</div>
             <div class="story-nav">
               <button type="button" onclick="stepSlide(-1)">← Prev</button>
               <div class="dots">
@@ -1435,12 +1684,12 @@
     }
 
     function goToSlide(idx) {
-      wrappedSlide = (idx + 4) % 4;
+      wrappedSlide = (idx + SLIDE_COUNT) % SLIDE_COUNT;
       renderWrapped();
     }
 
     function stepSlide(dir) {
-      wrappedSlide = (wrappedSlide + dir + 4) % 4;
+      wrappedSlide = (wrappedSlide + dir + SLIDE_COUNT) % SLIDE_COUNT;
       renderWrapped();
     }
 
@@ -1454,8 +1703,8 @@
     function copyWrappedSummary() {
       const s = getWrappedStats();
       const text = [
-        `☕ Coffee Wrapped (${s.label})`,
-        `• Bags: ${s.count} (${(s.totalGrams/1000).toFixed(2)} kg / ~${s.cups} cups)`,
+        `☕ Coffee Wrapped (${s.label}) — ${s.persona.title}`,
+        `• Bags: ${s.count} (${(s.totalGrams/1000).toFixed(2)} kg / ~${s.cups} cups · £${s.costPerCup}/cup)`,
         `• Top Roaster: ${s.topRoaster}`,
         `• Top Origin: ${s.topOrigin}`,
         `• Top Process: ${s.topProcess} | Variety: ${s.topVariety}`,
