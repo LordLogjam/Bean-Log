@@ -158,6 +158,178 @@
       color: #8be0b4;
     }
 
+    /* View Switcher & Stats Page Styles */
+    .view-hidden { display: none !important; }
+    .stats-page-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    .stats-page-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+    }
+    .stats-section-title {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      font-weight: 700;
+      margin: 22px 0 10px;
+    }
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+    }
+    @media (max-width: 720px) {
+      .kpi-grid { grid-template-columns: repeat(2, 1fr); }
+    }
+    .kpi-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+    }
+    .kpi-card .k-label {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted);
+    }
+    .kpi-card .k-val {
+      font-size: 1.45rem;
+      font-weight: 800;
+      margin: 4px 0 2px;
+      color: var(--text);
+    }
+    .kpi-card .k-sub {
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .stats-two-col {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    @media (max-width: 720px) {
+      .stats-two-col { grid-template-columns: 1fr; }
+    }
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+    }
+    .panel-box h3 {
+      margin: 0 0 12px;
+      font-size: 0.96rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .panel-box h3 small {
+      font-size: 0.76rem;
+      color: var(--muted);
+      font-weight: 500;
+    }
+    .bar-row {
+      margin-bottom: 10px;
+    }
+    .bar-row:last-child { margin-bottom: 0; }
+    .bar-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.83rem;
+      margin-bottom: 4px;
+    }
+    .bar-track {
+      height: 8px;
+      background: var(--surface-2);
+      border-radius: 99px;
+      overflow: hidden;
+    }
+    .bar-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: linear-gradient(90deg, var(--accent), #f0b429);
+    }
+    .bar-fill.green { background: linear-gradient(90deg, #3da36e, #7ee0ae); }
+    .bar-fill.berry { background: linear-gradient(90deg, #d64975, #ff9ab5); }
+    .bar-fill.violet { background: linear-gradient(90deg, #8b5cf6, #cfaeff); }
+
+    /* Monthly Activity Chart */
+    .month-chart {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      gap: 6px;
+      align-items: end;
+      height: 150px;
+      padding-top: 18px;
+    }
+    .month-col {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      height: 100%;
+      justify-content: flex-end;
+      gap: 5px;
+    }
+    .month-count {
+      font-size: 0.7rem;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .month-bar {
+      width: 100%;
+      max-width: 28px;
+      min-height: 4px;
+      border-radius: 6px 6px 3px 3px;
+      background: linear-gradient(180deg, #f0b429, #d9823b);
+      transition: height 0.3s ease;
+    }
+    .month-bar.zero {
+      background: var(--surface-2);
+      height: 4px !important;
+    }
+    .month-lbl {
+      font-size: 0.7rem;
+      color: var(--muted);
+    }
+
+    /* Fun Records Grid */
+    .records-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 10px;
+    }
+    .record-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 13px 14px;
+    }
+    .record-tag {
+      font-size: 0.74rem;
+      font-weight: 700;
+      color: var(--accent);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+    .record-title {
+      font-size: 0.98rem;
+      font-weight: 700;
+      margin: 4px 0 2px;
+    }
+    .record-detail {
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
     /* Mobile Floating Bottom Thumb Dock */
     .mobile-dock {
       display: none;
@@ -170,17 +342,17 @@
         right: 0;
         z-index: 30;
         display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 10px;
-        padding: 10px 14px calc(10px + env(safe-area-inset-bottom, 0px));
+        grid-template-columns: 1fr 1.15fr 1.15fr;
+        gap: 8px;
+        padding: 10px 12px calc(10px + env(safe-area-inset-bottom, 0px));
         background: rgba(20, 16, 13, 0.94);
         backdrop-filter: blur(14px);
         border-top: 1px solid var(--border);
       }
       .mobile-dock button {
         justify-content: center;
-        padding: 12px 14px;
-        font-size: 0.92rem;
+        padding: 11px 8px;
+        font-size: 0.84rem;
         border-radius: 12px;
       }
     }
@@ -918,6 +1090,7 @@
       </div>
       <div class="header-actions">
         <button id="installBtn" type="button">📲 Install</button>
+        <button class="desktop-only" id="desktopStatsBtn" type="button" onclick="toggleStatsView()">📊 Stats</button>
         <button class="wrapped-btn desktop-only" type="button" onclick="openWrapped()">✨ Coffee Wrapped</button>
         <button class="primary desktop-only" type="button" onclick="openAddModal()">+ Add Beans</button>
         <div class="data-menu-wrap">
@@ -935,26 +1108,31 @@
 
   <!-- Mobile Floating Bottom Thumb Dock -->
   <nav class="mobile-dock" aria-label="Primary mobile actions">
-    <button class="wrapped-btn" type="button" onclick="openWrapped()">✨ Coffee Wrapped</button>
+    <button id="mobileStatsBtn" type="button" onclick="toggleStatsView()">📊 Stats</button>
+    <button class="wrapped-btn" type="button" onclick="openWrapped()">✨ Wrapped</button>
     <button class="primary" type="button" onclick="openAddModal()">+ Add Beans</button>
   </nav>
 
   <main>
-    <section class="stats-bar" id="statsBar"></section>
+    <div id="cellarView">
+      <section class="stats-bar" id="statsBar"></section>
 
-    <section class="controls">
-      <div class="search-wrap">
-        <input id="searchInput" type="search" placeholder="Search roaster, origin, variety, process, notes..." oninput="render()" />
-      </div>
-      <div class="filter-pills">
-        <button class="pill active" data-filter="all" onclick="setFilter('all', this)">All Beans</button>
-        <button class="pill" data-filter="active" onclick="setFilter('active', this)">In Rotation</button>
-        <button class="pill" data-filter="finished" onclick="setFilter('finished', this)">Finished</button>
-        <button class="pill" data-filter="fav" onclick="setFilter('fav', this)">♥ Buy Again</button>
-      </div>
-    </section>
+      <section class="controls">
+        <div class="search-wrap">
+          <input id="searchInput" type="search" placeholder="Search roaster, origin, variety, process, notes..." oninput="render()" />
+        </div>
+        <div class="filter-pills">
+          <button class="pill active" data-filter="all" onclick="setFilter('all', this)">All Beans</button>
+          <button class="pill" data-filter="active" onclick="setFilter('active', this)">In Rotation</button>
+          <button class="pill" data-filter="finished" onclick="setFilter('finished', this)">Finished</button>
+          <button class="pill" data-filter="fav" onclick="setFilter('fav', this)">♥ Buy Again</button>
+        </div>
+      </section>
 
-    <section class="grid" id="beanGrid"></section>
+      <section class="grid" id="beanGrid"></section>
+    </div>
+
+    <div id="statsView" class="view-hidden"></div>
   </main>
 
   <!-- Add / Edit Bean Modal -->
@@ -1473,6 +1651,299 @@
           </article>
         `;
       }).join('');
+      if (activeMainView === 'stats') renderStatsPage();
+    }
+
+
+    let activeMainView = 'cellar';
+
+    function switchMainView(view) {
+      activeMainView = view;
+      const cellar = document.getElementById('cellarView');
+      const stats = document.getElementById('statsView');
+      const dBtn = document.getElementById('desktopStatsBtn');
+      const mBtn = document.getElementById('mobileStatsBtn');
+
+      if (view === 'stats') {
+        cellar.classList.add('view-hidden');
+        stats.classList.remove('view-hidden');
+        if (dBtn) dBtn.classList.add('primary');
+        if (mBtn) mBtn.classList.add('primary');
+        renderStatsPage();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      } else {
+        stats.classList.add('view-hidden');
+        cellar.classList.remove('view-hidden');
+        if (dBtn) dBtn.classList.remove('primary');
+        if (mBtn) mBtn.classList.remove('primary');
+      }
+    }
+
+    function toggleStatsView() {
+      switchMainView(activeMainView === 'stats' ? 'cellar' : 'stats');
+    }
+
+    function renderStatsPage() {
+      const beans = getBeans();
+      const el = document.getElementById('statsView');
+
+      if (!beans.length) {
+        el.innerHTML = `
+          <div class="stats-page-header">
+            <h2>📊 Cellar Stats &amp; Insights</h2>
+            <button type="button" onclick="switchMainView('cellar')">← Back to Beans</button>
+          </div>
+          <div class="empty">Add some coffee bags first to unlock your cellar stats and records!</div>
+        `;
+        return;
+      }
+
+      const finished = beans.filter(b => b.status === 'finished');
+      const active = beans.filter(b => b.status === 'active');
+      const favs = beans.filter(b => b.favourite);
+      const rated = finished.filter(b => b.rating != null && b.rating !== '');
+
+      const totalGrams = beans.reduce((s, b) => s + (Number(b.weight) || 0), 0);
+      const estCups = Math.round(totalGrams / 15);
+      const pricedBeans = beans.filter(b => Number(b.price) > 0);
+      const totalSpend = pricedBeans.reduce((s, b) => s + Number(b.price), 0);
+      const avgBagPrice = pricedBeans.length ? (totalSpend / pricedBeans.length) : 0;
+      const pricedGrams = pricedBeans.reduce((s, b) => s + (Number(b.weight) || 250), 0);
+      const pricePer100g = pricedGrams > 0 ? (totalSpend / (pricedGrams / 100)) : 0;
+      const costPerCup = pricedGrams > 0 ? (totalSpend / (pricedGrams / 15)) : 0;
+      const avgBagWeight = Math.round(totalGrams / beans.length);
+
+      const avgRating = rated.length
+        ? (rated.reduce((s, b) => s + Number(b.rating), 0) / rated.length).toFixed(2)
+        : '—';
+      const fiveStarCount = rated.filter(b => Number(b.rating) === 5).length;
+      const rebuyRate = finished.length ? Math.round((finished.filter(b => b.favourite).length / finished.length) * 100) : 0;
+
+      // Bag lifespan (days from roastDate to finishedDate)
+      const lifespans = finished
+        .filter(b => b.roastDate && b.finishedDate)
+        .map(b => {
+          const d1 = new Date(b.roastDate + 'T00:00:00');
+          const d2 = new Date(b.finishedDate + 'T00:00:00');
+          return { bean: b, days: Math.max(1, Math.round((d2 - d1) / 86400000)) };
+        })
+        .filter(x => x.days >= 1 && x.days <= 365);
+
+      const avgLifespan = lifespans.length
+        ? Math.round(lifespans.reduce((s, x) => s + x.days, 0) / lifespans.length)
+        : null;
+
+      // Fun Records
+      const mostExpensive = [...pricedBeans].sort((a, b) => Number(b.price) - Number(a.price))[0];
+      const bestValue = [...pricedBeans].sort((a, b) => (Number(a.price) / (Number(a.weight) || 250)) - (Number(b.price) / (Number(b.weight) || 250)))[0];
+      const fastestBag = [...lifespans].sort((a, b) => a.days - b.days)[0];
+      const longestResting = [...active, ...finished]
+        .filter(b => b.roastDate)
+        .map(b => ({ bean: b, days: daysSince(b.roastDate) }))
+        .sort((a, b) => b.days - a.days)[0];
+
+      // Roaster highest average rating (min 1 rated bag, sorted by avg rating then count)
+      const roasterMap = {};
+      beans.forEach(b => {
+        if (!b.roaster) return;
+        if (!roasterMap[b.roaster]) roasterMap[b.roaster] = { name: b.roaster, count: 0, ratings: [], spend: 0 };
+        roasterMap[b.roaster].count++;
+        if (b.rating) roasterMap[b.roaster].ratings.push(Number(b.rating));
+        if (b.price) roasterMap[b.roaster].spend += Number(b.price);
+      });
+      const topRatedRoaster = Object.values(roasterMap)
+        .filter(r => r.ratings.length > 0)
+        .map(r => ({
+          ...r,
+          avg: r.ratings.reduce((a, c) => a + c, 0) / r.ratings.length
+        }))
+        .sort((a, b) => b.avg - a.avg || b.ratings.length - a.ratings.length)[0];
+
+      // Leaderboards
+      const topRoasters = rankList(beans.map(b => b.roaster), 5);
+      const topOrigins = rankList(beans.map(b => b.origin?.split(',')[0].trim()), 5);
+      const topProcesses = rankList(beans.map(b => b.process), 5);
+      const topVarieties = rankList(beans.map(b => b.variety), 5);
+      const allNotes = beans.flatMap(b => (b.tastingNotes || '').split(',').map(n => n.trim()).filter(Boolean));
+      const topNotes = rankList(allNotes, 10);
+
+      // Rating Breakdown (5.0 down to <=3.0)
+      const ratingBuckets = [
+        { label: '5.0 ★ Classic', count: rated.filter(b => Number(b.rating) >= 5).length },
+        { label: '4.5 ★ Exceptional', count: rated.filter(b => Number(b.rating) === 4.5).length },
+        { label: '4.0 ★ Great', count: rated.filter(b => Number(b.rating) === 4).length },
+        { label: '3.5 ★ Solid', count: rated.filter(b => Number(b.rating) === 3.5).length },
+        { label: '≤ 3.0 ★ Average/Low', count: rated.filter(b => Number(b.rating) <= 3).length }
+      ];
+      const maxBucket = Math.max(1, ...ratingBuckets.map(x => x.count));
+
+      // Rolling 12-Month Activity Chart
+      const now = new Date();
+      const months = [];
+      for (let i = 11; i >= 0; i--) {
+        const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+        const ym = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}`;
+        const lbl = d.toLocaleString('en-GB', { month: 'short' });
+        const count = beans.filter(b => (b.roastDate || '').startsWith(ym)).length;
+        months.push({ ym, lbl, count });
+      }
+      const maxMonth = Math.max(1, ...months.map(m => m.count));
+
+      const renderBars = (list, colorClass = '') => {
+        if (!list.length) return `<div style="color:var(--muted);font-size:0.84rem;">No data yet.</div>`;
+        return list.map(item => `
+          <div class="bar-row">
+            <div class="bar-meta">
+              <span><strong>#${item.rank}</strong> ${esc(item.name)}</span>
+              <span style="color:var(--muted)">${item.count} ${item.count === 1 ? 'bag' : 'bags'}</span>
+            </div>
+            <div class="bar-track">
+              <div class="bar-fill ${colorClass}" style="width:${item.pct}%"></div>
+            </div>
+          </div>
+        `).join('');
+      };
+
+      el.innerHTML = `
+        <div class="stats-page-header">
+          <div>
+            <h2>📊 Cellar Stats &amp; Insights</h2>
+            <small style="color:var(--muted)">All-time averages, spending, leaderboards &amp; records across ${beans.length} bags</small>
+          </div>
+          <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+        </div>
+
+        <div class="stats-section-title">Totals &amp; Averages</div>
+        <div class="kpi-grid">
+          <div class="kpi-card">
+            <div class="k-label">Total Coffee Logged</div>
+            <div class="k-val">${(totalGrams / 1000).toFixed(2)} kg</div>
+            <div class="k-sub">${beans.length} bags · avg ${avgBagWeight}g/bag</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Estimated Pour-Overs</div>
+            <div class="k-val">~${estCups} cups</div>
+            <div class="k-sub">At 15g dose · ${active.length} bags open</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Total Spend &amp; Avg Bag</div>
+            <div class="k-val">£${totalSpend.toFixed(2)}</div>
+            <div class="k-sub">Avg £${avgBagPrice.toFixed(2)}/bag · £${costPerCup.toFixed(2)}/cup</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Average Rating</div>
+            <div class="k-val">${avgRating} ★</div>
+            <div class="k-sub">${fiveStarCount} five-star · ${rebuyRate}% Buy Again</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Price per 100g</div>
+            <div class="k-val">£${pricePer100g.toFixed(2)}</div>
+            <div class="k-sub">Across ${pricedBeans.length} priced bags</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Avg Roast-to-Finish</div>
+            <div class="k-val">${avgLifespan ? avgLifespan + ' days' : '—'}</div>
+            <div class="k-sub">From roast date to empty bag</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Roasters Explored</div>
+            <div class="k-val">${Object.keys(roasterMap).length}</div>
+            <div class="k-sub">${topOrigins.length ? topOrigins.length + '+ countries' : '—'}</div>
+          </div>
+          <div class="kpi-card">
+            <div class="k-label">Buy Again Wishlist</div>
+            <div class="k-val">${favs.length} ♥</div>
+            <div class="k-sub">${finished.length} finished bags archived</div>
+          </div>
+        </div>
+
+        <div class="stats-section-title">Hall of Fame &amp; Fun Records</div>
+        <div class="records-grid">
+          <div class="record-card">
+            <div class="record-tag">💎 Splurge Bag</div>
+            <div class="record-title">${mostExpensive ? esc(mostExpensive.name) : '—'}</div>
+            <div class="record-detail">${mostExpensive ? `${esc(mostExpensive.roaster)} · £${Number(mostExpensive.price).toFixed(2)} (${mostExpensive.weight || 250}g)` : 'Add prices to track'}</div>
+          </div>
+          <div class="record-card">
+            <div class="record-tag">🏷 Best Value / 100g</div>
+            <div class="record-title">${bestValue ? esc(bestValue.name) : '—'}</div>
+            <div class="record-detail">${bestValue ? `${esc(bestValue.roaster)} · £${((Number(bestValue.price) / (Number(bestValue.weight) || 250)) * 100).toFixed(2)} / 100g` : 'Add prices to track'}</div>
+          </div>
+          <div class="record-card">
+            <div class="record-tag">🏆 Highest-Rated Roaster</div>
+            <div class="record-title">${topRatedRoaster ? esc(topRatedRoaster.name) : '—'}</div>
+            <div class="record-detail">${topRatedRoaster ? `Avg ${topRatedRoaster.avg.toFixed(2)} ★ across ${topRatedRoaster.ratings.length} rated bags` : 'Rate finished bags to unlock'}</div>
+          </div>
+          <div class="record-card">
+            <div class="record-tag">⚡ Fastest Bag Finished</div>
+            <div class="record-title">${fastestBag ? esc(fastestBag.bean.name) : '—'}</div>
+            <div class="record-detail">${fastestBag ? `${esc(fastestBag.bean.roaster)} · ${fastestBag.days} days roast-to-empty` : 'Finish a bag to track'}</div>
+          </div>
+        </div>
+
+        <div class="stats-section-title">12-Month Roast Activity &amp; Ratings</div>
+        <div class="stats-two-col">
+          <div class="panel-box">
+            <h3>Bags by Roast Month <small>Last 12 months</small></h3>
+            <div class="month-chart">
+              ${months.map(m => {
+                const h = m.count ? Math.max(14, Math.round((m.count / maxMonth) * 105)) : 4;
+                return `
+                  <div class="month-col" title="${m.lbl}: ${m.count} bags">
+                    <span class="month-count">${m.count || ''}</span>
+                    <div class="month-bar ${m.count ? '' : 'zero'}" style="height:${h}px"></div>
+                    <span class="month-lbl">${m.lbl}</span>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+          </div>
+
+          <div class="panel-box">
+            <h3>Rating Distribution <small>${rated.length} rated bags</small></h3>
+            ${ratingBuckets.map(b => `
+              <div class="bar-row">
+                <div class="bar-meta">
+                  <span>${b.label}</span>
+                  <span style="color:var(--muted)">${b.count}</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill green" style="width:${Math.round((b.count / maxBucket) * 100)}%"></div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="stats-section-title">All-Time Leaderboards</div>
+        <div class="stats-two-col">
+          <div class="panel-box">
+            <h3>Top Roasters</h3>
+            ${renderBars(topRoasters, '')}
+          </div>
+          <div class="panel-box">
+            <h3>Top Origins</h3>
+            ${renderBars(topOrigins, 'berry')}
+          </div>
+          <div class="panel-box">
+            <h3>Top Processing Methods</h3>
+            ${renderBars(topProcesses, 'violet')}
+          </div>
+          <div class="panel-box">
+            <h3>Top Varieties</h3>
+            ${renderBars(topVarieties, 'green')}
+          </div>
+        </div>
+
+        <div class="stats-section-title">Most Frequent Tasting Notes</div>
+        <div class="panel-box">
+          ${topNotes.length
+            ? `<div class="notes-wrap" style="margin-top:0">${topNotes.map(n =>
+                `<span class="note-chip ${classifyFlavour(n.name)}">${esc(n.name)} · ${n.count}</span>`
+              ).join('')}</div>`
+            : `<div style="color:var(--muted);font-size:0.85rem;">No tasting notes logged yet.</div>`}
+        </div>
+      `;
     }
 
     function esc(str) {
