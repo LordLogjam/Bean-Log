@@ -1,0 +1,1136 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#1e1611" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="Bean Log" />
+  <title>Bean Log — Specialty Coffee Tracker</title>
+  <link id="pwa-manifest" rel="manifest" />
+  <link id="apple-touch-icon" rel="apple-touch-icon" />
+  <style>
+    :root {
+      --bg: #14100d;
+      --surface: #1f1915;
+      --surface-2: #2a221c;
+      --border: #3a2f27;
+      --text: #f5efe8;
+      --muted: #a69688;
+      --accent: #d9823b;
+      --accent-soft: rgba(217, 130, 59, 0.16);
+      --green: #4caf7d;
+      --red: #e05a5a;
+      --gold: #f0b429;
+      --radius: 14px;
+    }
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.45;
+      padding-bottom: 84px;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(20, 16, 13, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+    .header-inner {
+      max-width: 1040px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, #d9823b, #8c4618);
+      display: grid;
+      place-items: center;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .brand h1 {
+      margin: 0;
+      font-size: 1.15rem;
+      letter-spacing: -0.01em;
+    }
+    .brand small {
+      display: block;
+      color: var(--muted);
+      font-size: 0.75rem;
+    }
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    button, .btn {
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      padding: 8px 13px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      transition: 0.15s ease;
+    }
+    button:hover { border-color: var(--accent); }
+    button.primary {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #160f0a;
+    }
+    button.primary:hover { filter: brightness(1.08); }
+    button.wrapped-btn {
+      background: linear-gradient(135deg, #d9823b, #b85328);
+      border-color: transparent;
+      color: #fff;
+    }
+    button.danger { color: var(--red); }
+    #installBtn { display: none; background: rgba(76, 175, 125, 0.16); border-color: var(--green); color: #8be0b4; }
+    main {
+      max-width: 1040px;
+      margin: 0 auto;
+      padding: 16px;
+    }
+    .stats-bar {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+    @media (max-width: 640px) {
+      .stats-bar { grid-template-columns: repeat(2, 1fr); }
+    }
+    .stat-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .stat-card .label { color: var(--muted); font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.04em; }
+    .stat-card .val { font-size: 1.35rem; font-weight: 700; margin-top: 2px; }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+      align-items: center;
+    }
+    .search-wrap {
+      flex: 1 1 240px;
+      position: relative;
+    }
+    .search-wrap input {
+      width: 100%;
+      padding: 10px 14px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 0.92rem;
+    }
+    .search-wrap input:focus { outline: none; border-color: var(--accent); }
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .pill {
+      padding: 7px 12px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      color: var(--muted);
+    }
+    .pill.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(305px, 1fr));
+      gap: 14px;
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .card.finished { opacity: 0.92; }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 8px;
+    }
+    .roaster {
+      font-size: 0.78rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .bean-title {
+      margin: 2px 0 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .fav-btn {
+      background: transparent;
+      border: none;
+      font-size: 1.25rem;
+      padding: 2px 4px;
+      color: var(--muted);
+    }
+    .fav-btn.active { color: #ff5e7e; }
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .badge {
+      font-size: 0.75rem;
+      padding: 3px 8px;
+      border-radius: 6px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--text);
+    }
+    .badge.rest-ok { border-color: rgba(76, 175, 125, 0.45); color: #8ce0b5; }
+    .badge.rest-wait { border-color: rgba(240, 180, 41, 0.45); color: #f7cf68; }
+    .meta-line {
+      font-size: 0.82rem;
+      color: var(--muted);
+      margin-top: 8px;
+    }
+    .notes {
+      font-size: 0.86rem;
+      color: #dfd3c7;
+      background: var(--surface-2);
+      padding: 8px 10px;
+      border-radius: 8px;
+      margin-top: 8px;
+    }
+    .rating-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 0.88rem;
+      margin-top: 6px;
+    }
+    .stars { color: var(--gold); font-weight: 700; letter-spacing: 1px; }
+    .card-actions {
+      display: flex;
+      gap: 8px;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+    }
+    .card-actions button { flex: 1; justify-content: center; font-size: 0.8rem; padding: 7px 8px; }
+
+    /* Modals */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.75);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 50;
+    }
+    .modal-backdrop.open { display: flex; }
+    .modal {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 540px;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 18px;
+    }
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    .modal-header h2 { margin: 0; font-size: 1.15rem; }
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    @media (max-width: 500px) { .form-grid { grid-template-columns: 1fr; } }
+    .full { grid-column: 1 / -1; }
+    label {
+      display: block;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 4px;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--text);
+      font-size: 0.9rem;
+      font-family: inherit;
+    }
+    textarea { min-height: 68px; resize: vertical; }
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+
+    /* Wrapped Modal */
+    .wrapped-modal {
+      max-width: 660px;
+      background: linear-gradient(160deg, #241912 0%, #15100c 100%);
+    }
+    .range-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .custom-dates {
+      display: none;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .custom-dates.open { display: grid; }
+    .story-card {
+      background: radial-gradient(circle at top right, rgba(217,130,59,0.28), rgba(31,25,21,0.95) 65%);
+      border: 1px solid rgba(217,130,59,0.45);
+      border-radius: 16px;
+      padding: 22px;
+      min-height: 250px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+    .story-kicker {
+      font-size: 0.76rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent);
+      font-weight: 700;
+    }
+    .story-big {
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 8px 0;
+      line-height: 1.15;
+    }
+    .story-sub { color: #d8cabd; font-size: 0.95rem; }
+    .story-nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 14px;
+    }
+    .dots { display: flex; gap: 6px; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--border);
+    }
+    .dot.active { background: var(--accent); width: 20px; }
+    .summary-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-top: 12px;
+    }
+    @media (max-width: 520px) { .summary-grid { grid-template-columns: 1fr; } }
+    .sum-box {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .sum-box h4 { margin: 0 0 4px; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
+    .sum-box p { margin: 0; font-size: 1.02rem; font-weight: 700; }
+    .empty {
+      text-align: center;
+      padding: 40px 16px;
+      color: var(--muted);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="brand-icon">☕</div>
+        <div>
+          <h1>Bean Log</h1>
+          <small>Specialty Coffee Cellar &amp; Wrapped</small>
+        </div>
+      </div>
+      <div class="header-actions">
+        <button id="installBtn" type="button">📲 Install App</button>
+        <button class="wrapped-btn" type="button" onclick="openWrapped()">✨ Coffee Wrapped</button>
+        <button class="primary" type="button" onclick="openAddModal()">+ Add Beans</button>
+        <button type="button" onclick="exportData()">Export</button>
+        <button type="button" onclick="document.getElementById('importFile').click()">Import</button>
+        <button type="button" onclick="toggleDemoData()">Demo Year</button>
+        <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)" />
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="stats-bar" id="statsBar"></section>
+
+    <section class="controls">
+      <div class="search-wrap">
+        <input id="searchInput" type="search" placeholder="Search roaster, origin, variety, process, notes..." oninput="render()" />
+      </div>
+      <div class="filter-pills">
+        <button class="pill active" data-filter="all" onclick="setFilter('all', this)">All Beans</button>
+        <button class="pill" data-filter="active" onclick="setFilter('active', this)">In Rotation</button>
+        <button class="pill" data-filter="finished" onclick="setFilter('finished', this)">Finished</button>
+        <button class="pill" data-filter="fav" onclick="setFilter('fav', this)">♥ Buy Again</button>
+      </div>
+    </section>
+
+    <section class="grid" id="beanGrid"></section>
+  </main>
+
+  <!-- Add / Edit Bean Modal -->
+  <div class="modal-backdrop" id="beanModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2 id="beanModalTitle">Add Coffee Beans</h2>
+        <button type="button" onclick="closeModal('beanModal')">✕</button>
+      </div>
+      <form id="beanForm" onsubmit="saveBean(event)">
+        <input type="hidden" id="beanId" />
+        <div class="form-grid">
+          <div>
+            <label>Roaster *</label>
+            <input id="roaster" required placeholder="e.g. Curve, DAK, Square Mile" />
+          </div>
+          <div>
+            <label>Coffee / Lot Name *</label>
+            <input id="name" required placeholder="e.g. Nafuna, Milky Cake" />
+          </div>
+          <div>
+            <label>Origin (Country / Region) *</label>
+            <input id="origin" required placeholder="e.g. Ethiopia, Guji" />
+          </div>
+          <div>
+            <label>Variety</label>
+            <input id="variety" placeholder="e.g. Gesha, SL28, Pink Bourbon" />
+          </div>
+          <div>
+            <label>Process *</label>
+            <input id="process" required placeholder="e.g. Washed, Natural, Thermal Shock" />
+          </div>
+          <div>
+            <label>Roast Date *</label>
+            <input id="roastDate" type="date" required />
+          </div>
+          <div>
+            <label>Bag Weight (g)</label>
+            <input id="weight" type="number" value="250" min="1" />
+          </div>
+          <div>
+            <label>Price (£)</label>
+            <input id="price" type="number" step="0.01" placeholder="14.50" />
+          </div>
+          <div>
+            <label>Target Rest (Days)</label>
+            <input id="restDays" type="number" value="14" min="0" />
+          </div>
+          <div>
+            <label>Preferred Brew / Grind</label>
+            <input id="brewMethod" placeholder="e.g. V60 · 1Zpresso 6.5" />
+          </div>
+          <div class="full">
+            <label>Roaster Tasting Notes</label>
+            <input id="tastingNotes" placeholder="e.g. Bergamot, white peach, jasmine" />
+          </div>
+          <div class="full">
+            <label>Dial-In &amp; Personal Notes</label>
+            <textarea id="comment" placeholder="Water temp, recipe tweaks, impressions..."></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="closeModal('beanModal')">Cancel</button>
+          <button type="submit" class="primary">Save Beans</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Finish & Rate Modal -->
+  <div class="modal-backdrop" id="finishModal">
+    <div class="modal">
+      <div class="modal-header">
+        <h2>Finish &amp; Rate Bag</h2>
+        <button type="button" onclick="closeModal('finishModal')">✕</button>
+      </div>
+      <form onsubmit="submitFinish(event)">
+        <input type="hidden" id="finishId" />
+        <p id="finishLabel" style="margin-top:0;color:var(--muted)"></p>
+        <div class="form-grid">
+          <div>
+            <label>Finished Date</label>
+            <input id="finishedDate" type="date" required />
+          </div>
+          <div>
+            <label>Rating (out of 5)</label>
+            <select id="rating">
+              <option value="5">5.0 ★ — All-Time Classic</option>
+              <option value="4.5" selected>4.5 ★ — Exceptional</option>
+              <option value="4">4.0 ★ — Great Bag</option>
+              <option value="3.5">3.5 ★ — Solid Daily Driver</option>
+              <option value="3">3.0 ★ — Decent</option>
+              <option value="2.5">2.5 ★ — Average</option>
+              <option value="2">2.0 ★ — Not For Me</option>
+              <option value="1">1.0 ★ — Struggled With This</option>
+            </select>
+          </div>
+          <div class="full">
+            <label style="display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--text);font-size:0.9rem;margin-top:4px;">
+              <input id="finishFav" type="checkbox" style="width:auto;" />
+              ♥ Mark as Favourite (Buy Again)
+            </label>
+          </div>
+          <div class="full">
+            <label>Final Tasting Comment</label>
+            <textarea id="finishComment" placeholder="How did it age? Best brew method? Would you re-order?"></textarea>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" onclick="closeModal('finishModal')">Cancel</button>
+          <button type="submit" class="primary">Mark Finished</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Coffee Wrapped Modal -->
+  <div class="modal-backdrop" id="wrappedModal">
+    <div class="modal wrapped-modal">
+      <div class="modal-header">
+        <h2>✨ Your Coffee Wrapped</h2>
+        <button type="button" onclick="closeModal('wrappedModal')">✕</button>
+      </div>
+
+      <div class="range-bar">
+        <button class="pill active" data-range="month" onclick="setWrappedRange('month', this)">This Month</button>
+        <button class="pill" data-range="lastMonth" onclick="setWrappedRange('lastMonth', this)">Last Month</button>
+        <button class="pill" data-range="year" onclick="setWrappedRange('year', this)">This Year</button>
+        <button class="pill" data-range="all" onclick="setWrappedRange('all', this)">All Time</button>
+        <button class="pill" data-range="custom" onclick="setWrappedRange('custom', this)">Custom Range</button>
+      </div>
+
+      <div class="custom-dates" id="customDates">
+        <div>
+          <label>From</label>
+          <input id="wrapStart" type="date" onchange="renderWrapped()" />
+        </div>
+        <div>
+          <label>To</label>
+          <input id="wrapEnd" type="date" onchange="renderWrapped()" />
+        </div>
+      </div>
+
+      <div id="wrappedBody"></div>
+
+      <div class="modal-footer" style="justify-content:space-between;">
+        <button type="button" id="viewModeBtn" onclick="toggleWrappedMode()">View Full Grid</button>
+        <button type="button" class="primary" onclick="copyWrappedSummary()">Copy Summary</button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const STORAGE_KEY = 'bean_log_v1';
+    let currentFilter = 'all';
+    let wrappedRange = 'year';
+    let wrappedSlide = 0;
+    let wrappedGridMode = false;
+    let deferredPrompt = null;
+
+    // 1. Dynamic PWA Manifest & Canvas Icons (keeps icons self-contained)
+    function setupPWA() {
+      function makeIcon(size) {
+        const c = document.createElement('canvas');
+        c.width = size; c.height = size;
+        const ctx = c.getContext('2d');
+        const grad = ctx.createLinearGradient(0, 0, size, size);
+        grad.addColorStop(0, '#d9823b');
+        grad.addColorStop(1, '#5e2c0d');
+        ctx.fillStyle = grad;
+        ctx.beginPath();
+        ctx.roundRect(0, 0, size, size, size * 0.22);
+        ctx.fill();
+
+        // Coffee bean emblem
+        ctx.save();
+        ctx.translate(size / 2, size / 2);
+        ctx.rotate(-0.45);
+        ctx.fillStyle = '#1e130c';
+        ctx.beginPath();
+        ctx.ellipse(0, 0, size * 0.24, size * 0.34, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.strokeStyle = '#f5efe8';
+        ctx.lineWidth = size * 0.035;
+        ctx.lineCap = 'round';
+        ctx.beginPath();
+        ctx.moveTo(0, -size * 0.26);
+        ctx.bezierCurveTo(size * 0.08, -size * 0.08, -size * 0.08, size * 0.08, 0, size * 0.26);
+        ctx.stroke();
+        ctx.restore();
+        return c.toDataURL('image/png');
+      }
+
+      const icon192 = makeIcon(192);
+      const icon512 = makeIcon(512);
+      document.getElementById('apple-touch-icon').href = icon192;
+
+      const manifest = {
+        name: 'Bean Log — Specialty Coffee Tracker',
+        short_name: 'Bean Log',
+        description: 'Offline specialty coffee cellar, dial-in notes, and Coffee Wrapped summaries.',
+        start_url: './index.html',
+        scope: './',
+        display: 'standalone',
+        orientation: 'portrait',
+        background_color: '#14100d',
+        theme_color: '#1e1611',
+        icons: [
+          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
+          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
+        ]
+      };
+      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
+      document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
+
+      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      }
+    }
+
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredPrompt = e;
+      document.getElementById('installBtn').style.display = 'inline-flex';
+    });
+
+    document.getElementById('installBtn').addEventListener('click', async () => {
+      if (!deferredPrompt) return;
+      deferredPrompt.prompt();
+      await deferredPrompt.userChoice;
+      deferredPrompt = null;
+      document.getElementById('installBtn').style.display = 'none';
+    });
+
+    const DEMO_BEANS = [
+      { id: 'b1', roaster: 'Curve Roasters', name: 'Bumba Hill', origin: 'Burundi, Kayanza', variety: 'Red Bourbon', process: 'Natural', roastDate: '2026-11-29', weight: 250, price: 14.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.8', tastingNotes: 'Blood orange, dark honey, hibiscus', comment: 'Still resting — smells wildly fruity through the valve.', status: 'active', finishedDate: '', rating: null, favourite: false },
+      { id: 'b2', roaster: 'Square Mile', name: 'Worka Sakaro', origin: 'Ethiopia, Gedeb', variety: '74110 & 74112', process: 'Washed', roastDate: '2026-11-18', weight: 350, price: 16.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.4', tastingNotes: 'Jasmine, white peach, lemon verbena', comment: 'Super clean floral clarity at 95°C.', status: 'active', finishedDate: '', rating: null, favourite: true },
+      { id: 'b3', roaster: 'DAK Coffee Roasters', name: 'Milky Cake', origin: 'Colombia, Huila', variety: 'Castillo', process: 'Thermal Shock Washed', roastDate: '2026-11-12', weight: 250, price: 18.5, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Cardamom, pistachio, vanilla sponge', comment: 'Unmistakable spiced bakery aroma. Incredible cup.', status: 'active', finishedDate: '', rating: null, favourite: true },
+      { id: 'b4', roaster: 'Curve Roasters', name: 'Nafuna', origin: 'Uganda, Sipi Falls', variety: 'SL14 & SL28', process: 'Washed', roastDate: '2026-10-28', weight: 250, price: 13.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Redcurrant, brown sugar, mandarin', comment: 'Juicy Kenyan-style acidity with great sweetness.', status: 'finished', finishedDate: '2026-11-24', rating: 4.5, favourite: true },
+      { id: 'b5', roaster: 'Tim Wendelboe', name: 'Finca Tamana', origin: 'Colombia, Huila', variety: 'Pink Bourbon', process: 'Washed', roastDate: '2026-10-14', weight: 250, price: 17.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.2', tastingNotes: 'Pink grapefruit, cane sugar, floral', comment: 'Textbook Pink Bourbon vibrancy.', status: 'finished', finishedDate: '2026-11-10', rating: 5.0, favourite: true },
+      { id: 'b6', roaster: 'Round Hill Roastery', name: 'La Palma y El Tucán', origin: 'Colombia, Zipacón', variety: 'Gesha', process: 'Anoxic Natural', roastDate: '2026-09-25', weight: 150, price: 24.0, restDays: 18, brewMethod: 'V60 · K-Ultra 6.8', tastingNotes: 'Passionfruit, bergamot, cacao nib', comment: 'Intense tropical aromatics without tasting boozy.', status: 'finished', finishedDate: '2026-10-22', rating: 5.0, favourite: true },
+      { id: 'b7', roaster: 'La Cabra', name: 'Potrero Grande', origin: 'Guatemala, Huehuetenango', variety: 'Caturra', process: 'Washed', roastDate: '2026-09-08', weight: 250, price: 15.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Green apple, caramel, almond', comment: 'Crisp and effortless morning pour-over.', status: 'finished', finishedDate: '2026-10-05', rating: 4.0, favourite: false },
+      { id: 'b8', roaster: 'Sey Coffee', name: 'Astrid Medina', origin: 'Colombia, Tolima', variety: 'Pink Bourbon', process: 'Washed', roastDate: '2026-08-20', weight: 250, price: 21.0, restDays: 21, brewMethod: 'V60 · K-Ultra 6.0', tastingNotes: 'Nectarine, honeysuckle, lime', comment: 'Needed 3 full weeks of rest, then exploded with sweetness.', status: 'finished', finishedDate: '2026-09-24', rating: 5.0, favourite: true },
+      { id: 'b9', roaster: 'Manhattan Coffee Roasters', name: 'Letty Bermudez', origin: 'Colombia, Cauca', variety: 'Pink Bourbon', process: 'Thermal Shock', roastDate: '2026-08-03', weight: 250, price: 22.0, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Peach rings, white florals, mango', comment: 'Pure peach candy in the cup.', status: 'finished', finishedDate: '2026-09-02', rating: 4.5, favourite: true },
+      { id: 'b10', roaster: 'Colonna Coffee', name: 'Kieni AA', origin: 'Kenya, Nyeri', variety: 'SL28 & SL34', process: 'Washed', roastDate: '2026-07-16', weight: 250, price: 16.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.3', tastingNotes: 'Blackcurrant, rhubarb, blood orange', comment: 'Classic punchy Nyeri blackcurrant.', status: 'finished', finishedDate: '2026-08-14', rating: 4.5, favourite: true },
+      { id: 'b11', roaster: 'Friedhats', name: 'Ethiopia Bochesa', origin: 'Ethiopia, Sidama', variety: '74158', process: 'Natural', roastDate: '2026-06-28', weight: 250, price: 16.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.7', tastingNotes: 'Blueberry compote, lavender, milk chocolate', comment: 'Silky body, great iced as Japanese flash brew too.', status: 'finished', finishedDate: '2026-07-26', rating: 4.0, favourite: false },
+      { id: 'b12', roaster: 'Origin Coffee', name: 'Los Altos', origin: 'Nicaragua, Nueva Segovia', variety: 'Java', process: 'Honey', roastDate: '2026-06-05', weight: 250, price: 14.0, restDays: 12, brewMethod: 'Vivamoca Espresso', tastingNotes: 'Apricot jam, hazelnut, nougat', comment: 'Pulled syrupy shots on the Vivamoca.', status: 'finished', finishedDate: '2026-07-04', rating: 4.0, favourite: false },
+      { id: 'b13', roaster: 'Assembly Coffee', name: 'Finca Soledad', origin: 'Ecuador, Intag Valley', variety: 'Sidra', process: 'Washed', roastDate: '2026-05-15', weight: 200, price: 23.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.3', tastingNotes: 'Raspberry, rosewater, mandarin', comment: 'Sidra elegance is unmatched. Worth every penny.', status: 'finished', finishedDate: '2026-06-12', rating: 5.0, favourite: true },
+      { id: 'b14', roaster: 'Ozone Coffee', name: 'Las Lajas', origin: 'Costa Rica, Alajuela', variety: 'Caturra & Catuai', process: 'Black Honey', roastDate: '2026-04-24', weight: 250, price: 14.5, restDays: 12, brewMethod: 'V60 · K-Ultra 6.6', tastingNotes: 'Red grape, fig, toasted pecan', comment: 'Rich, rounded sweetness.', status: 'finished', finishedDate: '2026-05-20', rating: 3.5, favourite: false },
+      { id: 'b15', roaster: 'Hasbean', name: 'Finca El Puente', origin: 'Honduras, Marcala', variety: 'Pacamara', process: 'Washed', roastDate: '2026-04-02', weight: 250, price: 13.5, restDays: 12, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Sweet lime, plum, cocoa', comment: 'Huge beans, lovely balanced acidity.', status: 'finished', finishedDate: '2026-04-29', rating: 4.0, favourite: false },
+      { id: 'b16', roaster: 'Curve Roasters', name: 'Gitesi', origin: 'Rwanda, Karongi', variety: 'Red Bourbon', process: 'Washed', roastDate: '2026-03-14', weight: 250, price: 13.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.4', tastingNotes: 'Cranberry, orange blossom, treacle', comment: 'Bright and floral Rwandan.', status: 'finished', finishedDate: '2026-04-10', rating: 4.0, favourite: false },
+      { id: 'b17', roaster: 'Square Mile', name: 'Red Brick', origin: 'Blend (Brazil & Colombia)', variety: 'Catuai & Castillo', process: 'Natural & Washed', roastDate: '2026-02-22', weight: 350, price: 14.5, restDays: 10, brewMethod: 'Vivamoca Espresso', tastingNotes: 'Cherry, dark chocolate, marzipan', comment: 'Reliable espresso staple.', status: 'finished', finishedDate: '2026-03-21', rating: 4.0, favourite: false },
+      { id: 'b18', roaster: 'DAK Coffee Roasters', name: 'Coco Bongo', origin: 'Colombia, Quindío', variety: 'Castillo', process: 'Co-fermented Natural', roastDate: '2026-02-01', weight: 250, price: 19.0, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Pineapple, coconut cream, mango', comment: 'Like drinking a piña colada filter.', status: 'finished', finishedDate: '2026-02-28', rating: 4.5, favourite: true },
+      { id: 'b19', roaster: 'Tim Wendelboe', name: 'Kapsokisio', origin: 'Kenya, Mount Elgon', variety: 'SL28 & SL34', process: 'Washed', roastDate: '2026-01-10', weight: 250, price: 17.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.2', tastingNotes: 'Redcurrant, gooseberry, hibiscus', comment: 'Laser-focused Nordic roast.', status: 'finished', finishedDate: '2026-02-06', rating: 4.5, favourite: true },
+      { id: 'b20', roaster: 'Round Hill Roastery', name: 'Hambela Wamena', origin: 'Ethiopia, Guji', variety: 'Heirloom', process: 'Natural', roastDate: '2025-12-12', weight: 250, price: 14.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.6', tastingNotes: 'Strawberry jam, milk chocolate, bergamot', comment: 'Festive crowd-pleaser over Christmas.', status: 'finished', finishedDate: '2026-01-14', rating: 4.5, favourite: true }
+    ];
+
+    function getBeans() {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(DEMO_BEANS));
+        return [...DEMO_BEANS];
+      }
+      try { return JSON.parse(raw); } catch { return []; }
+    }
+
+    function saveBeans(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      render();
+    }
+
+    function toggleDemoData() {
+      const current = getBeans();
+      if (current.length > 0 && confirm('Replace current list with the 20-bag demo year dataset? (Cancel to clear all beans instead)')) {
+        saveBeans([...DEMO_BEANS]);
+      } else if (confirm('Clear all beans so you can start your own cellar from scratch?')) {
+        saveBeans([]);
+      }
+    }
+
+    function daysSince(dateStr) {
+      if (!dateStr) return 0;
+      const d = new Date(dateStr + 'T00:00:00');
+      const now = new Date();
+      return Math.floor((now - d) / 86400000);
+    }
+
+    function setFilter(f, btn) {
+      currentFilter = f;
+      document.querySelectorAll('.filter-pills .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      render();
+    }
+
+    function render() {
+      const beans = getBeans();
+      const q = document.getElementById('searchInput').value.trim().toLowerCase();
+
+      const activeCount = beans.filter(b => b.status === 'active').length;
+      const finished = beans.filter(b => b.status === 'finished');
+      const favCount = beans.filter(b => b.favourite).length;
+      const rated = finished.filter(b => b.rating);
+      const avgRating = rated.length ? (rated.reduce((s, b) => s + Number(b.rating), 0) / rated.length).toFixed(1) : '—';
+
+      document.getElementById('statsBar').innerHTML = `
+        <div class="stat-card"><div class="label">Total Bags</div><div class="val">${beans.length}</div></div>
+        <div class="stat-card"><div class="label">In Rotation</div><div class="val">${activeCount}</div></div>
+        <div class="stat-card"><div class="label">Buy Again ♥</div><div class="val">${favCount}</div></div>
+        <div class="stat-card"><div class="label">Avg Rating</div><div class="val">${avgRating} ★</div></div>
+      `;
+
+      const filtered = beans.filter(b => {
+        if (currentFilter === 'active' && b.status !== 'active') return false;
+        if (currentFilter === 'finished' && b.status !== 'finished') return false;
+        if (currentFilter === 'fav' && !b.favourite) return false;
+        if (!q) return true;
+        const hay = [b.roaster, b.name, b.origin, b.variety, b.process, b.tastingNotes, b.comment, b.brewMethod].join(' ').toLowerCase();
+        return hay.includes(q);
+      }).sort((a, b) => (b.roastDate || '').localeCompare(a.roastDate || ''));
+
+      const grid = document.getElementById('beanGrid');
+      if (!filtered.length) {
+        grid.innerHTML = `<div class="empty full">No coffee beans match this filter. Click <strong>+ Add Beans</strong> to log a bag.</div>`;
+        return;
+      }
+
+      grid.innerHTML = filtered.map(b => {
+        const age = daysSince(b.roastDate);
+        const restTarget = Number(b.restDays || 14);
+        const restBadge = b.status === 'active'
+          ? (age >= restTarget
+              ? `<span class="badge rest-ok">✓ ${age}d off roast (Ready)</span>`
+              : `<span class="badge rest-wait">⏳ ${age}d / ${restTarget}d rest</span>`)
+          : `<span class="badge">Finished ${b.finishedDate || ''}</span>`;
+
+        return `
+          <article class="card ${b.status === 'finished' ? 'finished' : ''}">
+            <div>
+              <div class="card-top">
+                <div>
+                  <div class="roaster">${esc(b.roaster)}</div>
+                  <h3 class="bean-title">${esc(b.name)}</h3>
+                </div>
+                <button class="fav-btn ${b.favourite ? 'active' : ''}" title="Buy again favourite" onclick="toggleFav('${b.id}')">
+                  ${b.favourite ? '♥' : '♡'}
+                </button>
+              </div>
+              <div class="badges">
+                <span class="badge">🌍 ${esc(b.origin)}</span>
+                ${b.variety ? `<span class="badge">🌱 ${esc(b.variety)}</span>` : ''}
+                <span class="badge">⚗️ ${esc(b.process)}</span>
+                ${restBadge}
+              </div>
+              <div class="meta-line">
+                Roasted ${b.roastDate || '—'}${b.weight ? ` · ${b.weight}g` : ''}${b.price ? ` · £${Number(b.price).toFixed(2)}` : ''}${b.brewMethod ? ` · ${esc(b.brewMethod)}` : ''}
+              </div>
+              ${b.tastingNotes ? `<div class="notes"><strong>Notes:</strong> ${esc(b.tastingNotes)}</div>` : ''}
+              ${b.comment ? `<div class="notes" style="margin-top:6px;">💬 ${esc(b.comment)}</div>` : ''}
+              ${b.status === 'finished' && b.rating ? `
+                <div class="rating-row">
+                  <span style="color:var(--muted)">Rating</span>
+                  <span class="stars">${Number(b.rating).toFixed(1)} / 5.0 ★</span>
+                </div>` : ''}
+            </div>
+            <div class="card-actions">
+              ${b.status === 'active'
+                ? `<button class="primary" onclick="openFinishModal('${b.id}')">Finish &amp; Rate</button>`
+                : `<button onclick="reopenBean('${b.id}')">Reopen</button>`}
+              <button onclick="openEditModal('${b.id}')">Edit</button>
+              <button class="danger" onclick="deleteBean('${b.id}')">Delete</button>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    function esc(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
+    }
+
+    function openModal(id) { document.getElementById(id).classList.add('open'); }
+    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+    function openAddModal() {
+      document.getElementById('beanModalTitle').textContent = 'Add Coffee Beans';
+      document.getElementById('beanForm').reset();
+      document.getElementById('beanId').value = '';
+      document.getElementById('roastDate').value = new Date().toISOString().slice(0, 10);
+      openModal('beanModal');
+    }
+
+    function openEditModal(id) {
+      const b = getBeans().find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('beanModalTitle').textContent = 'Edit Coffee Beans';
+      document.getElementById('beanId').value = b.id;
+      document.getElementById('roaster').value = b.roaster || '';
+      document.getElementById('name').value = b.name || '';
+      document.getElementById('origin').value = b.origin || '';
+      document.getElementById('variety').value = b.variety || '';
+      document.getElementById('process').value = b.process || '';
+      document.getElementById('roastDate').value = b.roastDate || '';
+      document.getElementById('weight').value = b.weight || 250;
+      document.getElementById('price').value = b.price || '';
+      document.getElementById('restDays').value = b.restDays ?? 14;
+      document.getElementById('brewMethod').value = b.brewMethod || '';
+      document.getElementById('tastingNotes').value = b.tastingNotes || '';
+      document.getElementById('comment').value = b.comment || '';
+      openModal('beanModal');
+    }
+
+    function saveBean(e) {
+      e.preventDefault();
+      const beans = getBeans();
+      const id = document.getElementById('beanId').value;
+      const payload = {
+        roaster: document.getElementById('roaster').value.trim(),
+        name: document.getElementById('name').value.trim(),
+        origin: document.getElementById('origin').value.trim(),
+        variety: document.getElementById('variety').value.trim(),
+        process: document.getElementById('process').value.trim(),
+        roastDate: document.getElementById('roastDate').value,
+        weight: Number(document.getElementById('weight').value) || 250,
+        price: document.getElementById('price').value ? Number(document.getElementById('price').value) : null,
+        restDays: Number(document.getElementById('restDays').value) || 14,
+        brewMethod: document.getElementById('brewMethod').value.trim(),
+        tastingNotes: document.getElementById('tastingNotes').value.trim(),
+        comment: document.getElementById('comment').value.trim()
+      };
+
+      if (id) {
+        const idx = beans.findIndex(x => x.id === id);
+        if (idx > -1) beans[idx] = { ...beans[idx], ...payload };
+      } else {
+        beans.unshift({
+          id: 'bean_' + Date.now(),
+          ...payload,
+          status: 'active',
+          finishedDate: '',
+          rating: null,
+          favourite: false
+        });
+      }
+      saveBeans(beans);
+      closeModal('beanModal');
+    }
+
+    function openFinishModal(id) {
+      const b = getBeans().find(x => x.id === id);
+      if (!b) return;
+      document.getElementById('finishId').value = b.id;
+      document.getElementById('finishLabel').textContent = `${b.roaster} — ${b.name}`;
+      document.getElementById('finishedDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('rating').value = b.rating || '4.5';
+      document.getElementById('finishFav').checked = !!b.favourite;
+      document.getElementById('finishComment').value = b.comment || '';
+      openModal('finishModal');
+    }
+
+    function submitFinish(e) {
+      e.preventDefault();
+      const id = document.getElementById('finishId').value;
+      const beans = getBeans();
+      const idx = beans.findIndex(x => x.id === id);
+      if (idx > -1) {
+        beans[idx].status = 'finished';
+        beans[idx].finishedDate = document.getElementById('finishedDate').value;
+        beans[idx].rating = Number(document.getElementById('rating').value);
+        beans[idx].favourite = document.getElementById('finishFav').checked;
+        beans[idx].comment = document.getElementById('finishComment').value.trim();
+        saveBeans(beans);
+      }
+      closeModal('finishModal');
+    }
+
+    function reopenBean(id) {
+      const beans = getBeans();
+      const b = beans.find(x => x.id === id);
+      if (b) { b.status = 'active'; saveBeans(beans); }
+    }
+
+    function toggleFav(id) {
+      const beans = getBeans();
+      const b = beans.find(x => x.id === id);
+      if (b) { b.favourite = !b.favourite; saveBeans(beans); }
+    }
+
+    function deleteBean(id) {
+      if (!confirm('Delete this bag from your log?')) return;
+      saveBeans(getBeans().filter(x => x.id !== id));
+    }
+
+    function exportData() {
+      const blob = new Blob([JSON.stringify(getBeans(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `bean-log-backup-${new Date().toISOString().slice(0,10)}.json`;
+      a.click();
+    }
+
+    function importData(e) {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (Array.isArray(parsed)) {
+            saveBeans(parsed);
+            alert(`Imported ${parsed.length} coffee bags!`);
+          }
+        } catch { alert('Invalid JSON backup file.'); }
+      };
+      reader.readAsText(file);
+    }
+
+    // Coffee Wrapped Logic
+    function openWrapped() {
+      wrappedSlide = 0;
+      const now = new Date();
+      document.getElementById('wrapEnd').value = now.toISOString().slice(0, 10);
+      document.getElementById('wrapStart').value = `${now.getFullYear()}-01-01`;
+      renderWrapped();
+      openModal('wrappedModal');
+    }
+
+    function setWrappedRange(range, btn) {
+      wrappedRange = range;
+      wrappedSlide = 0;
+      document.querySelectorAll('.range-bar .pill').forEach(p => p.classList.remove('active'));
+      btn.classList.add('active');
+      document.getElementById('customDates').classList.toggle('open', range === 'custom');
+      renderWrapped();
+    }
+
+    function toggleWrappedMode() {
+      wrappedGridMode = !wrappedGridMode;
+      document.getElementById('viewModeBtn').textContent = wrappedGridMode ? 'Story Slides' : 'View Full Grid';
+      renderWrapped();
+    }
+
+    function getWrappedStats() {
+      const beans = getBeans();
+      const now = new Date();
+      let start = '0000-01-01';
+      let end = '9999-12-31';
+      let label = 'All Time';
+
+      if (wrappedRange === 'month') {
+        const y = now.getFullYear(), m = String(now.getMonth() + 1).padStart(2, '0');
+        start = `${y}-${m}-01`;
+        end = `${y}-${m}-31`;
+        label = now.toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+      } else if (wrappedRange === 'lastMonth') {
+        const d = new Date(now.getFullYear(), now.getMonth() - 1, 1);
+        const y = d.getFullYear(), m = String(d.getMonth() + 1).padStart(2, '0');
+        start = `${y}-${m}-01`;
+        end = `${y}-${m}-31`;
+        label = d.toLocaleString('en-GB', { month: 'long', year: 'numeric' });
+      } else if (wrappedRange === 'year') {
+        start = `${now.getFullYear()}-01-01`;
+        end = `${now.getFullYear()}-12-31`;
+        label = `${now.getFullYear()} Year in Coffee`;
+      } else if (wrappedRange === 'custom') {
+        start = document.getElementById('wrapStart').value || '0000-01-01';
+        end = document.getElementById('wrapEnd').value || '9999-12-31';
+        label = `${start} to ${end}`;
+      }
+
+      const items = beans.filter(b => {
+        const refDate = b.finishedDate || b.roastDate || '';
+        return refDate >= start && refDate <= end;
+      });
+
+      const topCount = (arr) => {
+        const map = {};
+        arr.filter(Boolean).forEach(v => { map[v] = (map[v] || 0) + 1; });
+        const sorted = Object.entries(map).sort((a, b) => b[1] - a[1]);
+        return sorted[0] ? `${sorted[0][0]} (${sorted[0][1]})` : '—';
+      };
+
+      const totalGrams = items.reduce((s, b) => s + (Number(b.weight) || 0), 0);
+      const totalSpend = items.reduce((s, b) => s + (Number(b.price) || 0), 0);
+      const rated = items.filter(b => b.rating);
+      const avgRating = rated.length ? (rated.reduce((s, b) => s + Number(b.rating), 0) / rated.length).toFixed(2) : '—';
+      const topBean = [...rated].sort((a, b) => b.rating - a.rating)[0];
+
+      return {
+        label,
+        count: items.length,
+        cups: Math.round(totalGrams / 15),
+        totalGrams,
+        totalSpend: totalSpend.toFixed(2),
+        topRoaster: topCount(items.map(b => b.roaster)),
+        topOrigin: topCount(items.map(b => b.origin?.split(',')[0].trim())),
+        topProcess: topCount(items.map(b => b.process)),
+        topVariety: topCount(items.map(b => b.variety)),
+        avgRating,
+        topBean: topBean ? `${topBean.roaster} — ${topBean.name} (${topBean.rating}★)` : '—',
+        favCount: items.filter(b => b.favourite).length
+      };
+    }
+
+    function renderWrapped() {
+      const s = getWrappedStats();
+      const body = document.getElementById('wrappedBody');
+
+      if (!s.count) {
+        body.innerHTML = `<div class="empty">No beans logged or finished during <strong>${esc(s.label)}</strong>.</div>`;
+        return;
+      }
+
+      if (wrappedGridMode) {
+        body.innerHTML = `
+          <div class="story-kicker" style="margin-bottom:8px;">${esc(s.label)}</div>
+          <div class="summary-grid">
+            <div class="sum-box"><h4>Bags Brewed</h4><p>${s.count} bags (~${s.cups} cups)</p></div>
+            <div class="sum-box"><h4>Total Beans &amp; Spend</h4><p>${(s.totalGrams/1000).toFixed(2)} kg · £${s.totalSpend}</p></div>
+            <div class="sum-box"><h4>Top Roaster</h4><p>${esc(s.topRoaster)}</p></div>
+            <div class="sum-box"><h4>Top Origin</h4><p>${esc(s.topOrigin)}</p></div>
+            <div class="sum-box"><h4>Signature Process</h4><p>${esc(s.topProcess)}</p></div>
+            <div class="sum-box"><h4>Favourite Variety</h4><p>${esc(s.topVariety)}</p></div>
+            <div class="sum-box"><h4>Average Rating</h4><p>${s.avgRating} / 5.0 ★ (${s.favCount} ♥)</p></div>
+            <div class="sum-box"><h4>Crown Jewel Bag</h4><p>${esc(s.topBean)}</p></div>
+          </div>
+        `;
+        return;
+      }
+
+      const slides = [
+        {
+          kicker: s.label,
+          big: `${s.count} Bags Brewed`,
+          sub: `That's ${(s.totalGrams / 1000).toFixed(2)} kg of specialty coffee — roughly ${s.cups} V60 pour-overs (£${s.totalSpend} invested in great mornings).`
+        },
+        {
+          kicker: 'Your Heavyweight Roaster',
+          big: s.topRoaster,
+          sub: `Leading your rotation alongside your favourite origin: ${s.topOrigin}.`
+        },
+        {
+          kicker: 'Palate Profile',
+          big: s.topProcess,
+          sub: `Your most-brewed processing style, paired most frequently with ${s.topVariety}.`
+        },
+        {
+          kicker: 'Crown Jewel of the Period',
+          big: s.topBean,
+          sub: `Average rating across your finished bags: ${s.avgRating} ★, with ${s.favCount} marked Buy Again.`
+        }
+      ];
+
+      const cur = slides[wrappedSlide % slides.length];
+      body.innerHTML = `
+        <div class="story-card">
+          <div>
+            <div class="story-kicker">${esc(cur.kicker)}</div>
+            <div class="story-big">${esc(cur.big)}</div>
+            <p class="story-sub">${esc(cur.sub)}</p>
+          </div>
+          <div class="story-nav">
+            <button type="button" onclick="stepSlide(-1)">← Prev</button>
+            <div class="dots">
+              ${slides.map((_, i) => `<span class="dot ${i === wrappedSlide ? 'active' : ''}"></span>`).join('')}
+            </div>
+            <button type="button" onclick="stepSlide(1)">Next →</button>
+          </div>
+        </div>
+      `;
+    }
+
+    function stepSlide(dir) {
+      wrappedSlide = (wrappedSlide + dir + 4) % 4;
+      renderWrapped();
+    }
+
+    function copyWrappedSummary() {
+      const s = getWrappedStats();
+      const text = [
+        `☕ Coffee Wrapped (${s.label})`,
+        `• Bags: ${s.count} (${(s.totalGrams/1000).toFixed(2)} kg / ~${s.cups} cups)`,
+        `• Top Roaster: ${s.topRoaster}`,
+        `• Top Origin: ${s.topOrigin}`,
+        `• Top Process: ${s.topProcess} | Variety: ${s.topVariety}`,
+        `• Avg Rating: ${s.avgRating} ★ | Top Bag: ${s.topBean}`
+      ].join('\n');
+      navigator.clipboard.writeText(text).then(() => alert('Coffee Wrapped summary copied to clipboard!'));
+    }
+
+    setupPWA();
+    render();
+  </script>
+</body>
+</html>
