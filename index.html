@@ -8,8 +8,9 @@
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <meta name="apple-mobile-web-app-title" content="Bean Log" />
   <title>Bean Log — Specialty Coffee Tracker</title>
-  <link id="pwa-manifest" rel="manifest" />
-  <link id="apple-touch-icon" rel="apple-touch-icon" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
     :root {
       --bg: #14100d;
@@ -599,65 +600,8 @@
     let wrappedGridMode = false;
     let deferredPrompt = null;
 
-    // 1. Dynamic PWA Manifest & Canvas Icons (keeps icons self-contained)
-    function setupPWA() {
-      function makeIcon(size) {
-        const c = document.createElement('canvas');
-        c.width = size; c.height = size;
-        const ctx = c.getContext('2d');
-        const grad = ctx.createLinearGradient(0, 0, size, size);
-        grad.addColorStop(0, '#d9823b');
-        grad.addColorStop(1, '#5e2c0d');
-        ctx.fillStyle = grad;
-        ctx.beginPath();
-        ctx.roundRect(0, 0, size, size, size * 0.22);
-        ctx.fill();
-
-        // Coffee bean emblem
-        ctx.save();
-        ctx.translate(size / 2, size / 2);
-        ctx.rotate(-0.45);
-        ctx.fillStyle = '#1e130c';
-        ctx.beginPath();
-        ctx.ellipse(0, 0, size * 0.24, size * 0.34, 0, 0, Math.PI * 2);
-        ctx.fill();
-
-        ctx.strokeStyle = '#f5efe8';
-        ctx.lineWidth = size * 0.035;
-        ctx.lineCap = 'round';
-        ctx.beginPath();
-        ctx.moveTo(0, -size * 0.26);
-        ctx.bezierCurveTo(size * 0.08, -size * 0.08, -size * 0.08, size * 0.08, 0, size * 0.26);
-        ctx.stroke();
-        ctx.restore();
-        return c.toDataURL('image/png');
-      }
-
-      const icon192 = makeIcon(192);
-      const icon512 = makeIcon(512);
-      document.getElementById('apple-touch-icon').href = icon192;
-
-      const manifest = {
-        name: 'Bean Log — Specialty Coffee Tracker',
-        short_name: 'Bean Log',
-        description: 'Offline specialty coffee cellar, dial-in notes, and Coffee Wrapped summaries.',
-        start_url: './index.html',
-        scope: './',
-        display: 'standalone',
-        orientation: 'portrait',
-        background_color: '#14100d',
-        theme_color: '#1e1611',
-        icons: [
-          { src: icon192, sizes: '192x192', type: 'image/png', purpose: 'any maskable' },
-          { src: icon512, sizes: '512x512', type: 'image/png', purpose: 'any maskable' }
-        ]
-      };
-      const blob = new Blob([JSON.stringify(manifest)], { type: 'application/manifest+json' });
-      document.getElementById('pwa-manifest').href = URL.createObjectURL(blob);
-
-      if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
-        navigator.serviceWorker.register('./sw.js').catch(() => {});
-      }
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      navigator.serviceWorker.register('./sw.js').catch(() => {});
     }
 
     window.addEventListener('beforeinstallprompt', (e) => {
@@ -1129,7 +1073,6 @@
       navigator.clipboard.writeText(text).then(() => alert('Coffee Wrapped summary copied to clipboard!'));
     }
 
-    setupPWA();
     render();
   </script>
 </body>
