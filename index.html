@@ -310,6 +310,94 @@
       margin-top: 8px;
     }
 
+    /* Bag Label Photo Thumbnail on Card */
+    .photo-strip {
+      margin-top: 10px;
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 9px;
+      cursor: pointer;
+    }
+    .photo-strip:hover { border-color: var(--accent); }
+    .photo-thumb {
+      width: 48px;
+      height: 48px;
+      border-radius: 8px;
+      object-fit: cover;
+      flex-shrink: 0;
+      border: 1px solid var(--border);
+    }
+    .photo-caption {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.3;
+    }
+    .photo-caption strong {
+      display: block;
+      color: var(--text);
+      font-size: 0.82rem;
+    }
+
+    /* Photo Picker Box inside Modal */
+    .photo-picker-box {
+      background: var(--surface-2);
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .photo-picker-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 6px;
+    }
+    .photo-preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 10px;
+    }
+    .photo-preview-img {
+      width: 72px;
+      height: 72px;
+      border-radius: 10px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+    }
+    .photo-meta-text {
+      font-size: 0.76rem;
+      color: var(--muted);
+      flex: 1;
+    }
+
+    /* Lightbox Modal */
+    .lightbox-backdrop {
+      z-index: 80;
+      background: rgba(0, 0, 0, 0.9);
+    }
+    .lightbox-box {
+      max-width: 720px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .lightbox-img {
+      width: 100%;
+      max-height: 72dvh;
+      object-fit: contain;
+      border-radius: 10px;
+      background: #0d0a08;
+    }
+
     /* Rest-Window Progress Bar */
     .rest-box {
       margin-top: 10px;
@@ -859,6 +947,22 @@
             <input id="tastingNotes" placeholder="e.g. Bergamot, white peach, jasmine" />
           </div>
           <div class="full">
+            <label>Bag / Label Photo</label>
+            <div class="photo-picker-box">
+              <div class="photo-picker-actions">
+                <button type="button" onclick="document.getElementById('cameraInput').click()">📷 Take Photo</button>
+                <button type="button" onclick="document.getElementById('galleryInput').click()">🖼 Choose Image</button>
+                <button type="button" id="removePhotoBtn" class="danger" style="display:none" onclick="clearDraftPhoto()">Remove Photo</button>
+              </div>
+              <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoFile(event)" />
+              <input id="galleryInput" type="file" accept="image/*" style="display:none" onchange="handlePhotoFile(event)" />
+              <div id="photoPreviewWrap" class="photo-preview-row" style="display:none">
+                <img id="photoPreviewImg" class="photo-preview-img" alt="Bag label preview" />
+                <div id="photoMetaText" class="photo-meta-text"></div>
+              </div>
+            </div>
+          </div>
+          <div class="full">
             <label>Dial-In &amp; Personal Notes</label>
             <textarea id="comment" placeholder="Water temp, recipe tweaks, impressions..."></textarea>
           </div>
@@ -868,6 +972,18 @@
           <button type="submit" class="primary">Save Beans</button>
         </div>
       </form>
+    </div>
+  </div>
+
+  <!-- Photo Lightbox Modal -->
+  <div class="modal-backdrop lightbox-backdrop" id="lightboxModal" onclick="if(event.target.id==='lightboxModal') closeModal('lightboxModal')">
+    <div class="lightbox-box">
+      <div class="modal-header" style="margin-bottom:4px;">
+        <h2 id="lightboxTitle">Bag Label Photo</h2>
+        <button type="button" onclick="closeModal('lightboxModal')">✕</button>
+      </div>
+      <img id="lightboxImg" class="lightbox-img" alt="Full bag label" />
+      <div id="lightboxSub" style="font-size:0.82rem;color:var(--muted)"></div>
     </div>
   </div>
 
@@ -966,6 +1082,7 @@
     let wrappedSlide = 0;
     let wrappedGridMode = false;
     let deferredPrompt = null;
+    let draftPhotoData = '';
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -997,26 +1114,26 @@
     });
 
     const DEMO_BEANS = [
-      { id: 'b1', roaster: 'Curve Roasters', name: 'Bumba Hill', origin: 'Burundi, Kayanza', variety: 'Red Bourbon', process: 'Natural', roastDate: '2026-11-29', weight: 250, price: 14.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.8', tastingNotes: 'Blood orange, dark honey, hibiscus', comment: 'Still resting — smells wildly fruity through the valve.', status: 'active', finishedDate: '', rating: null, favourite: false },
-      { id: 'b2', roaster: 'Square Mile', name: 'Worka Sakaro', origin: 'Ethiopia, Gedeb', variety: '74110 & 74112', process: 'Washed', roastDate: '2026-11-18', weight: 350, price: 16.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.4', tastingNotes: 'Jasmine, white peach, lemon verbena', comment: 'Super clean floral clarity at 95°C.', status: 'active', finishedDate: '', rating: null, favourite: true },
-      { id: 'b3', roaster: 'DAK Coffee Roasters', name: 'Milky Cake', origin: 'Colombia, Huila', variety: 'Castillo', process: 'Thermal Shock Washed', roastDate: '2026-11-12', weight: 250, price: 18.5, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Cardamom, pistachio, vanilla sponge', comment: 'Unmistakable spiced bakery aroma. Incredible cup.', status: 'active', finishedDate: '', rating: null, favourite: true },
-      { id: 'b4', roaster: 'Curve Roasters', name: 'Nafuna', origin: 'Uganda, Sipi Falls', variety: 'SL14 & SL28', process: 'Washed', roastDate: '2026-10-28', weight: 250, price: 13.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Redcurrant, brown sugar, mandarin', comment: 'Juicy Kenyan-style acidity with great sweetness.', status: 'finished', finishedDate: '2026-11-24', rating: 4.5, favourite: true },
-      { id: 'b5', roaster: 'Tim Wendelboe', name: 'Finca Tamana', origin: 'Colombia, Huila', variety: 'Pink Bourbon', process: 'Washed', roastDate: '2026-10-14', weight: 250, price: 17.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.2', tastingNotes: 'Pink grapefruit, cane sugar, floral', comment: 'Textbook Pink Bourbon vibrancy.', status: 'finished', finishedDate: '2026-11-10', rating: 5.0, favourite: true },
-      { id: 'b6', roaster: 'Round Hill Roastery', name: 'La Palma y El Tucán', origin: 'Colombia, Zipacón', variety: 'Gesha', process: 'Anoxic Natural', roastDate: '2026-09-25', weight: 150, price: 24.0, restDays: 18, brewMethod: 'V60 · K-Ultra 6.8', tastingNotes: 'Passionfruit, bergamot, cacao nib', comment: 'Intense tropical aromatics without tasting boozy.', status: 'finished', finishedDate: '2026-10-22', rating: 5.0, favourite: true },
-      { id: 'b7', roaster: 'La Cabra', name: 'Potrero Grande', origin: 'Guatemala, Huehuetenango', variety: 'Caturra', process: 'Washed', roastDate: '2026-09-08', weight: 250, price: 15.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Green apple, caramel, almond', comment: 'Crisp and effortless morning pour-over.', status: 'finished', finishedDate: '2026-10-05', rating: 4.0, favourite: false },
-      { id: 'b8', roaster: 'Sey Coffee', name: 'Astrid Medina', origin: 'Colombia, Tolima', variety: 'Pink Bourbon', process: 'Washed', roastDate: '2026-08-20', weight: 250, price: 21.0, restDays: 21, brewMethod: 'V60 · K-Ultra 6.0', tastingNotes: 'Nectarine, honeysuckle, lime', comment: 'Needed 3 full weeks of rest, then exploded with sweetness.', status: 'finished', finishedDate: '2026-09-24', rating: 5.0, favourite: true },
-      { id: 'b9', roaster: 'Manhattan Coffee Roasters', name: 'Letty Bermudez', origin: 'Colombia, Cauca', variety: 'Pink Bourbon', process: 'Thermal Shock', roastDate: '2026-08-03', weight: 250, price: 22.0, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Peach rings, white florals, mango', comment: 'Pure peach candy in the cup.', status: 'finished', finishedDate: '2026-09-02', rating: 4.5, favourite: true },
-      { id: 'b10', roaster: 'Colonna Coffee', name: 'Kieni AA', origin: 'Kenya, Nyeri', variety: 'SL28 & SL34', process: 'Washed', roastDate: '2026-07-16', weight: 250, price: 16.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.3', tastingNotes: 'Blackcurrant, rhubarb, blood orange', comment: 'Classic punchy Nyeri blackcurrant.', status: 'finished', finishedDate: '2026-08-14', rating: 4.5, favourite: true },
-      { id: 'b11', roaster: 'Friedhats', name: 'Ethiopia Bochesa', origin: 'Ethiopia, Sidama', variety: '74158', process: 'Natural', roastDate: '2026-06-28', weight: 250, price: 16.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.7', tastingNotes: 'Blueberry compote, lavender, milk chocolate', comment: 'Silky body, great iced as Japanese flash brew too.', status: 'finished', finishedDate: '2026-07-26', rating: 4.0, favourite: false },
-      { id: 'b12', roaster: 'Origin Coffee', name: 'Los Altos', origin: 'Nicaragua, Nueva Segovia', variety: 'Java', process: 'Honey', roastDate: '2026-06-05', weight: 250, price: 14.0, restDays: 12, brewMethod: 'Vivamoca Espresso', tastingNotes: 'Apricot jam, hazelnut, nougat', comment: 'Pulled syrupy shots on the Vivamoca.', status: 'finished', finishedDate: '2026-07-04', rating: 4.0, favourite: false },
-      { id: 'b13', roaster: 'Assembly Coffee', name: 'Finca Soledad', origin: 'Ecuador, Intag Valley', variety: 'Sidra', process: 'Washed', roastDate: '2026-05-15', weight: 200, price: 23.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.3', tastingNotes: 'Raspberry, rosewater, mandarin', comment: 'Sidra elegance is unmatched. Worth every penny.', status: 'finished', finishedDate: '2026-06-12', rating: 5.0, favourite: true },
-      { id: 'b14', roaster: 'Ozone Coffee', name: 'Las Lajas', origin: 'Costa Rica, Alajuela', variety: 'Caturra & Catuai', process: 'Black Honey', roastDate: '2026-04-24', weight: 250, price: 14.5, restDays: 12, brewMethod: 'V60 · K-Ultra 6.6', tastingNotes: 'Red grape, fig, toasted pecan', comment: 'Rich, rounded sweetness.', status: 'finished', finishedDate: '2026-05-20', rating: 3.5, favourite: false },
-      { id: 'b15', roaster: 'Hasbean', name: 'Finca El Puente', origin: 'Honduras, Marcala', variety: 'Pacamara', process: 'Washed', roastDate: '2026-04-02', weight: 250, price: 13.5, restDays: 12, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Sweet lime, plum, cocoa', comment: 'Huge beans, lovely balanced acidity.', status: 'finished', finishedDate: '2026-04-29', rating: 4.0, favourite: false },
-      { id: 'b16', roaster: 'Curve Roasters', name: 'Gitesi', origin: 'Rwanda, Karongi', variety: 'Red Bourbon', process: 'Washed', roastDate: '2026-03-14', weight: 250, price: 13.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.4', tastingNotes: 'Cranberry, orange blossom, treacle', comment: 'Bright and floral Rwandan.', status: 'finished', finishedDate: '2026-04-10', rating: 4.0, favourite: false },
-      { id: 'b17', roaster: 'Square Mile', name: 'Red Brick', origin: 'Blend (Brazil & Colombia)', variety: 'Catuai & Castillo', process: 'Natural & Washed', roastDate: '2026-02-22', weight: 350, price: 14.5, restDays: 10, brewMethod: 'Vivamoca Espresso', tastingNotes: 'Cherry, dark chocolate, marzipan', comment: 'Reliable espresso staple.', status: 'finished', finishedDate: '2026-03-21', rating: 4.0, favourite: false },
-      { id: 'b18', roaster: 'DAK Coffee Roasters', name: 'Coco Bongo', origin: 'Colombia, Quindío', variety: 'Castillo', process: 'Co-fermented Natural', roastDate: '2026-02-01', weight: 250, price: 19.0, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Pineapple, coconut cream, mango', comment: 'Like drinking a piña colada filter.', status: 'finished', finishedDate: '2026-02-28', rating: 4.5, favourite: true },
-      { id: 'b19', roaster: 'Tim Wendelboe', name: 'Kapsokisio', origin: 'Kenya, Mount Elgon', variety: 'SL28 & SL34', process: 'Washed', roastDate: '2026-01-10', weight: 250, price: 17.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.2', tastingNotes: 'Redcurrant, gooseberry, hibiscus', comment: 'Laser-focused Nordic roast.', status: 'finished', finishedDate: '2026-02-06', rating: 4.5, favourite: true },
-      { id: 'b20', roaster: 'Round Hill Roastery', name: 'Hambela Wamena', origin: 'Ethiopia, Guji', variety: 'Heirloom', process: 'Natural', roastDate: '2025-12-12', weight: 250, price: 14.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.6', tastingNotes: 'Strawberry jam, milk chocolate, bergamot', comment: 'Festive crowd-pleaser over Christmas.', status: 'finished', finishedDate: '2026-01-14', rating: 4.5, favourite: true }
+      { id: 'b1', roaster: 'Curve Roasters', name: 'Bumba Hill', origin: 'Burundi, Kayanza', variety: 'Red Bourbon', process: 'Natural', roastDate: '2026-11-29', weight: 250, price: 14.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.8', tastingNotes: 'Blood orange, dark honey, hibiscus', comment: 'Still resting — smells wildly fruity through the valve.', photo: '', status: 'active', finishedDate: '', rating: null, favourite: false },
+      { id: 'b2', roaster: 'Square Mile', name: 'Worka Sakaro', origin: 'Ethiopia, Gedeb', variety: '74110 & 74112', process: 'Washed', roastDate: '2026-11-18', weight: 350, price: 16.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.4', tastingNotes: 'Jasmine, white peach, lemon verbena', comment: 'Super clean floral clarity at 95°C.', photo: '', status: 'active', finishedDate: '', rating: null, favourite: true },
+      { id: 'b3', roaster: 'DAK Coffee Roasters', name: 'Milky Cake', origin: 'Colombia, Huila', variety: 'Castillo', process: 'Thermal Shock Washed', roastDate: '2026-11-12', weight: 250, price: 18.5, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Cardamom, pistachio, vanilla sponge', comment: 'Unmistakable spiced bakery aroma. Incredible cup.', photo: '', status: 'active', finishedDate: '', rating: null, favourite: true },
+      { id: 'b4', roaster: 'Curve Roasters', name: 'Nafuna', origin: 'Uganda, Sipi Falls', variety: 'SL14 & SL28', process: 'Washed', roastDate: '2026-10-28', weight: 250, price: 13.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Redcurrant, brown sugar, mandarin', comment: 'Juicy Kenyan-style acidity with great sweetness.', photo: '', status: 'finished', finishedDate: '2026-11-24', rating: 4.5, favourite: true },
+      { id: 'b5', roaster: 'Tim Wendelboe', name: 'Finca Tamana', origin: 'Colombia, Huila', variety: 'Pink Bourbon', process: 'Washed', roastDate: '2026-10-14', weight: 250, price: 17.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.2', tastingNotes: 'Pink grapefruit, cane sugar, floral', comment: 'Textbook Pink Bourbon vibrancy.', photo: '', status: 'finished', finishedDate: '2026-11-10', rating: 5.0, favourite: true },
+      { id: 'b6', roaster: 'Round Hill Roastery', name: 'La Palma y El Tucán', origin: 'Colombia, Zipacón', variety: 'Gesha', process: 'Anoxic Natural', roastDate: '2026-09-25', weight: 150, price: 24.0, restDays: 18, brewMethod: 'V60 · K-Ultra 6.8', tastingNotes: 'Passionfruit, bergamot, cacao nib', comment: 'Intense tropical aromatics without tasting boozy.', photo: '', status: 'finished', finishedDate: '2026-10-22', rating: 5.0, favourite: true },
+      { id: 'b7', roaster: 'La Cabra', name: 'Potrero Grande', origin: 'Guatemala, Huehuetenango', variety: 'Caturra', process: 'Washed', roastDate: '2026-09-08', weight: 250, price: 15.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Green apple, caramel, almond', comment: 'Crisp and effortless morning pour-over.', photo: '', status: 'finished', finishedDate: '2026-10-05', rating: 4.0, favourite: false },
+      { id: 'b8', roaster: 'Sey Coffee', name: 'Astrid Medina', origin: 'Colombia, Tolima', variety: 'Pink Bourbon', process: 'Washed', roastDate: '2026-08-20', weight: 250, price: 21.0, restDays: 21, brewMethod: 'V60 · K-Ultra 6.0', tastingNotes: 'Nectarine, honeysuckle, lime', comment: 'Needed 3 full weeks of rest, then exploded with sweetness.', photo: '', status: 'finished', finishedDate: '2026-09-24', rating: 5.0, favourite: true },
+      { id: 'b9', roaster: 'Manhattan Coffee Roasters', name: 'Letty Bermudez', origin: 'Colombia, Cauca', variety: 'Pink Bourbon', process: 'Thermal Shock', roastDate: '2026-08-03', weight: 250, price: 22.0, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Peach rings, white florals, mango', comment: 'Pure peach candy in the cup.', photo: '', status: 'finished', finishedDate: '2026-09-02', rating: 4.5, favourite: true },
+      { id: 'b10', roaster: 'Colonna Coffee', name: 'Kieni AA', origin: 'Kenya, Nyeri', variety: 'SL28 & SL34', process: 'Washed', roastDate: '2026-07-16', weight: 250, price: 16.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.3', tastingNotes: 'Blackcurrant, rhubarb, blood orange', comment: 'Classic punchy Nyeri blackcurrant.', photo: '', status: 'finished', finishedDate: '2026-08-14', rating: 4.5, favourite: true },
+      { id: 'b11', roaster: 'Friedhats', name: 'Ethiopia Bochesa', origin: 'Ethiopia, Sidama', variety: '74158', process: 'Natural', roastDate: '2026-06-28', weight: 250, price: 16.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.7', tastingNotes: 'Blueberry compote, lavender, milk chocolate', comment: 'Silky body, great iced as Japanese flash brew too.', photo: '', status: 'finished', finishedDate: '2026-07-26', rating: 4.0, favourite: false },
+      { id: 'b12', roaster: 'Origin Coffee', name: 'Los Altos', origin: 'Nicaragua, Nueva Segovia', variety: 'Java', process: 'Honey', roastDate: '2026-06-05', weight: 250, price: 14.0, restDays: 12, brewMethod: 'Vivamoca Espresso', tastingNotes: 'Apricot jam, hazelnut, nougat', comment: 'Pulled syrupy shots on the Vivamoca.', photo: '', status: 'finished', finishedDate: '2026-07-04', rating: 4.0, favourite: false },
+      { id: 'b13', roaster: 'Assembly Coffee', name: 'Finca Soledad', origin: 'Ecuador, Intag Valley', variety: 'Sidra', process: 'Washed', roastDate: '2026-05-15', weight: 200, price: 23.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.3', tastingNotes: 'Raspberry, rosewater, mandarin', comment: 'Sidra elegance is unmatched. Worth every penny.', photo: '', status: 'finished', finishedDate: '2026-06-12', rating: 5.0, favourite: true },
+      { id: 'b14', roaster: 'Ozone Coffee', name: 'Las Lajas', origin: 'Costa Rica, Alajuela', variety: 'Caturra & Catuai', process: 'Black Honey', roastDate: '2026-04-24', weight: 250, price: 14.5, restDays: 12, brewMethod: 'V60 · K-Ultra 6.6', tastingNotes: 'Red grape, fig, toasted pecan', comment: 'Rich, rounded sweetness.', photo: '', status: 'finished', finishedDate: '2026-05-20', rating: 3.5, favourite: false },
+      { id: 'b15', roaster: 'Hasbean', name: 'Finca El Puente', origin: 'Honduras, Marcala', variety: 'Pacamara', process: 'Washed', roastDate: '2026-04-02', weight: 250, price: 13.5, restDays: 12, brewMethod: 'V60 · K-Ultra 6.5', tastingNotes: 'Sweet lime, plum, cocoa', comment: 'Huge beans, lovely balanced acidity.', photo: '', status: 'finished', finishedDate: '2026-04-29', rating: 4.0, favourite: false },
+      { id: 'b16', roaster: 'Curve Roasters', name: 'Gitesi', origin: 'Rwanda, Karongi', variety: 'Red Bourbon', process: 'Washed', roastDate: '2026-03-14', weight: 250, price: 13.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.4', tastingNotes: 'Cranberry, orange blossom, treacle', comment: 'Bright and floral Rwandan.', photo: '', status: 'finished', finishedDate: '2026-04-10', rating: 4.0, favourite: false },
+      { id: 'b17', roaster: 'Square Mile', name: 'Red Brick', origin: 'Blend (Brazil & Colombia)', variety: 'Catuai & Castillo', process: 'Natural & Washed', roastDate: '2026-02-22', weight: 350, price: 14.5, restDays: 10, brewMethod: 'Vivamoca Espresso', tastingNotes: 'Cherry, dark chocolate, marzipan', comment: 'Reliable espresso staple.', photo: '', status: 'finished', finishedDate: '2026-03-21', rating: 4.0, favourite: false },
+      { id: 'b18', roaster: 'DAK Coffee Roasters', name: 'Coco Bongo', origin: 'Colombia, Quindío', variety: 'Castillo', process: 'Co-fermented Natural', roastDate: '2026-02-01', weight: 250, price: 19.0, restDays: 14, brewMethod: 'V60 · K-Ultra 7.0', tastingNotes: 'Pineapple, coconut cream, mango', comment: 'Like drinking a piña colada filter.', photo: '', status: 'finished', finishedDate: '2026-02-28', rating: 4.5, favourite: true },
+      { id: 'b19', roaster: 'Tim Wendelboe', name: 'Kapsokisio', origin: 'Kenya, Mount Elgon', variety: 'SL28 & SL34', process: 'Washed', roastDate: '2026-01-10', weight: 250, price: 17.5, restDays: 14, brewMethod: 'V60 · K-Ultra 6.2', tastingNotes: 'Redcurrant, gooseberry, hibiscus', comment: 'Laser-focused Nordic roast.', photo: '', status: 'finished', finishedDate: '2026-02-06', rating: 4.5, favourite: true },
+      { id: 'b20', roaster: 'Round Hill Roastery', name: 'Hambela Wamena', origin: 'Ethiopia, Guji', variety: 'Heirloom', process: 'Natural', roastDate: '2025-12-12', weight: 250, price: 14.0, restDays: 14, brewMethod: 'V60 · K-Ultra 6.6', tastingNotes: 'Strawberry jam, milk chocolate, bergamot', comment: 'Festive crowd-pleaser over Christmas.', photo: '', status: 'finished', finishedDate: '2026-01-14', rating: 4.5, favourite: true }
     ];
 
     function getBeans() {
@@ -1029,8 +1146,83 @@
     }
 
     function saveBeans(list) {
-      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      render();
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        render();
+      } catch (err) {
+        alert('Storage limit reached! Try removing or compressing a photo, or export a JSON backup first.');
+      }
+    }
+
+    // Bag Label Photo Compression & Draft State
+    function updatePhotoDraftUI(dataUrl) {
+      draftPhotoData = dataUrl || '';
+      const wrap = document.getElementById('photoPreviewWrap');
+      const img = document.getElementById('photoPreviewImg');
+      const meta = document.getElementById('photoMetaText');
+      const remBtn = document.getElementById('removePhotoBtn');
+
+      if (!draftPhotoData) {
+        wrap.style.display = 'none';
+        remBtn.style.display = 'none';
+        img.src = '';
+        meta.textContent = '';
+        return;
+      }
+
+      const approxKB = Math.round((draftPhotoData.length * 3) / 4 / 1024);
+      img.src = draftPhotoData;
+      meta.textContent = `Attached label photo (~${approxKB} KB compressed JPEG)`;
+      wrap.style.display = 'flex';
+      remBtn.style.display = 'inline-flex';
+    }
+
+    function clearDraftPhoto() {
+      document.getElementById('cameraInput').value = '';
+      document.getElementById('galleryInput').value = '';
+      updatePhotoDraftUI('');
+    }
+
+    function compressImageFile(file, maxWidth = 640, quality = 0.72) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const im = new Image();
+          im.onload = () => {
+            const scale = im.width > maxWidth ? maxWidth / im.width : 1;
+            const canvas = document.createElement('canvas');
+            canvas.width = Math.max(1, Math.round(im.width * scale));
+            canvas.height = Math.max(1, Math.round(im.height * scale));
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(im, 0, 0, canvas.width, canvas.height);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          im.onerror = reject;
+          im.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
+    }
+
+    async function handlePhotoFile(e) {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        const compressed = await compressImageFile(file, 640, 0.72);
+        updatePhotoDraftUI(compressed);
+      } catch {
+        alert('Could not process that image. Please try another photo.');
+      }
+    }
+
+    function openLightbox(id) {
+      const b = getBeans().find(x => x.id === id);
+      if (!b || !b.photo) return;
+      document.getElementById('lightboxTitle').textContent = `${b.roaster} — ${b.name}`;
+      document.getElementById('lightboxImg').src = b.photo;
+      document.getElementById('lightboxSub').textContent = `${b.origin}${b.variety ? ` · ${b.variety}` : ''} · ${b.process}`;
+      openModal('lightboxModal');
     }
 
     function toggleDemoData() {
@@ -1145,6 +1337,16 @@
           ? `<span class="badge">✓ Finished ${b.finishedDate || ''}</span>`
           : '';
 
+        const photoStrip = b.photo
+          ? `<div class="photo-strip" onclick="openLightbox('${b.id}')">
+               <img class="photo-thumb" src="${b.photo}" alt="Bag label for ${esc(b.name)}" />
+               <div class="photo-caption">
+                 <strong>Bag Label Photo</strong>
+                 Tap to view full size
+               </div>
+             </div>`
+          : '';
+
         return `
           <article class="card ${b.status === 'finished' ? 'finished' : ''}">
             <div>
@@ -1166,6 +1368,7 @@
               <div class="meta-line">
                 Roasted ${b.roastDate || '—'}${b.weight ? ` · ${b.weight}g` : ''}${b.price ? ` · £${Number(b.price).toFixed(2)}` : ''}${b.brewMethod ? ` · ${esc(b.brewMethod)}` : ''}
               </div>
+              ${photoStrip}
               ${renderRestBar(b)}
               ${renderNoteChips(b.tastingNotes)}
               ${b.comment ? `<div class="notes">💬 ${esc(b.comment)}</div>` : ''}
@@ -1205,6 +1408,7 @@
       document.getElementById('beanForm').reset();
       document.getElementById('beanId').value = '';
       document.getElementById('roastDate').value = new Date().toISOString().slice(0, 10);
+      updatePhotoDraftUI('');
       openModal('beanModal');
     }
 
@@ -1225,6 +1429,7 @@
       document.getElementById('brewMethod').value = b.brewMethod || '';
       document.getElementById('tastingNotes').value = b.tastingNotes || '';
       document.getElementById('comment').value = b.comment || '';
+      updatePhotoDraftUI(b.photo || '');
       openModal('beanModal');
     }
 
@@ -1244,7 +1449,8 @@
         restDays: Number(document.getElementById('restDays').value) || 14,
         brewMethod: document.getElementById('brewMethod').value.trim(),
         tastingNotes: document.getElementById('tastingNotes').value.trim(),
-        comment: document.getElementById('comment').value.trim()
+        comment: document.getElementById('comment').value.trim(),
+        photo: draftPhotoData || ''
       };
 
       if (id) {
