@@ -374,7 +374,7 @@
       flex: 1;
     }
 
-    /* Lightbox Modal */
+    /* Lightbox Modal & Share Card Preview Modal */
     .lightbox-backdrop {
       z-index: 80;
       background: rgba(0, 0, 0, 0.9);
@@ -704,6 +704,39 @@
       margin: 0 0 14px;
     }
 
+    /* Bag Photo Collage Strip on Wrapped Slide 1 */
+    .wrapped-photo-reel {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+    }
+    .wrapped-reel-card {
+      flex: 0 0 88px;
+      background: rgba(0, 0, 0, 0.32);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 12px;
+      padding: 5px;
+      text-align: center;
+    }
+    .wrapped-reel-card img {
+      width: 100%;
+      height: 76px;
+      object-fit: cover;
+      border-radius: 8px;
+      display: block;
+    }
+    .wrapped-reel-card span {
+      display: block;
+      font-size: 0.68rem;
+      color: #e4d6c9;
+      margin-top: 4px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
     /* Ranked Breakdown Bars inside Wrapped Slides */
     .rank-list {
       display: flex;
@@ -772,6 +805,20 @@
       border-color: rgba(240, 180, 41, 0.6);
       background: rgba(240, 180, 41, 0.12);
     }
+    .podium-left {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+    .podium-thumb {
+      width: 44px;
+      height: 44px;
+      border-radius: 8px;
+      object-fit: cover;
+      border: 1px solid rgba(255, 255, 255, 0.18);
+      flex-shrink: 0;
+    }
     .persona-pill-row {
       display: flex;
       flex-wrap: wrap;
@@ -827,10 +874,15 @@
     .sum-box p { margin: 0; font-size: 1.02rem; font-weight: 700; }
     .wrapped-footer {
       display: flex;
+      flex-wrap: wrap;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       padding-top: 12px;
       margin-top: auto;
+    }
+    .wrapped-footer-right {
+      display: flex;
+      gap: 8px;
     }
     .empty {
       text-align: center;
@@ -987,6 +1039,21 @@
     </div>
   </div>
 
+  <!-- Shareable Wrapped Image Card Modal -->
+  <div class="modal-backdrop lightbox-backdrop" id="shareCardModal" onclick="if(event.target.id==='shareCardModal') closeModal('shareCardModal')">
+    <div class="lightbox-box" style="max-width:460px;">
+      <div class="modal-header" style="margin-bottom:4px;">
+        <h2>📸 Coffee Wrapped Card</h2>
+        <button type="button" onclick="closeModal('shareCardModal')">✕</button>
+      </div>
+      <img id="shareCardImg" class="lightbox-img" style="max-height:66dvh;border-radius:14px;" alt="Shareable Coffee Wrapped summary card" />
+      <div style="display:flex;gap:8px;justify-content:flex-end;">
+        <button type="button" id="nativeShareBtn" onclick="nativeShareWrappedCard()">📤 Share</button>
+        <button type="button" class="primary" onclick="downloadWrappedCard()">⬇ Save Image</button>
+      </div>
+    </div>
+  </div>
+
   <!-- Finish & Rate Modal -->
   <div class="modal-backdrop" id="finishModal">
     <div class="modal">
@@ -1068,7 +1135,10 @@
 
         <div class="wrapped-footer">
           <button type="button" id="viewModeBtn" onclick="toggleWrappedMode()">View Full Grid</button>
-          <button type="button" class="primary" onclick="copyWrappedSummary()">Copy Summary</button>
+          <div class="wrapped-footer-right">
+            <button type="button" onclick="copyWrappedSummary()">Copy Text</button>
+            <button type="button" class="primary" onclick="openShareCardModal()">📸 Share Card</button>
+          </div>
         </div>
       </div>
     </div>
@@ -1083,6 +1153,7 @@
     let wrappedGridMode = false;
     let deferredPrompt = null;
     let draftPhotoData = '';
+    let latestShareCardDataUrl = '';
 
     if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
       navigator.serviceWorker.register('./sw.js').catch(() => {});
@@ -1539,7 +1610,7 @@
       reader.readAsText(file);
     }
 
-    // Coffee Wrapped Upgraded Analytics + 6 Story Slides
+    // Coffee Wrapped Upgraded Analytics + Photo Integration + Shareable Image Card
     function openWrapped() {
       wrappedSlide = 0;
       const now = new Date();
@@ -1661,11 +1732,10 @@
       const rated = items.filter(b => b.rating);
       const avgRating = rated.length ? (rated.reduce((s, b) => s + Number(b.rating), 0) / rated.length).toFixed(2) : '—';
       const podium = [...rated].sort((a, b) => b.rating - a.rating || (b.favourite ? 1 : 0) - (a.favourite ? 1 : 0)).slice(0, 3);
+      const photoBags = items.filter(b => b.photo);
 
-      const topRoasterName = roasterRanks[0]?.name || '—';
       const topOriginName = originRanks[0]?.name || '—';
       const topProcessName = processRanks[0]?.name || '—';
-      const topVarietyName = varietyRanks[0]?.name || '—';
       const persona = computePersona(items, topProcessName, topOriginName);
 
       return {
@@ -1682,6 +1752,7 @@
         processRanks,
         varietyRanks,
         noteRanks,
+        photoBags,
         topRoaster: roasterRanks[0] ? `${roasterRanks[0].name} (${roasterRanks[0].count})` : '—',
         topOrigin: originRanks[0] ? `${originRanks[0].name} (${originRanks[0].count})` : '—',
         topProcess: processRanks[0] ? `${processRanks[0].name} (${processRanks[0].count})` : '—',
@@ -1741,6 +1812,15 @@
         return;
       }
 
+      const photoReelHtml = s.photoBags.length
+        ? `<div class="wrapped-photo-reel">${s.photoBags.slice(0, 8).map(b => `
+            <div class="wrapped-reel-card">
+              <img src="${b.photo}" alt="${esc(b.name)}" />
+              <span>${esc(b.name)}</span>
+            </div>
+          `).join('')}</div>`
+        : '';
+
       const slides = [
         {
           theme: 'theme-amber',
@@ -1752,7 +1832,8 @@
               <div class="persona-stat">💷 £${s.totalSpend} total</div>
               <div class="persona-stat">☕ £${s.costPerCup} / cup</div>
               <div class="persona-stat">♥ ${s.favCount} Buy Again</div>
-            </div>`
+            </div>
+            ${photoReelHtml}`
         },
         {
           theme: 'theme-emerald',
@@ -1784,9 +1865,12 @@
             : `Finish and rate bags to unlock your top-rated podium.`,
           extra: s.podium.length ? `<div class="podium-list">${s.podium.map((b, i) => `
             <div class="podium-row ${i === 0 ? 'first' : ''}">
-              <div>
-                <strong>${['🥇', '🥈', '🥉'][i]} ${esc(b.name)}</strong>
-                <div style="font-size:0.78rem;color:var(--muted)">${esc(b.roaster)} · ${esc(b.origin)}</div>
+              <div class="podium-left">
+                ${b.photo ? `<img class="podium-thumb" src="${b.photo}" alt="${esc(b.name)}" />` : ''}
+                <div>
+                  <strong>${['🥇', '🥈', '🥉'][i]} ${esc(b.name)}</strong>
+                  <div style="font-size:0.78rem;color:var(--muted)">${esc(b.roaster)} · ${esc(b.origin)}</div>
+                </div>
               </div>
               <div class="stars">${Number(b.rating).toFixed(1)} ★</div>
             </div>
@@ -1917,6 +2001,273 @@
         `• Avg Rating: ${s.avgRating} ★ | Top Bag: ${s.topBean}`
       ].join('\n');
       navigator.clipboard.writeText(text).then(() => alert('Coffee Wrapped summary copied to clipboard!'));
+    }
+
+    // Generate Shareable 1080x1440 PNG Card via Off-screen Canvas
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        if (!src) return resolve(null);
+        const im = new Image();
+        im.onload = () => resolve(im);
+        im.onerror = () => resolve(null);
+        im.src = src;
+      });
+    }
+
+    function roundRectPath(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.roundRect(x, y, w, h, r);
+    }
+
+    function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
+      const words = String(text || '').split(/\s+/);
+      let line = '';
+      let lines = 0;
+      for (let i = 0; i < words.length; i++) {
+        const test = line ? `${line} ${words[i]}` : words[i];
+        if (ctx.measureText(test).width > maxWidth && line) {
+          ctx.fillText(line, x, y + lines * lineHeight);
+          lines++;
+          line = words[i];
+          if (lines >= maxLines - 1) {
+            let trimmed = line;
+            while (ctx.measureText(trimmed + '…').width > maxWidth && trimmed.length > 1) {
+              trimmed = trimmed.slice(0, -1);
+            }
+            ctx.fillText(i < words.length - 1 ? trimmed + '…' : trimmed, x, y + lines * lineHeight);
+            return lines + 1;
+          }
+        } else {
+          line = test;
+        }
+      }
+      if (line) {
+        ctx.fillText(line, x, y + lines * lineHeight);
+        lines++;
+      }
+      return lines;
+    }
+
+    async function buildWrappedShareImage(s) {
+      const W = 1080, H = 1440;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      // Rich Espresso Gradient Background
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#2a1a10');
+      bgGrad.addColorStop(0.5, '#17110d');
+      bgGrad.addColorStop(1, '#100c09');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // Subtle Ambient Glow
+      const glow = ctx.createRadialGradient(W * 0.85, H * 0.12, 20, W * 0.85, H * 0.12, 520);
+      glow.addColorStop(0, 'rgba(217, 130, 59, 0.34)');
+      glow.addColorStop(1, 'rgba(217, 130, 59, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      // Outer Frame Border
+      roundRectPath(ctx, 36, 36, W - 72, H - 72, 36);
+      ctx.strokeStyle = 'rgba(217, 130, 59, 0.42)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      // Header Brand & Period
+      ctx.fillStyle = '#d9823b';
+      ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('☕  BEAN LOG · COFFEE WRAPPED', 84, 118);
+
+      ctx.fillStyle = '#f5efe8';
+      ctx.font = '800 56px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      wrapCanvasText(ctx, s.label, 84, 186, W - 168, 64, 1);
+
+      ctx.fillStyle = '#ffb380';
+      ctx.font = '700 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(s.persona.title, 84, 244);
+
+      // 3 Hero Stat Tiles
+      const tileW = (W - 168 - 32) / 3;
+      const statsRow = [
+        { k: 'BAGS BREWED', v: `${s.count}`, sub: `~${s.cups} cups` },
+        { k: 'COFFEE VOLUME', v: `${(s.totalGrams / 1000).toFixed(2)} kg`, sub: `£${s.totalSpend} (£${s.costPerCup}/cup)` },
+        { k: 'AVG RATING', v: `${s.avgRating} ★`, sub: `${s.favCount} Buy Again ♥` }
+      ];
+      statsRow.forEach((st, idx) => {
+        const tx = 84 + idx * (tileW + 16);
+        const ty = 286;
+        roundRectPath(ctx, tx, ty, tileW, 174, 22);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = '#a69688';
+        ctx.font = '700 20px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(st.k, tx + 22, ty + 44);
+
+        ctx.fillStyle = '#f5efe8';
+        ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(st.v, tx + 22, ty + 104);
+
+        ctx.fillStyle = '#d9823b';
+        ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(st.sub, tx + 22, ty + 144);
+      });
+
+      // Crown Jewel Showcase Card (with Bag Photo if available)
+      const jewel = s.podium[0] || s.photoBags[0] || null;
+      const jewelY = 492;
+      roundRectPath(ctx, 84, jewelY, W - 168, 256, 26);
+      ctx.fillStyle = 'rgba(240, 180, 41, 0.11)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(240, 180, 41, 0.48)';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      const jewelImg = jewel && jewel.photo ? await loadImageSafe(jewel.photo) : null;
+      let textX = 116;
+      let textMaxW = W - 232;
+
+      if (jewelImg) {
+        const px = 112, py = jewelY + 26, pSize = 204;
+        ctx.save();
+        roundRectPath(ctx, px, py, pSize, pSize, 18);
+        ctx.clip();
+        const ratio = Math.max(pSize / jewelImg.width, pSize / jewelImg.height);
+        const dw = jewelImg.width * ratio;
+        const dh = jewelImg.height * ratio;
+        ctx.drawImage(jewelImg, px + (pSize - dw) / 2, py + (pSize - dh) / 2, dw, dh);
+        ctx.restore();
+        textX = px + pSize + 28;
+        textMaxW = W - 84 - textX - 28;
+      }
+
+      ctx.fillStyle = '#ffd466';
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('🥇 CROWN JEWEL OF THE PERIOD', textX, jewelY + 54);
+
+      if (jewel) {
+        ctx.fillStyle = '#f5efe8';
+        ctx.font = '800 40px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        wrapCanvasText(ctx, jewel.name, textX, jewelY + 108, textMaxW, 46, 1);
+
+        ctx.fillStyle = '#e4d6c9';
+        ctx.font = '600 27px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        wrapCanvasText(ctx, `${jewel.roaster} · ${jewel.origin}`, textX, jewelY + 154, textMaxW, 34, 1);
+
+        ctx.fillStyle = '#f0b429';
+        ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        const scoreStr = jewel.rating ? `${Number(jewel.rating).toFixed(1)} / 5.0 ★  ·  ${jewel.process}` : jewel.process;
+        wrapCanvasText(ctx, scoreStr, textX, jewelY + 204, textMaxW, 32, 1);
+      } else {
+        ctx.fillStyle = '#a69688';
+        ctx.font = '600 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText('Rate a finished bag to crown your top lot', textX, jewelY + 125);
+      }
+
+      // 2x2 Breakdown Grid: Top Roaster, Top Origin, Top Process, Top Variety
+      const gridY = 780;
+      const boxW = (W - 168 - 20) / 2;
+      const boxH = 166;
+      const highlights = [
+        { title: '🏆 TOP ROASTER', val: s.topRoaster, accent: '#7ee0ae' },
+        { title: '🌍 TOP ORIGIN', val: s.topOrigin, accent: '#ff94b4' },
+        { title: '⚗️ SIGNATURE PROCESS', val: s.topProcess, accent: '#cfaeff' },
+        { title: '🌱 FAVOURITE VARIETY', val: s.topVariety, accent: '#ffb88c' }
+      ];
+      highlights.forEach((item, i) => {
+        const col = i % 2;
+        const row = Math.floor(i / 2);
+        const bx = 84 + col * (boxW + 20);
+        const by = gridY + row * (boxH + 20);
+        roundRectPath(ctx, bx, by, boxW, boxH, 22);
+        ctx.fillStyle = 'rgba(255, 255, 255, 0.045)';
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(255, 255, 255, 0.1)';
+        ctx.lineWidth = 2;
+        ctx.stroke();
+
+        ctx.fillStyle = item.accent;
+        ctx.font = '700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        ctx.fillText(item.title, bx + 26, by + 48);
+
+        ctx.fillStyle = '#f5efe8';
+        ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+        wrapCanvasText(ctx, item.val, bx + 26, by + 102, boxW - 52, 38, 2);
+      });
+
+      // Top Tasting Notes Strip
+      const notesY = 1152;
+      roundRectPath(ctx, 84, notesY, W - 168, 134, 22);
+      ctx.fillStyle = 'rgba(217, 130, 59, 0.12)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(217, 130, 59, 0.35)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#d9823b';
+      ctx.font = '700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('✨ RECURRING TASTING NOTES', 112, notesY + 46);
+
+      const topNotesStr = s.noteRanks.length
+        ? s.noteRanks.map(n => n.name).join('   ·   ')
+        : 'Log tasting notes to reveal your flavour wheel';
+      ctx.fillStyle = '#f5efe8';
+      ctx.font = '700 28px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      wrapCanvasText(ctx, topNotesStr, 112, notesY + 96, W - 224, 34, 1);
+
+      // Footer Signature
+      ctx.fillStyle = '#a69688';
+      ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Tracked offline with Bean Log PWA', 84, H - 76);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function openShareCardModal() {
+      const s = getWrappedStats();
+      if (!s.count) {
+        alert('No beans logged in this date range yet.');
+        return;
+      }
+      latestShareCardDataUrl = await buildWrappedShareImage(s);
+      document.getElementById('shareCardImg').src = latestShareCardDataUrl;
+      const shareBtn = document.getElementById('nativeShareBtn');
+      shareBtn.style.display = navigator.share ? 'inline-flex' : 'none';
+      openModal('shareCardModal');
+    }
+
+    function downloadWrappedCard() {
+      if (!latestShareCardDataUrl) return;
+      const a = document.createElement('a');
+      a.href = latestShareCardDataUrl;
+      a.download = `coffee-wrapped-${new Date().toISOString().slice(0, 10)}.png`;
+      a.click();
+    }
+
+    async function nativeShareWrappedCard() {
+      if (!latestShareCardDataUrl || !navigator.share) return;
+      try {
+        const res = await fetch(latestShareCardDataUrl);
+        const blob = await res.blob();
+        const file = new File([blob], 'coffee-wrapped.png', { type: 'image/png' });
+        if (navigator.canShare && navigator.canShare({ files: [file] })) {
+          await navigator.share({
+            title: 'My Coffee Wrapped',
+            text: 'My specialty coffee summary from Bean Log ☕',
+            files: [file]
+          });
+        } else {
+          downloadWrappedCard();
+        }
+      } catch {
+        // User cancelled share sheet
+      }
     }
 
     render();
