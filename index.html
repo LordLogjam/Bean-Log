@@ -629,7 +629,7 @@
       overflow-y: auto;
     }
 
-    /* Distinct Slide Themes */
+    /* Smooth Swipeable Story Viewport */
     .story-viewport {
       flex: 1;
       display: flex;
@@ -640,7 +640,8 @@
       touch-action: pan-y;
       user-select: none;
       cursor: grab;
-      transition: transform 0.22s ease, background 0.35s ease;
+      will-change: transform, opacity;
+      transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.3s ease, background 0.45s ease;
       position: relative;
       overflow-y: auto;
     }
@@ -670,13 +671,22 @@
       border: 1px solid rgba(235, 145, 95, 0.55);
     }
 
-    @keyframes slidePop {
-      from { opacity: 0; transform: translateY(10px); }
-      to { opacity: 1; transform: translateY(0); }
+    @keyframes enterFromRight {
+      from { opacity: 0; transform: translateX(34px) scale(0.985); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes enterFromLeft {
+      from { opacity: 0; transform: translateX(-34px) scale(0.985); }
+      to { opacity: 1; transform: translateX(0) scale(1); }
     }
     .story-content {
       margin: auto 0;
-      animation: slidePop 0.28s ease;
+    }
+    .story-content.anim-next {
+      animation: enterFromRight 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .story-content.anim-prev {
+      animation: enterFromLeft 0.36s cubic-bezier(0.22, 1, 0.36, 1);
     }
     .story-kicker {
       font-size: 0.8rem;
@@ -1150,6 +1160,7 @@
     let currentFilter = 'all';
     let wrappedRange = 'year';
     let wrappedSlide = 0;
+    let wrappedAnimDir = 'next';
     let wrappedGridMode = false;
     let deferredPrompt = null;
     let draftPhotoData = '';
@@ -1610,9 +1621,10 @@
       reader.readAsText(file);
     }
 
-    // Coffee Wrapped Upgraded Analytics + Photo Integration + Shareable Image Card
+    // Coffee Wrapped Upgraded Analytics + Smooth Swipe + Share Card
     function openWrapped() {
       wrappedSlide = 0;
+      wrappedAnimDir = 'next';
       const now = new Date();
       document.getElementById('wrapEnd').value = now.toISOString().slice(0, 10);
       document.getElementById('wrapStart').value = `${now.getFullYear()}-01-01`;
@@ -1623,6 +1635,7 @@
     function setWrappedRange(range, btn) {
       wrappedRange = range;
       wrappedSlide = 0;
+      wrappedAnimDir = 'next';
       document.querySelectorAll('.range-bar .pill').forEach(p => p.classList.remove('active'));
       btn.classList.add('active');
       document.getElementById('customDates').classList.toggle('open', range === 'custom');
@@ -1893,7 +1906,7 @@
       const cur = slides[wrappedSlide % SLIDE_COUNT];
       body.innerHTML = `
         <div class="story-viewport ${cur.theme}" id="storyCard">
-          <div class="story-content">
+          <div class="story-content anim-${wrappedAnimDir}">
             <div class="story-kicker">${esc(cur.kicker)}</div>
             <div class="story-big">${esc(cur.big)}</div>
             <p class="story-sub">${esc(cur.sub)}</p>
@@ -1922,8 +1935,11 @@
       let startY = 0;
       let deltaX = 0;
       let dragging = false;
+      let isTouch = false;
+      let settling = false;
 
       const onStart = (x, y) => {
+        if (settling) return;
         startX = x;
         startY = y;
         deltaX = 0;
@@ -1936,49 +1952,91 @@
         deltaX = x - startX;
         const deltaY = y - startY;
         if (Math.abs(deltaX) > Math.abs(deltaY)) {
-          card.style.transform = `translateX(${deltaX * 0.35}px) rotate(${deltaX * 0.015}deg)`;
+          const width = card.offsetWidth || 360;
+          const progress = Math.min(1, Math.abs(deltaX) / (width * 0.85));
+          card.style.transform = `translateX(${deltaX * 0.55}px) rotate(${deltaX * 0.01}deg)`;
+          card.style.opacity = String(1 - progress * 0.35);
         }
+      };
+
+      const commitSlide = (dir) => {
+        settling = true;
+        card.style.transition = 'transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease';
+        card.style.transform = `translateX(${dir > 0 ? '-65px' : '65px'})`;
+        card.style.opacity = '0';
+        setTimeout(() => {
+          stepSlide(dir);
+        }, 185);
       };
 
       const onEnd = (e) => {
         if (!dragging) return;
         dragging = false;
-        card.style.transition = 'transform 0.22s ease';
+
+        if (Math.abs(deltaX) > 48) {
+          commitSlide(deltaX < 0 ? 1 : -1);
+          return;
+        }
+
+        card.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
         card.style.transform = '';
-        if (Math.abs(deltaX) > 45) {
-          stepSlide(deltaX < 0 ? 1 : -1);
-        } else if (Math.abs(deltaX) < 8 && !e.target.closest('button, .dot')) {
+        card.style.opacity = '1';
+
+        if (Math.abs(deltaX) < 8 && !e.target.closest('button, .dot')) {
           const rect = card.getBoundingClientRect();
-          const tapX = (e.changedTouches ? e.changedTouches[0].clientX : e.clientX) - rect.left;
-          stepSlide(tapX < rect.width * 0.32 ? -1 : 1);
+          const clientX = e.changedTouches ? e.changedTouches[0].clientX : e.clientX;
+          const tapX = clientX - rect.left;
+          commitSlide(tapX < rect.width * 0.32 ? -1 : 1);
         }
       };
 
-      card.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-      card.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
-      card.addEventListener('touchend', onEnd);
+      card.addEventListener('touchstart', (e) => {
+        isTouch = true;
+        onStart(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      card.addEventListener('touchmove', (e) => {
+        if (!isTouch) return;
+        onMove(e.touches[0].clientX, e.touches[0].clientY);
+      }, { passive: true });
+
+      card.addEventListener('touchend', (e) => {
+        if (!isTouch) return;
+        onEnd(e);
+        setTimeout(() => { isTouch = false; }, 400);
+      });
 
       card.addEventListener('mousedown', (e) => {
-        if (e.target.closest('button, .dot')) return;
+        if (isTouch || e.target.closest('button, .dot')) return;
         onStart(e.clientX, e.clientY);
       });
-      card.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
-      card.addEventListener('mouseup', onEnd);
+      card.addEventListener('mousemove', (e) => {
+        if (isTouch) return;
+        onMove(e.clientX, e.clientY);
+      });
+      card.addEventListener('mouseup', (e) => {
+        if (isTouch) return;
+        onEnd(e);
+      });
       card.addEventListener('mouseleave', () => {
-        if (dragging) {
+        if (dragging && !isTouch) {
           dragging = false;
-          card.style.transition = 'transform 0.22s ease';
+          card.style.transition = 'transform 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.25s ease';
           card.style.transform = '';
+          card.style.opacity = '1';
         }
       });
     }
 
     function goToSlide(idx) {
-      wrappedSlide = (idx + SLIDE_COUNT) % SLIDE_COUNT;
+      const target = (idx + SLIDE_COUNT) % SLIDE_COUNT;
+      wrappedAnimDir = target >= wrappedSlide ? 'next' : 'prev';
+      wrappedSlide = target;
       renderWrapped();
     }
 
     function stepSlide(dir) {
+      wrappedAnimDir = dir >= 0 ? 'next' : 'prev';
       wrappedSlide = (wrappedSlide + dir + SLIDE_COUNT) % SLIDE_COUNT;
       renderWrapped();
     }
@@ -2016,7 +2074,17 @@
 
     function roundRectPath(ctx, x, y, w, h, r) {
       ctx.beginPath();
-      ctx.roundRect(x, y, w, h, r);
+      if (typeof ctx.roundRect === 'function') {
+        ctx.roundRect(x, y, w, h, r);
+      } else {
+        const radius = Math.min(r, w / 2, h / 2);
+        ctx.moveTo(x + radius, y);
+        ctx.arcTo(x + w, y, x + w, y + h, radius);
+        ctx.arcTo(x + w, y + h, x, y + h, radius);
+        ctx.arcTo(x, y + h, x, y, radius);
+        ctx.arcTo(x, y, x + w, y, radius);
+        ctx.closePath();
+      }
     }
 
     function wrapCanvasText(ctx, text, x, y, maxWidth, lineHeight, maxLines = 2) {
@@ -2230,16 +2298,20 @@
     }
 
     async function openShareCardModal() {
-      const s = getWrappedStats();
-      if (!s.count) {
-        alert('No beans logged in this date range yet.');
-        return;
+      try {
+        const s = getWrappedStats();
+        if (!s.count) {
+          alert('No beans logged in this date range yet.');
+          return;
+        }
+        latestShareCardDataUrl = await buildWrappedShareImage(s);
+        document.getElementById('shareCardImg').src = latestShareCardDataUrl;
+        const shareBtn = document.getElementById('nativeShareBtn');
+        shareBtn.style.display = typeof navigator.share === 'function' ? 'inline-flex' : 'none';
+        openModal('shareCardModal');
+      } catch (err) {
+        alert('Could not generate the summary card: ' + (err && err.message ? err.message : err));
       }
-      latestShareCardDataUrl = await buildWrappedShareImage(s);
-      document.getElementById('shareCardImg').src = latestShareCardDataUrl;
-      const shareBtn = document.getElementById('nativeShareBtn');
-      shareBtn.style.display = navigator.share ? 'inline-flex' : 'none';
-      openModal('shareCardModal');
     }
 
     function downloadWrappedCard() {
@@ -2247,11 +2319,16 @@
       const a = document.createElement('a');
       a.href = latestShareCardDataUrl;
       a.download = `coffee-wrapped-${new Date().toISOString().slice(0, 10)}.png`;
+      document.body.appendChild(a);
       a.click();
+      document.body.removeChild(a);
     }
 
     async function nativeShareWrappedCard() {
-      if (!latestShareCardDataUrl || !navigator.share) return;
+      if (!latestShareCardDataUrl || typeof navigator.share !== 'function') {
+        downloadWrappedCard();
+        return;
+      }
       try {
         const res = await fetch(latestShareCardDataUrl);
         const blob = await res.blob();
@@ -2265,8 +2342,10 @@
         } else {
           downloadWrappedCard();
         }
-      } catch {
-        // User cancelled share sheet
+      } catch (err) {
+        if (!err || err.name !== 'AbortError') {
+          downloadWrappedCard();
+        }
       }
     }
 
