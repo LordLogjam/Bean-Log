@@ -322,53 +322,117 @@
       margin-top: 16px;
     }
 
-    /* Wrapped Modal */
-    .wrapped-modal {
-      max-width: 660px;
-      background: linear-gradient(160deg, #241912 0%, #15100c 100%);
+    /* Full-Screen Swipeable Wrapped Overlay */
+    .wrapped-backdrop {
+      padding: 0;
+      background: #14100d;
+      z-index: 60;
     }
+    .wrapped-modal {
+      width: 100vw;
+      height: 100dvh;
+      max-width: none;
+      max-height: none;
+      border: none;
+      border-radius: 0;
+      padding: env(safe-area-inset-top, 16px) 18px env(safe-area-inset-bottom, 18px);
+      background: radial-gradient(circle at top right, #2e1d13 0%, #14100d 72%);
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    .wrapped-inner {
+      width: 100%;
+      max-width: 720px;
+      margin: 0 auto;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+    .story-progress-bars {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 6px;
+      margin-bottom: 12px;
+    }
+    .progress-seg {
+      height: 4px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.16);
+      cursor: pointer;
+      transition: background 0.2s ease;
+    }
+    .progress-seg.filled { background: var(--accent); }
     .range-bar {
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .custom-dates {
       display: none;
       grid-template-columns: 1fr 1fr;
       gap: 10px;
-      margin-bottom: 12px;
+      margin-bottom: 10px;
     }
     .custom-dates.open { display: grid; }
-    .story-card {
-      background: radial-gradient(circle at top right, rgba(217,130,59,0.28), rgba(31,25,21,0.95) 65%);
-      border: 1px solid rgba(217,130,59,0.45);
-      border-radius: 16px;
-      padding: 22px;
-      min-height: 250px;
+    #wrappedBody {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      overflow-y: auto;
+    }
+    .story-viewport {
+      flex: 1;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
+      background: radial-gradient(circle at top right, rgba(217,130,59,0.28), rgba(31,25,21,0.92) 68%);
+      border: 1px solid rgba(217,130,59,0.45);
+      border-radius: 20px;
+      padding: 26px 22px;
+      touch-action: pan-y;
+      user-select: none;
+      cursor: grab;
+      transition: transform 0.22s ease, opacity 0.22s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .story-viewport:active { cursor: grabbing; }
+    .story-content {
+      margin: auto 0;
     }
     .story-kicker {
-      font-size: 0.76rem;
+      font-size: 0.82rem;
       text-transform: uppercase;
-      letter-spacing: 0.1em;
+      letter-spacing: 0.12em;
       color: var(--accent);
       font-weight: 700;
     }
     .story-big {
-      font-size: 2rem;
+      font-size: clamp(2rem, 6vw, 3.1rem);
       font-weight: 800;
-      margin: 8px 0;
-      line-height: 1.15;
+      margin: 12px 0;
+      line-height: 1.1;
     }
-    .story-sub { color: #d8cabd; font-size: 0.95rem; }
+    .story-sub {
+      color: #e4d6c9;
+      font-size: clamp(1rem, 2.8vw, 1.18rem);
+      max-width: 52ch;
+    }
+    .swipe-hint {
+      text-align: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
     .story-nav {
       display: flex;
       justify-content: space-between;
       align-items: center;
-      margin-top: 14px;
+      padding-top: 10px;
+      border-top: 1px solid rgba(255,255,255,0.08);
     }
     .dots { display: flex; gap: 6px; }
     .dot {
@@ -376,23 +440,31 @@
       height: 8px;
       border-radius: 99px;
       background: var(--border);
+      transition: 0.2s ease;
     }
-    .dot.active { background: var(--accent); width: 20px; }
+    .dot.active { background: var(--accent); width: 22px; }
     .summary-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
       gap: 10px;
-      margin-top: 12px;
+      margin-top: 8px;
     }
     @media (max-width: 520px) { .summary-grid { grid-template-columns: 1fr; } }
     .sum-box {
-      background: rgba(255,255,255,0.04);
+      background: rgba(255,255,255,0.05);
       border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 12px;
+      border-radius: 14px;
+      padding: 14px;
     }
     .sum-box h4 { margin: 0 0 4px; font-size: 0.78rem; color: var(--muted); text-transform: uppercase; }
-    .sum-box p { margin: 0; font-size: 1.02rem; font-weight: 700; }
+    .sum-box p { margin: 0; font-size: 1.05rem; font-weight: 700; }
+    .wrapped-footer {
+      display: flex;
+      justify-content: space-between;
+      gap: 10px;
+      padding-top: 12px;
+      margin-top: auto;
+    }
     .empty {
       text-align: center;
       padding: 40px 16px;
@@ -556,38 +628,42 @@
     </div>
   </div>
 
-  <!-- Coffee Wrapped Modal -->
-  <div class="modal-backdrop" id="wrappedModal">
+  <!-- Full-Screen Swipeable Coffee Wrapped Modal -->
+  <div class="modal-backdrop wrapped-backdrop" id="wrappedModal">
     <div class="modal wrapped-modal">
-      <div class="modal-header">
-        <h2>✨ Your Coffee Wrapped</h2>
-        <button type="button" onclick="closeModal('wrappedModal')">✕</button>
-      </div>
+      <div class="wrapped-inner">
+        <div class="story-progress-bars" id="wrappedProgress"></div>
 
-      <div class="range-bar">
-        <button class="pill active" data-range="month" onclick="setWrappedRange('month', this)">This Month</button>
-        <button class="pill" data-range="lastMonth" onclick="setWrappedRange('lastMonth', this)">Last Month</button>
-        <button class="pill" data-range="year" onclick="setWrappedRange('year', this)">This Year</button>
-        <button class="pill" data-range="all" onclick="setWrappedRange('all', this)">All Time</button>
-        <button class="pill" data-range="custom" onclick="setWrappedRange('custom', this)">Custom Range</button>
-      </div>
-
-      <div class="custom-dates" id="customDates">
-        <div>
-          <label>From</label>
-          <input id="wrapStart" type="date" onchange="renderWrapped()" />
+        <div class="modal-header" style="margin-bottom:10px;">
+          <h2>✨ Your Coffee Wrapped</h2>
+          <button type="button" onclick="closeModal('wrappedModal')">✕ Close</button>
         </div>
-        <div>
-          <label>To</label>
-          <input id="wrapEnd" type="date" onchange="renderWrapped()" />
+
+        <div class="range-bar">
+          <button class="pill" data-range="month" onclick="setWrappedRange('month', this)">This Month</button>
+          <button class="pill" data-range="lastMonth" onclick="setWrappedRange('lastMonth', this)">Last Month</button>
+          <button class="pill active" data-range="year" onclick="setWrappedRange('year', this)">This Year</button>
+          <button class="pill" data-range="all" onclick="setWrappedRange('all', this)">All Time</button>
+          <button class="pill" data-range="custom" onclick="setWrappedRange('custom', this)">Custom Range</button>
         </div>
-      </div>
 
-      <div id="wrappedBody"></div>
+        <div class="custom-dates" id="customDates">
+          <div>
+            <label>From</label>
+            <input id="wrapStart" type="date" onchange="renderWrapped()" />
+          </div>
+          <div>
+            <label>To</label>
+            <input id="wrapEnd" type="date" onchange="renderWrapped()" />
+          </div>
+        </div>
 
-      <div class="modal-footer" style="justify-content:space-between;">
-        <button type="button" id="viewModeBtn" onclick="toggleWrappedMode()">View Full Grid</button>
-        <button type="button" class="primary" onclick="copyWrappedSummary()">Copy Summary</button>
+        <div id="wrappedBody"></div>
+
+        <div class="wrapped-footer">
+          <button type="button" id="viewModeBtn" onclick="toggleWrappedMode()">View Full Grid</button>
+          <button type="button" class="primary" onclick="copyWrappedSummary()">Copy Summary</button>
+        </div>
       </div>
     </div>
   </div>
@@ -764,8 +840,14 @@
       return String(str || '').replace(/[&<>"']/g, m => ({ '&':'&amp;', '<':'&lt;', '>':'&gt;', '"':'&quot;', "'":'&#39;' }[m]));
     }
 
-    function openModal(id) { document.getElementById(id).classList.add('open'); }
-    function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+    function openModal(id) {
+      document.getElementById(id).classList.add('open');
+      if (id === 'wrappedModal') document.body.style.overflow = 'hidden';
+    }
+    function closeModal(id) {
+      document.getElementById(id).classList.remove('open');
+      if (id === 'wrappedModal') document.body.style.overflow = '';
+    }
 
     function openAddModal() {
       document.getElementById('beanModalTitle').textContent = 'Add Coffee Beans';
@@ -900,7 +982,7 @@
       reader.readAsText(file);
     }
 
-    // Coffee Wrapped Logic
+    // Coffee Wrapped Logic (Full Screen + Swipeable)
     function openWrapped() {
       wrappedSlide = 0;
       const now = new Date();
@@ -990,9 +1072,15 @@
     function renderWrapped() {
       const s = getWrappedStats();
       const body = document.getElementById('wrappedBody');
+      const prog = document.getElementById('wrappedProgress');
+
+      prog.style.visibility = (!s.count || wrappedGridMode) ? 'hidden' : 'visible';
+      prog.innerHTML = [0, 1, 2, 3].map(i =>
+        `<div class="progress-seg ${i <= wrappedSlide ? 'filled' : ''}" onclick="goToSlide(${i})"></div>`
+      ).join('');
 
       if (!s.count) {
-        body.innerHTML = `<div class="empty">No beans logged or finished during <strong>${esc(s.label)}</strong>.</div>`;
+        body.innerHTML = `<div class="empty" style="margin:auto 0;">No beans logged or finished during <strong>${esc(s.label)}</strong>.</div>`;
         return;
       }
 
@@ -1038,27 +1126,102 @@
 
       const cur = slides[wrappedSlide % slides.length];
       body.innerHTML = `
-        <div class="story-card">
-          <div>
+        <div class="story-viewport" id="storyCard">
+          <div class="story-content">
             <div class="story-kicker">${esc(cur.kicker)}</div>
             <div class="story-big">${esc(cur.big)}</div>
             <p class="story-sub">${esc(cur.sub)}</p>
           </div>
-          <div class="story-nav">
-            <button type="button" onclick="stepSlide(-1)">← Prev</button>
-            <div class="dots">
-              ${slides.map((_, i) => `<span class="dot ${i === wrappedSlide ? 'active' : ''}"></span>`).join('')}
+          <div>
+            <div class="swipe-hint">← Swipe or tap sides to flip cards →</div>
+            <div class="story-nav">
+              <button type="button" onclick="stepSlide(-1)">← Prev</button>
+              <div class="dots">
+                ${slides.map((_, i) => `<span class="dot ${i === wrappedSlide ? 'active' : ''}" onclick="goToSlide(${i})"></span>`).join('')}
+              </div>
+              <button type="button" onclick="stepSlide(1)">Next →</button>
             </div>
-            <button type="button" onclick="stepSlide(1)">Next →</button>
           </div>
         </div>
       `;
+
+      attachSwipeHandlers();
+    }
+
+    function attachSwipeHandlers() {
+      const card = document.getElementById('storyCard');
+      if (!card) return;
+      let startX = 0;
+      let startY = 0;
+      let deltaX = 0;
+      let dragging = false;
+
+      const onStart = (x, y) => {
+        startX = x;
+        startY = y;
+        deltaX = 0;
+        dragging = true;
+        card.style.transition = 'none';
+      };
+
+      const onMove = (x, y) => {
+        if (!dragging) return;
+        deltaX = x - startX;
+        const deltaY = y - startY;
+        if (Math.abs(deltaX) > Math.abs(deltaY)) {
+          card.style.transform = `translateX(${deltaX * 0.35}px) rotate(${deltaX * 0.015}deg)`;
+        }
+      };
+
+      const onEnd = (e) => {
+        if (!dragging) return;
+        dragging = false;
+        card.style.transition = 'transform 0.22s ease';
+        card.style.transform = '';
+        if (Math.abs(deltaX) > 45) {
+          stepSlide(deltaX < 0 ? 1 : -1);
+        } else if (Math.abs(deltaX) < 8 && !e.target.closest('button, .dot')) {
+          const rect = card.getBoundingClientRect();
+          const tapX = (e.changedTouches ? e.changedTouches[0].clientX : e.clientX) - rect.left;
+          stepSlide(tapX < rect.width * 0.32 ? -1 : 1);
+        }
+      };
+
+      card.addEventListener('touchstart', (e) => onStart(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      card.addEventListener('touchmove', (e) => onMove(e.touches[0].clientX, e.touches[0].clientY), { passive: true });
+      card.addEventListener('touchend', onEnd);
+
+      card.addEventListener('mousedown', (e) => {
+        if (e.target.closest('button, .dot')) return;
+        onStart(e.clientX, e.clientY);
+      });
+      card.addEventListener('mousemove', (e) => onMove(e.clientX, e.clientY));
+      card.addEventListener('mouseup', onEnd);
+      card.addEventListener('mouseleave', () => {
+        if (dragging) {
+          dragging = false;
+          card.style.transition = 'transform 0.22s ease';
+          card.style.transform = '';
+        }
+      });
+    }
+
+    function goToSlide(idx) {
+      wrappedSlide = (idx + 4) % 4;
+      renderWrapped();
     }
 
     function stepSlide(dir) {
       wrappedSlide = (wrappedSlide + dir + 4) % 4;
       renderWrapped();
     }
+
+    document.addEventListener('keydown', (e) => {
+      if (!document.getElementById('wrappedModal').classList.contains('open')) return;
+      if (e.key === 'ArrowRight') stepSlide(1);
+      if (e.key === 'ArrowLeft') stepSlide(-1);
+      if (e.key === 'Escape') closeModal('wrappedModal');
+    });
 
     function copyWrappedSummary() {
       const s = getWrappedStats();
