@@ -190,6 +190,118 @@
       color: #8be0b4;
     }
 
+    /* Achievement Badges & Shareable Badge Poster */
+    .badge-summary-strip {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 12px 14px;
+    }
+    .badge-filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .badges-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+    .achievement-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.2s ease, transform 0.2s ease;
+    }
+    .achievement-card.unlocked {
+      border-color: rgba(217, 130, 59, 0.55);
+      background: linear-gradient(160deg, rgba(217, 130, 59, 0.11), var(--surface) 65%);
+    }
+    .achievement-card.locked {
+      opacity: 0.62;
+    }
+    .achievement-top {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .achievement-emblem {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      display: grid;
+      place-items: center;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      flex-shrink: 0;
+    }
+    .achievement-card.unlocked .achievement-emblem {
+      background: rgba(217, 130, 59, 0.2);
+      border-color: rgba(217, 130, 59, 0.5);
+      color: #f5b971;
+    }
+    .achievement-cat {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      font-weight: 700;
+    }
+    .achievement-card.unlocked .achievement-cat {
+      color: var(--accent);
+    }
+    .achievement-title {
+      margin: 2px 0 0;
+      font-size: 0.98rem;
+      font-weight: 700;
+    }
+    .achievement-desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+    .achievement-progress-wrap {
+      margin-top: 4px;
+    }
+    .achievement-prog-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.75rem;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .achievement-card.unlocked .achievement-prog-meta span:last-child {
+      color: #8ce0b5;
+    }
+    .achievement-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+    }
+    .achievement-footer button {
+      width: 100%;
+      justify-content: center;
+      padding: 7px 10px;
+      font-size: 0.8rem;
+    }
+
     /* View Switcher & Stats Page Styles */
     .view-hidden { display: none !important; }
     .stats-page-header {
@@ -1600,6 +1712,15 @@
       const q = document.getElementById('searchInput').value.trim().toLowerCase();
 
       const activeCount = beans.filter(b => b.status === 'active').length;
+
+      const allBadges = computeAchievements(beans);
+      const unlockedBadges = allBadges.filter(b => b.unlocked);
+      const visibleBadges = allBadges.filter(b => {
+        if (activeBadgeFilter === 'unlocked') return b.unlocked;
+        if (activeBadgeFilter === 'locked') return !b.unlocked;
+        return true;
+      });
+
       const finished = beans.filter(b => b.status === 'finished');
       const favCount = beans.filter(b => b.favourite).length;
       const rated = finished.filter(b => b.rating);
@@ -1889,6 +2010,48 @@
           </div>
         </div>
 
+
+        <div class="stats-section-title">Cellar Badges &amp; Milestones</div>
+        <div class="badge-summary-strip">
+          <div>
+            <strong>${unlockedBadges.length} of ${allBadges.length} Badges Unlocked</strong>
+            <div style="font-size:0.78rem;color:var(--muted)">Tap Share Badge on any achievement to generate a shareable card</div>
+          </div>
+          <div class="badge-filter-row">
+            <button type="button" class="pill ${activeBadgeFilter === 'all' ? 'active' : ''}" onclick="setBadgeFilter('all', this)">All (${allBadges.length})</button>
+            <button type="button" class="pill ${activeBadgeFilter === 'unlocked' ? 'active' : ''}" onclick="setBadgeFilter('unlocked', this)">Unlocked (${unlockedBadges.length})</button>
+            <button type="button" class="pill ${activeBadgeFilter === 'locked' ? 'active' : ''}" onclick="setBadgeFilter('locked', this)">In Progress (${allBadges.length - unlockedBadges.length})</button>
+          </div>
+        </div>
+        <div class="badges-grid">
+          ${visibleBadges.map(b => `
+            <article class="achievement-card ${b.unlocked ? 'unlocked' : 'locked'}">
+              <div>
+                <div class="achievement-top">
+                  <div>
+                    <div class="achievement-cat">${esc(b.cat)}</div>
+                    <h4 class="achievement-title">${esc(b.title)}</h4>
+                  </div>
+                  <div class="achievement-emblem">${iconSvg(b.icon, 'ico')}</div>
+                </div>
+                <div class="achievement-desc">${esc(b.desc)}</div>
+              </div>
+              <div class="achievement-progress-wrap">
+                <div class="achievement-prog-meta">
+                  <span>${esc(b.curLabel)} / ${esc(b.tgtLabel)}</span>
+                  <span>${b.unlocked ? 'Unlocked' : b.pct + '%'}</span>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill ${b.unlocked ? 'green' : ''}" style="width:${b.pct}%"></div>
+                </div>
+              </div>
+              <div class="achievement-footer">
+                <button type="button" onclick="shareAchievementBadge('${b.id}')">${iconSvg('share', 'ico ico-sm')} Share Badge</button>
+              </div>
+            </article>
+          `).join('')}
+        </div>
+
         <div class="stats-section-title">Hall of Fame &amp; Fun Records</div>
         <div class="records-grid">
           <div class="record-card">
@@ -2007,6 +2170,167 @@
         install: '<path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/>'
       };
       return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ''}</svg>`;
+    }
+
+
+    let activeBadgeFilter = 'all';
+
+    function setBadgeFilter(filter, btn) {
+      activeBadgeFilter = filter;
+      document.querySelectorAll('.badge-filter-row .pill').forEach(p => p.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderStatsPage();
+    }
+
+    function computeAchievements(beans) {
+      const uniqueProcesses = new Set(beans.map(b => (b.process || '').trim().toLowerCase()).filter(Boolean));
+      const uniqueVarieties = new Set(beans.map(b => (b.variety || '').trim().toLowerCase()).filter(Boolean));
+      const uniqueOrigins = new Set(beans.map(b => (b.origin || '').split(',')[0].trim().toLowerCase()).filter(Boolean));
+      const uniqueNotes = new Set(
+        beans.flatMap(b => (b.tastingNotes || '').split(',').map(n => n.trim().toLowerCase()).filter(Boolean))
+      );
+      const uniqueRoasters = new Set(beans.map(b => (b.roaster || '').trim().toLowerCase()).filter(Boolean));
+      const totalKg = beans.reduce((s, b) => s + (Number(b.weight) || 0), 0) / 1000;
+      const totalSpend = beans.reduce((s, b) => s + (Number(b.price) || 0), 0);
+      const finishedCount = beans.filter(b => b.status === 'finished').length;
+      const favCount = beans.filter(b => b.favourite).length;
+
+      const defs = [
+        // Processes / Coffee Types
+        { id: 'proc_3', cat: 'Coffee Types', icon: 'flask', title: 'Process Curious', desc: 'Log coffees made with 3 different processing methods.', current: uniqueProcesses.size, target: 3, unit: 'processes' },
+        { id: 'proc_6', cat: 'Coffee Types', icon: 'flask', title: 'Method Alchemist', desc: 'Log coffees across 6 different processing methods.', current: uniqueProcesses.size, target: 6, unit: 'processes' },
+
+        // Varieties
+        { id: 'var_5', cat: 'Varieties', icon: 'sprout', title: 'Varietal Collector', desc: 'Log 5 distinct coffee varieties.', current: uniqueVarieties.size, target: 5, unit: 'varieties' },
+        { id: 'var_12', cat: 'Varieties', icon: 'sprout', title: 'Botanical Archivist', desc: 'Log 12 distinct coffee varieties.', current: uniqueVarieties.size, target: 12, unit: 'varieties' },
+
+        // Origins
+        { id: 'orig_4', cat: 'Origins', icon: 'globe', title: 'Passport Stamp', desc: 'Brew beans from 4 different origins.', current: uniqueOrigins.size, target: 4, unit: 'origins' },
+        { id: 'orig_10', cat: 'Origins', icon: 'globe', title: 'Global Roamer', desc: 'Brew beans from 10 different origins.', current: uniqueOrigins.size, target: 10, unit: 'origins' },
+
+        // Flavour Notes
+        { id: 'notes_15', cat: 'Flavour Notes', icon: 'spark', title: 'Palate Awakening', desc: 'Record 15 unique tasting note descriptors.', current: uniqueNotes.size, target: 15, unit: 'notes' },
+        { id: 'notes_30', cat: 'Flavour Notes', icon: 'spark', title: 'Cupping Savant', desc: 'Record 30 unique tasting note descriptors.', current: uniqueNotes.size, target: 30, unit: 'notes' },
+
+        // Weight (kg)
+        { id: 'kg_2', cat: 'Volume (kg)', icon: 'cup', title: 'First Two Kilos', desc: 'Log at least 2.00 kg of specialty beans.', current: Number(totalKg.toFixed(2)), target: 2, unit: 'kg', fmtCur: v => v.toFixed(2) + ' kg', fmtTgt: v => v.toFixed(2) + ' kg' },
+        { id: 'kg_5', cat: 'Volume (kg)', icon: 'cup', title: 'Five-Kilo Cellar', desc: 'Log at least 5.00 kg of specialty beans.', current: Number(totalKg.toFixed(2)), target: 5, unit: 'kg', fmtCur: v => v.toFixed(2) + ' kg', fmtTgt: v => v.toFixed(2) + ' kg' },
+        { id: 'kg_10', cat: 'Volume (kg)', icon: 'trophy', title: 'Ten-Kilo Titan', desc: 'Log at least 10.00 kg of specialty beans.', current: Number(totalKg.toFixed(2)), target: 10, unit: 'kg', fmtCur: v => v.toFixed(2) + ' kg', fmtTgt: v => v.toFixed(2) + ' kg' },
+
+        // Spend (£)
+        { id: 'spend_100', cat: 'Spend (£)', icon: 'gem', title: '£100 Club', desc: 'Record £100+ in specialty bean spend.', current: Math.round(totalSpend), target: 100, unit: '£', fmtCur: v => '£' + Number(totalSpend).toFixed(0), fmtTgt: v => '£' + v },
+        { id: 'spend_300', cat: 'Spend (£)', icon: 'gem', title: '£300 Dedicated', desc: 'Record £300+ in specialty bean spend.', current: Math.round(totalSpend), target: 300, unit: '£', fmtCur: v => '£' + Number(totalSpend).toFixed(0), fmtTgt: v => '£' + v },
+
+        // Extra Cellar Milestones
+        { id: 'roast_8', cat: 'Roasters', icon: 'trophy', title: 'Roaster Regular', desc: 'Sample coffees from 8 different roasters.', current: uniqueRoasters.size, target: 8, unit: 'roasters' },
+        { id: 'fin_15', cat: 'Cellar', icon: 'check', title: 'Empty Bag Club', desc: 'Finish and log 15 bags of coffee.', current: finishedCount, target: 15, unit: 'finished' },
+        { id: 'fav_5', cat: 'Cellar', icon: 'bolt', title: 'True Favourites', desc: 'Mark 5 coffees as Buy Again favourites.', current: favCount, target: 5, unit: 'favourites' }
+      ];
+
+      return defs.map(d => {
+        const unlocked = d.current >= d.target;
+        const pct = Math.min(100, Math.round((d.current / d.target) * 100));
+        const curLabel = d.fmtCur ? d.fmtCur(d.current) : `${d.current}`;
+        const tgtLabel = d.fmtTgt ? d.fmtTgt(d.target) : `${d.target} ${d.unit}`;
+        return { ...d, unlocked, pct, curLabel, tgtLabel };
+      });
+    }
+
+    async function buildBadgeShareImage(badge) {
+      const W = 1080, H = 1350;
+      const canvas = document.createElement('canvas');
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext('2d');
+
+      const bgGrad = ctx.createLinearGradient(0, 0, W, H);
+      bgGrad.addColorStop(0, '#2c1b10');
+      bgGrad.addColorStop(0.55, '#17110d');
+      bgGrad.addColorStop(1, '#100c09');
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      const glow = ctx.createRadialGradient(W * 0.5, H * 0.34, 24, W * 0.5, H * 0.34, 520);
+      glow.addColorStop(0, badge.unlocked ? 'rgba(217, 130, 59, 0.38)' : 'rgba(166, 150, 136, 0.16)');
+      glow.addColorStop(1, 'rgba(217, 130, 59, 0)');
+      ctx.fillStyle = glow;
+      ctx.fillRect(0, 0, W, H);
+
+      roundRectPath(ctx, 40, 40, W - 80, H - 80, 36);
+      ctx.strokeStyle = badge.unlocked ? 'rgba(217, 130, 59, 0.55)' : 'rgba(255, 255, 255, 0.14)';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      ctx.fillStyle = '#d9823b';
+      ctx.font = '700 25px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('BEAN LOG  ·  CELLAR BADGE', 88, 122);
+
+      // Medallion Circle
+      const mcX = W / 2, mcY = 365, mcR = 126;
+      ctx.beginPath();
+      ctx.arc(mcX, mcY, mcR, 0, Math.PI * 2);
+      ctx.fillStyle = badge.unlocked ? 'rgba(217, 130, 59, 0.2)' : 'rgba(255, 255, 255, 0.06)';
+      ctx.fill();
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = badge.unlocked ? '#f0b429' : 'rgba(255, 255, 255, 0.2)';
+      ctx.stroke();
+
+      ctx.fillStyle = badge.unlocked ? '#ffd466' : '#a69688';
+      ctx.font = '800 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      ctx.fillText(badge.unlocked ? 'UNLOCKED' : 'IN PROGRESS', mcX, mcY - 12);
+      ctx.fillStyle = '#f5efe8';
+      ctx.font = '800 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(badge.cat.toUpperCase(), mcX, mcY + 38);
+      ctx.textAlign = 'left';
+
+      // Badge Title & Description
+      ctx.fillStyle = '#f5efe8';
+      ctx.font = '800 58px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.textAlign = 'center';
+      wrapCanvasText(ctx, badge.title, W / 2, 575, W - 160, 68, 2);
+
+      ctx.fillStyle = '#d8cabd';
+      ctx.font = '500 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      wrapCanvasText(ctx, badge.desc, W / 2, 705, W - 200, 42, 2);
+
+      // Progress Pill Box
+      roundRectPath(ctx, 110, 830, W - 220, 170, 24);
+      ctx.fillStyle = 'rgba(255, 255, 255, 0.05)';
+      ctx.fill();
+      ctx.strokeStyle = 'rgba(255, 255, 255, 0.12)';
+      ctx.lineWidth = 2;
+      ctx.stroke();
+
+      ctx.fillStyle = '#a69688';
+      ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('MILESTONE PROGRESS', W / 2, 882);
+
+      ctx.fillStyle = badge.unlocked ? '#8ce0b5' : '#f5efe8';
+      ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText(`${badge.curLabel}  /  ${badge.tgtLabel}  (${badge.pct}%)`, W / 2, 948);
+      ctx.textAlign = 'left';
+
+      ctx.fillStyle = '#a69688';
+      ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Tracked offline with Bean Log PWA', 88, H - 82);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function shareAchievementBadge(badgeId) {
+      try {
+        const badges = computeAchievements(getBeans());
+        const badge = badges.find(b => b.id === badgeId);
+        if (!badge) return;
+        latestShareCardDataUrl = await buildBadgeShareImage(badge);
+        document.getElementById('shareCardImg').src = latestShareCardDataUrl;
+        const shareBtn = document.getElementById('nativeShareBtn');
+        shareBtn.style.display = typeof navigator.share === 'function' ? 'inline-flex' : 'none';
+        openModal('shareCardModal');
+      } catch (err) {
+        alert('Could not generate badge card: ' + (err && err.message ? err.message : err));
+      }
     }
 
     function esc(str) {
