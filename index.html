@@ -263,6 +263,44 @@
     .achievement-card.unlocked .achievement-cat {
       color: var(--accent);
     }
+    .achievement-title-row {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 2px;
+    }
+    .level-pill {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--muted);
+      border: 1px solid var(--border);
+    }
+    .achievement-card.unlocked .level-pill {
+      background: rgba(217, 130, 59, 0.22);
+      color: #ffd466;
+      border-color: rgba(240, 180, 41, 0.45);
+    }
+    .level-dots {
+      display: flex;
+      gap: 4px;
+      margin-top: 6px;
+    }
+    .level-dot {
+      height: 4px;
+      flex: 1;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+    .level-dot.earned {
+      background: var(--accent);
+    }
+
     .achievement-title {
       margin: 2px 0 0;
       font-size: 0.98rem;
@@ -1240,7 +1278,7 @@
         <div class="data-menu-wrap">
           <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Data ▾</button>
           <div class="data-dropdown" id="dataDropdown">
-            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v15 · STATS & BADGES</div>
+            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v16 · LEVELED BADGES</div>
             <button type="button" onclick="closeDataMenu(); exportData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 19h16"/></svg> Export JSON Backup</button>
             <button type="button" onclick="closeDataMenu(); document.getElementById('importFile').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19h16"/></svg> Import JSON Backup</button>
             <button type="button" onclick="closeDataMenu(); toggleDemoData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Demo Year / Clear</button>
@@ -1963,7 +2001,7 @@
         <div class="stats-page-header">
           <div>
             <h2>Cellar Stats &amp; Insights</h2>
-            <small style="color:var(--muted)">Build v15 · All-time averages, spending, badges, leaderboards &amp; records across ${beans.length} bags</small>
+            <small style="color:var(--muted)">Build v16 · All-time averages, spending, badges, leaderboards &amp; records across ${beans.length} bags</small>
           </div>
           <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
         </div>
@@ -2013,16 +2051,16 @@
         </div>
 
 
-        <div class="stats-section-title">Cellar Badges &amp; Milestones</div>
+        <div class="stats-section-title">Cellar Badges &amp; Levels</div>
         <div class="badge-summary-strip">
           <div>
-            <strong>${unlockedBadges.length} of ${allBadges.length} Badges Unlocked</strong>
-            <div style="font-size:0.78rem;color:var(--muted)">Tap Share Badge on any achievement to generate a shareable card</div>
+            <strong>Total Badge Levels Earned: ${allBadges.reduce((s, b) => s + b.earnedLevel, 0)}</strong>
+            <div style="font-size:0.78rem;color:var(--muted)">${unlockedBadges.length} of ${allBadges.length} categories active · Each badge levels up automatically as your cellar grows</div>
           </div>
           <div class="badge-filter-row">
             <button type="button" class="pill ${activeBadgeFilter === 'all' ? 'active' : ''}" onclick="setBadgeFilter('all', this)">All (${allBadges.length})</button>
-            <button type="button" class="pill ${activeBadgeFilter === 'unlocked' ? 'active' : ''}" onclick="setBadgeFilter('unlocked', this)">Unlocked (${unlockedBadges.length})</button>
-            <button type="button" class="pill ${activeBadgeFilter === 'locked' ? 'active' : ''}" onclick="setBadgeFilter('locked', this)">In Progress (${allBadges.length - unlockedBadges.length})</button>
+            <button type="button" class="pill ${activeBadgeFilter === 'unlocked' ? 'active' : ''}" onclick="setBadgeFilter('unlocked', this)">Lvl 1+ (${unlockedBadges.length})</button>
+            <button type="button" class="pill ${activeBadgeFilter === 'locked' ? 'active' : ''}" onclick="setBadgeFilter('locked', this)">Lvl 0 (${allBadges.length - unlockedBadges.length})</button>
           </div>
         </div>
         <div class="badges-grid">
@@ -2032,23 +2070,29 @@
                 <div class="achievement-top">
                   <div>
                     <div class="achievement-cat">${esc(b.cat)}</div>
-                    <h4 class="achievement-title">${esc(b.title)}</h4>
+                    <div class="achievement-title-row">
+                      <h4 class="achievement-title">${esc(b.title)}</h4>
+                      <span class="level-pill">Lvl ${b.earnedLevel}</span>
+                    </div>
                   </div>
                   <div class="achievement-emblem">${iconSvg(b.icon, 'ico')}</div>
                 </div>
-                <div class="achievement-desc">${esc(b.desc)}</div>
+                <div class="level-dots" title="Level ${b.earnedLevel} earned">
+                  ${Array.from({ length: b.tiersShown }, (_, idx) => `<span class="level-dot ${idx < b.earnedLevel ? 'earned' : ''}"></span>`).join('')}
+                </div>
+                <div class="achievement-desc">Next (Lvl ${b.nextLevel}): ${esc(b.desc)}</div>
               </div>
               <div class="achievement-progress-wrap">
                 <div class="achievement-prog-meta">
-                  <span>${esc(b.curLabel)} / ${esc(b.tgtLabel)}</span>
-                  <span>${b.unlocked ? 'Unlocked' : b.pct + '%'}</span>
+                  <span>${esc(b.curLabel)} / ${esc(b.nextLabel)}</span>
+                  <span>${b.pct}% to Lvl ${b.nextLevel}</span>
                 </div>
                 <div class="bar-track">
                   <div class="bar-fill ${b.unlocked ? 'green' : ''}" style="width:${b.pct}%"></div>
                 </div>
               </div>
               <div class="achievement-footer">
-                <button type="button" onclick="shareAchievementBadge('${b.id}')">${iconSvg('share', 'ico ico-sm')} Share Badge</button>
+                <button type="button" onclick="shareAchievementBadge('${b.id}')">${iconSvg('share', 'ico ico-sm')} Share Lvl ${b.earnedLevel}</button>
               </div>
             </article>
           `).join('')}
@@ -2165,26 +2209,7 @@
         share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.2" y1="10.8" x2="15.8" y2="6.2"/><line x1="8.2" y1="13.2" x2="15.8" y2="17.8"/>',
         copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
         trophy: '<path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H4a2 2 0 0 0 0 4h2"/><path d="M18 6h2a2 2 0 0 1 0 4h-2"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="19" x2="16" y2="19"/>',
-        gem: '<polygon points="6 4 18 4 22 9 12 20 2 9"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="12" y1="4" x2="8" y2="9"/><line x1="12" y1="4" x2="16" y2="9"/>',
-        bolt: '<polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/>',
-        tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
-        comment: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
-        install: '<path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/>'
-      };
-      return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ''}</svg>`;
-    }
-
-
-    let activeBadgeFilter = 'all';
-
-    function setBadgeFilter(filter, btn) {
-      activeBadgeFilter = filter;
-      document.querySelectorAll('.badge-filter-row .pill').forEach(p => p.classList.remove('active'));
-      if (btn) btn.classList.add('active');
-      renderStatsPage();
-    }
-
-    function computeAchievements(beans) {
+        gem: '<polygon points="6 4 18 4 22 9 12 20 2 9"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="12" y1="4" x2="    function computeAchievements(beans) {
       const uniqueProcesses = new Set(beans.map(b => (b.process || '').trim().toLowerCase()).filter(Boolean));
       const uniqueVarieties = new Set(beans.map(b => (b.variety || '').trim().toLowerCase()).filter(Boolean));
       const uniqueOrigins = new Set(beans.map(b => (b.origin || '').split(',')[0].trim().toLowerCase()).filter(Boolean));
@@ -2192,49 +2217,149 @@
         beans.flatMap(b => (b.tastingNotes || '').split(',').map(n => n.trim().toLowerCase()).filter(Boolean))
       );
       const uniqueRoasters = new Set(beans.map(b => (b.roaster || '').trim().toLowerCase()).filter(Boolean));
-      const totalKg = beans.reduce((s, b) => s + (Number(b.weight) || 0), 0) / 1000;
-      const totalSpend = beans.reduce((s, b) => s + (Number(b.price) || 0), 0);
+      const totalKg = Number((beans.reduce((s, b) => s + (Number(b.weight) || 0), 0) / 1000).toFixed(2));
+      const totalSpend = Number(beans.reduce((s, b) => s + (Number(b.price) || 0), 0).toFixed(2));
       const finishedCount = beans.filter(b => b.status === 'finished').length;
       const favCount = beans.filter(b => b.favourite).length;
 
-      const defs = [
-        // Processes / Coffee Types
-        { id: 'proc_3', cat: 'Coffee Types', icon: 'flask', title: 'Process Curious', desc: 'Log coffees made with 3 different processing methods.', current: uniqueProcesses.size, target: 3, unit: 'processes' },
-        { id: 'proc_6', cat: 'Coffee Types', icon: 'flask', title: 'Method Alchemist', desc: 'Log coffees across 6 different processing methods.', current: uniqueProcesses.size, target: 6, unit: 'processes' },
-
-        // Varieties
-        { id: 'var_5', cat: 'Varieties', icon: 'sprout', title: 'Varietal Collector', desc: 'Log 5 distinct coffee varieties.', current: uniqueVarieties.size, target: 5, unit: 'varieties' },
-        { id: 'var_12', cat: 'Varieties', icon: 'sprout', title: 'Botanical Archivist', desc: 'Log 12 distinct coffee varieties.', current: uniqueVarieties.size, target: 12, unit: 'varieties' },
-
-        // Origins
-        { id: 'orig_4', cat: 'Origins', icon: 'globe', title: 'Passport Stamp', desc: 'Brew beans from 4 different origins.', current: uniqueOrigins.size, target: 4, unit: 'origins' },
-        { id: 'orig_10', cat: 'Origins', icon: 'globe', title: 'Global Roamer', desc: 'Brew beans from 10 different origins.', current: uniqueOrigins.size, target: 10, unit: 'origins' },
-
-        // Flavour Notes
-        { id: 'notes_15', cat: 'Flavour Notes', icon: 'spark', title: 'Palate Awakening', desc: 'Record 15 unique tasting note descriptors.', current: uniqueNotes.size, target: 15, unit: 'notes' },
-        { id: 'notes_30', cat: 'Flavour Notes', icon: 'spark', title: 'Cupping Savant', desc: 'Record 30 unique tasting note descriptors.', current: uniqueNotes.size, target: 30, unit: 'notes' },
-
-        // Weight (kg)
-        { id: 'kg_2', cat: 'Volume (kg)', icon: 'cup', title: 'First Two Kilos', desc: 'Log at least 2.00 kg of specialty beans.', current: Number(totalKg.toFixed(2)), target: 2, unit: 'kg', fmtCur: v => v.toFixed(2) + ' kg', fmtTgt: v => v.toFixed(2) + ' kg' },
-        { id: 'kg_5', cat: 'Volume (kg)', icon: 'cup', title: 'Five-Kilo Cellar', desc: 'Log at least 5.00 kg of specialty beans.', current: Number(totalKg.toFixed(2)), target: 5, unit: 'kg', fmtCur: v => v.toFixed(2) + ' kg', fmtTgt: v => v.toFixed(2) + ' kg' },
-        { id: 'kg_10', cat: 'Volume (kg)', icon: 'trophy', title: 'Ten-Kilo Titan', desc: 'Log at least 10.00 kg of specialty beans.', current: Number(totalKg.toFixed(2)), target: 10, unit: 'kg', fmtCur: v => v.toFixed(2) + ' kg', fmtTgt: v => v.toFixed(2) + ' kg' },
-
-        // Spend (£)
-        { id: 'spend_100', cat: 'Spend (£)', icon: 'gem', title: '£100 Club', desc: 'Record £100+ in specialty bean spend.', current: Math.round(totalSpend), target: 100, unit: '£', fmtCur: v => '£' + Number(totalSpend).toFixed(0), fmtTgt: v => '£' + v },
-        { id: 'spend_300', cat: 'Spend (£)', icon: 'gem', title: '£300 Dedicated', desc: 'Record £300+ in specialty bean spend.', current: Math.round(totalSpend), target: 300, unit: '£', fmtCur: v => '£' + Number(totalSpend).toFixed(0), fmtTgt: v => '£' + v },
-
-        // Extra Cellar Milestones
-        { id: 'roast_8', cat: 'Roasters', icon: 'trophy', title: 'Roaster Regular', desc: 'Sample coffees from 8 different roasters.', current: uniqueRoasters.size, target: 8, unit: 'roasters' },
-        { id: 'fin_15', cat: 'Cellar', icon: 'check', title: 'Empty Bag Club', desc: 'Finish and log 15 bags of coffee.', current: finishedCount, target: 15, unit: 'finished' },
-        { id: 'fav_5', cat: 'Cellar', icon: 'bolt', title: 'True Favourites', desc: 'Mark 5 coffees as Buy Again favourites.', current: favCount, target: 5, unit: 'favourites' }
+      const tracks = [
+        {
+          id: 'processes',
+          cat: 'Coffee Types',
+          icon: 'flask',
+          title: 'Process Alchemist',
+          unit: 'processes',
+          current: uniqueProcesses.size,
+          tiers: [2, 4, 6, 8, 10, 12],
+          descFn: t => `Log coffees across ${t} different processing methods.`
+        },
+        {
+          id: 'varieties',
+          cat: 'Varieties',
+          icon: 'sprout',
+          title: 'Botanical Archivist',
+          unit: 'varieties',
+          current: uniqueVarieties.size,
+          tiers: [3, 6, 10, 15, 20, 30],
+          descFn: t => `Log ${t} distinct coffee varieties in your cellar.`
+        },
+        {
+          id: 'origins',
+          cat: 'Origins',
+          icon: 'globe',
+          title: 'Global Roamer',
+          unit: 'origins',
+          current: uniqueOrigins.size,
+          tiers: [3, 6, 10, 15, 20, 25],
+          descFn: t => `Brew beans from ${t} different coffee-producing origins.`
+        },
+        {
+          id: 'notes',
+          cat: 'Flavour Notes',
+          icon: 'spark',
+          title: 'Cupping Savant',
+          unit: 'notes',
+          current: uniqueNotes.size,
+          tiers: [10, 20, 35, 50, 75, 100],
+          descFn: t => `Record ${t} unique tasting note descriptors.`
+        },
+        {
+          id: 'volume',
+          cat: 'Volume (kg)',
+          icon: 'cup',
+          title: 'Cellar Weight',
+          unit: 'kg',
+          current: totalKg,
+          tiers: [1, 2.5, 5, 10, 15, 25],
+          fmtCur: v => v.toFixed(2) + ' kg',
+          fmtTgt: t => Number(t).toFixed(2) + ' kg',
+          descFn: t => `Log at least ${Number(t).toFixed(2)} kg of specialty coffee beans.`
+        },
+        {
+          id: 'spend',
+          cat: 'Spend (£)',
+          icon: 'gem',
+          title: 'Specialty Patron',
+          unit: '£',
+          current: Math.round(totalSpend),
+          tiers: [50, 100, 200, 350, 500, 750, 1000],
+          fmtCur: () => '£' + totalSpend.toFixed(0),
+          fmtTgt: t => '£' + t,
+          descFn: t => `Invest £${t}+ across your specialty coffee log.`
+        },
+        {
+          id: 'roasters',
+          cat: 'Roasters',
+          icon: 'trophy',
+          title: 'Roaster Explorer',
+          unit: 'roasters',
+          current: uniqueRoasters.size,
+          tiers: [3, 6, 10, 15, 20, 30],
+          descFn: t => `Sample coffees from ${t} different roasters.`
+        },
+        {
+          id: 'finished',
+          cat: 'Empty Bags',
+          icon: 'check',
+          title: 'Daily Ritual',
+          unit: 'bags',
+          current: finishedCount,
+          tiers: [5, 12, 20, 35, 50, 75, 100],
+          descFn: t => `Finish and rate ${t} bags of specialty coffee.`
+        },
+        {
+          id: 'favourites',
+          cat: 'Buy Again',
+          icon: 'bolt',
+          title: 'Repeat Offender',
+          unit: 'favourites',
+          current: favCount,
+          tiers: [3, 6, 10, 15, 20, 30],
+          descFn: t => `Mark ${t} coffees as Buy Again favourites.`
+        }
       ];
 
-      return defs.map(d => {
-        const unlocked = d.current >= d.target;
-        const pct = Math.min(100, Math.round((d.current / d.target) * 100));
-        const curLabel = d.fmtCur ? d.fmtCur(d.current) : `${d.current}`;
-        const tgtLabel = d.fmtTgt ? d.fmtTgt(d.target) : `${d.target} ${d.unit}`;
-        return { ...d, unlocked, pct, curLabel, tgtLabel };
+      return tracks.map(tr => {
+        // Auto-extend tiers dynamically if user surpasses the top defined tier!
+        const tiers = [...tr.tiers];
+        const step = tiers[tiers.length - 1] - tiers[tiers.length - 2];
+        while (tr.current >= tiers[tiers.length - 1]) {
+          tiers.push(tiers[tiers.length - 1] + step);
+        }
+
+        let earnedLevel = 0;
+        for (let i = 0; i < tiers.length; i++) {
+          if (tr.current >= tiers[i]) earnedLevel = i + 1;
+          else break;
+        }
+
+        const nextTarget = tiers[earnedLevel];
+        const prevTarget = earnedLevel > 0 ? tiers[earnedLevel - 1] : 0;
+        const unlocked = earnedLevel > 0;
+        const span = Math.max(0.0001, nextTarget - prevTarget);
+        const pct = Math.min(100, Math.max(0, Math.round(((tr.current - prevTarget) / span) * 100)));
+
+        const curLabel = tr.fmtCur ? tr.fmtCur(tr.current) : `${tr.current}`;
+        const nextLabel = tr.fmtTgt ? tr.fmtTgt(nextTarget) : `${nextTarget} ${tr.unit}`;
+        const earnedTarget = earnedLevel > 0 ? tiers[earnedLevel - 1] : nextTarget;
+        const earnedLabel = tr.fmtTgt ? tr.fmtTgt(earnedTarget) : `${earnedTarget} ${tr.unit}`;
+
+        return {
+          id: tr.id,
+          cat: tr.cat,
+          icon: tr.icon,
+          title: tr.title,
+          desc: tr.descFn(nextTarget),
+          current: tr.current,
+          earnedLevel,
+          nextLevel: earnedLevel + 1,
+          tiersShown: Math.max(5, earnedLevel + 2),
+          unlocked,
+          pct,
+          curLabel,
+          nextLabel,
+          earnedLabel
+        };
       });
     }
 
@@ -2268,33 +2393,36 @@
       ctx.fillText('BEAN LOG  ·  CELLAR BADGE', 88, 122);
 
       // Medallion Circle
-      const mcX = W / 2, mcY = 365, mcR = 126;
+      const mcX = W / 2, mcY = 365, mcR = 132;
       ctx.beginPath();
       ctx.arc(mcX, mcY, mcR, 0, Math.PI * 2);
-      ctx.fillStyle = badge.unlocked ? 'rgba(217, 130, 59, 0.2)' : 'rgba(255, 255, 255, 0.06)';
+      ctx.fillStyle = badge.unlocked ? 'rgba(217, 130, 59, 0.22)' : 'rgba(255, 255, 255, 0.06)';
       ctx.fill();
       ctx.lineWidth = 4;
       ctx.strokeStyle = badge.unlocked ? '#f0b429' : 'rgba(255, 255, 255, 0.2)';
       ctx.stroke();
 
       ctx.fillStyle = badge.unlocked ? '#ffd466' : '#a69688';
-      ctx.font = '800 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.font = '800 32px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.textAlign = 'center';
-      ctx.fillText(badge.unlocked ? 'UNLOCKED' : 'IN PROGRESS', mcX, mcY - 12);
+      ctx.fillText(badge.unlocked ? `LEVEL ${badge.earnedLevel}` : 'LEVEL 0', mcX, mcY - 12);
       ctx.fillStyle = '#f5efe8';
-      ctx.font = '800 38px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.font = '800 34px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText(badge.cat.toUpperCase(), mcX, mcY + 38);
       ctx.textAlign = 'left';
 
       // Badge Title & Description
       ctx.fillStyle = '#f5efe8';
-      ctx.font = '800 58px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.font = '800 56px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.textAlign = 'center';
-      wrapCanvasText(ctx, badge.title, W / 2, 575, W - 160, 68, 2);
+      wrapCanvasText(ctx, `${badge.title} · Lvl ${badge.earnedLevel}`, W / 2, 575, W - 160, 68, 2);
 
       ctx.fillStyle = '#d8cabd';
       ctx.font = '500 30px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      wrapCanvasText(ctx, badge.desc, W / 2, 705, W - 200, 42, 2);
+      const statusText = badge.unlocked
+        ? `Unlocked Level ${badge.earnedLevel} (${badge.earnedLabel}) · Building toward Level ${badge.nextLevel}`
+        : badge.desc;
+      wrapCanvasText(ctx, statusText, W / 2, 705, W - 180, 42, 2);
 
       // Progress Pill Box
       roundRectPath(ctx, 110, 830, W - 220, 170, 24);
@@ -2306,15 +2434,36 @@
 
       ctx.fillStyle = '#a69688';
       ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('MILESTONE PROGRESS', W / 2, 882);
+      ctx.fillText(`NEXT MILESTONE: LEVEL ${badge.nextLevel}`, W / 2, 882);
 
       ctx.fillStyle = badge.unlocked ? '#8ce0b5' : '#f5efe8';
       ctx.font = '800 44px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText(`${badge.curLabel}  /  ${badge.tgtLabel}  (${badge.pct}%)`, W / 2, 948);
+      ctx.fillText(`${badge.curLabel}  /  ${badge.nextLabel}  (${badge.pct}%)`, W / 2, 948);
       ctx.textAlign = 'left';
 
       ctx.fillStyle = '#a69688';
       ctx.font = '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
+      ctx.fillText('Tracked offline with Bean Log PWA', 88, H - 82);
+
+      return canvas.toDataURL('image/png');
+    }
+
+    async function shareAchievementBadge(badgeId) {
+      try {
+        const badges = computeAchievements(getBeans());
+        const badge = badges.find(b => b.id === badgeId);
+        if (!badge) return;
+        latestShareCardDataUrl = await buildBadgeShareImage(badge);
+        document.getElementById('shareCardImg').src = latestShareCardDataUrl;
+        const shareBtn = document.getElementById('nativeShareBtn');
+        shareBtn.style.display = typeof navigator.share === 'function' ? 'inline-flex' : 'none';
+        openModal('shareCardModal');
+      } catch (err) {
+        alert('Could not generate badge card: ' + (err && err.message ? err.message : err));
+      }
+    }
+
+= '600 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
       ctx.fillText('Tracked offline with Bean Log PWA', 88, H - 82);
 
       return canvas.toDataURL('image/png');
