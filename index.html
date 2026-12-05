@@ -340,6 +340,131 @@
       font-size: 0.8rem;
     }
 
+    /* Roasterdex View & Roaster Detail Page */
+    .dex-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+    .dex-header h2 {
+      margin: 0;
+      font-size: 1.3rem;
+      letter-spacing: -0.01em;
+    }
+    .dex-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
+      gap: 12px;
+    }
+    .dex-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 15px;
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 10px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
+    }
+    .dex-card:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+    .dex-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .dex-name {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 700;
+    }
+    .dex-count {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 3px 8px;
+      border-radius: 999px;
+      background: var(--surface-2);
+      border: 1px solid var(--border);
+      color: var(--accent);
+      white-space: nowrap;
+    }
+    .dex-summary {
+      font-size: 0.83rem;
+      color: var(--muted);
+      background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
+      border-radius: 10px;
+      padding: 9px 11px;
+      line-height: 1.45;
+    }
+    .dex-summary strong {
+      color: var(--text);
+    }
+    .dex-foot {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .dex-detail-banner {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .dex-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    .dex-url-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+      align-items: center;
+    }
+    .dex-url-row input {
+      flex: 1 1 240px;
+    }
+    .dex-link-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.82rem;
+      color: var(--accent);
+      text-decoration: none;
+      padding: 6px 10px;
+      border-radius: 8px;
+      background: var(--accent-soft);
+      border: 1px solid rgba(217, 130, 59, 0.35);
+      font-weight: 600;
+    }
+    @media (max-width: 680px) {
+      .mobile-dock {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 6px !important;
+        padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .mobile-dock button {
+        padding: 10px 4px !important;
+        font-size: 0.76rem !important;
+        gap: 4px !important;
+      }
+    }
+
     /* View Switcher & Stats Page Styles */
     .view-hidden { display: none !important; }
     .stats-page-header {
@@ -1273,12 +1398,13 @@
       <div class="header-actions">
         <button id="installBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg> Install</button>
         <button class="desktop-only" id="desktopStatsBtn" type="button" onclick="toggleStatsView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="5" y2="11"/><line x1="12" y1="19" x2="12" y2="6"/><line x1="19" y1="19" x2="19" y2="14"/><line x1="3" y1="19" x2="21" y2="19"/></svg> Stats</button>
+        <button class="desktop-only" id="desktopDexBtn" type="button" onclick="toggleDexView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Roasterdex</button>
         <button class="wrapped-btn desktop-only" type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Coffee Wrapped</button>
         <button class="primary desktop-only" type="button" onclick="openAddModal()">+ Add Beans</button>
         <div class="data-menu-wrap">
           <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Data ▾</button>
           <div class="data-dropdown" id="dataDropdown">
-            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v17 · LEVELED BADGES FIXED</div>
+            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v18 · ROASTERDEX</div>
             <button type="button" onclick="closeDataMenu(); exportData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 19h16"/></svg> Export JSON Backup</button>
             <button type="button" onclick="closeDataMenu(); document.getElementById('importFile').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19h16"/></svg> Import JSON Backup</button>
             <button type="button" onclick="closeDataMenu(); toggleDemoData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Demo Year / Clear</button>
@@ -1292,8 +1418,9 @@
   <!-- Mobile Floating Bottom Thumb Dock -->
   <nav class="mobile-dock" aria-label="Primary mobile actions">
     <button id="mobileStatsBtn" type="button" onclick="toggleStatsView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="5" y2="11"/><line x1="12" y1="19" x2="12" y2="6"/><line x1="19" y1="19" x2="19" y2="14"/><line x1="3" y1="19" x2="21" y2="19"/></svg> Stats</button>
+    <button id="mobileDexBtn" type="button" onclick="toggleDexView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Dex</button>
     <button class="wrapped-btn" type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Wrapped</button>
-    <button class="primary" type="button" onclick="openAddModal()">+ Add Beans</button>
+    <button class="primary" type="button" onclick="openAddModal()">+ Add</button>
   </nav>
 
   <main>
@@ -1316,6 +1443,7 @@
     </div>
 
     <div id="statsView" class="view-hidden"></div>
+    <div id="dexView" class="view-hidden"></div>
   </main>
 
   <!-- Add / Edit Bean Modal -->
@@ -1838,31 +1966,294 @@
         `;
       }).join('');
       if (activeMainView === 'stats') renderStatsPage();
+      if (activeMainView === 'dex') renderRoasterdex();
     }
 
 
     let activeMainView = 'cellar';
 
+    let selectedRoasterName = '';
+    let dexSearchQuery = '';
+    let dexBeanFilter = 'all';
+    let dexBeanSearch = '';
+
+    const ROASTER_META_KEY = 'bean_log_roasters_v1';
+
+    function getRoasterLinks() {
+      try {
+        return JSON.parse(localStorage.getItem(ROASTER_META_KEY) || '{}') || {};
+      } catch {
+        return {};
+      }
+    }
+
+    function saveRoasterWebsite(roasterName) {
+      const input = document.getElementById('roasterUrlInput');
+      if (!input || !roasterName) return;
+      let raw = input.value.trim();
+      if (raw && !/^https?:\/\//i.test(raw)) {
+        raw = 'https://' + raw;
+      }
+      const map = getRoasterLinks();
+      if (raw) {
+        map[roasterName] = raw;
+      } else {
+        delete map[roasterName];
+      }
+      localStorage.setItem(ROASTER_META_KEY, JSON.stringify(map));
+      renderRoasterdex();
+    }
+
     function switchMainView(view) {
       activeMainView = view;
       const cellar = document.getElementById('cellarView');
       const stats = document.getElementById('statsView');
-      const dBtn = document.getElementById('desktopStatsBtn');
-      const mBtn = document.getElementById('mobileStatsBtn');
+      const dex = document.getElementById('dexView');
 
-      if (view === 'stats') {
-        cellar.classList.add('view-hidden');
-        stats.classList.remove('view-hidden');
-        if (dBtn) dBtn.classList.add('primary');
-        if (mBtn) mBtn.classList.add('primary');
-        renderStatsPage();
-        window.scrollTo({ top: 0, behavior: 'smooth' });
+      const dStats = document.getElementById('desktopStatsBtn');
+      const mStats = document.getElementById('mobileStatsBtn');
+      const dDex = document.getElementById('desktopDexBtn');
+      const mDex = document.getElementById('mobileDexBtn');
+
+      cellar.classList.toggle('view-hidden', view !== 'cellar');
+      stats.classList.toggle('view-hidden', view !== 'stats');
+      dex.classList.toggle('view-hidden', view !== 'dex');
+
+      if (dStats) dStats.classList.toggle('primary', view === 'stats');
+      if (mStats) mStats.classList.toggle('primary', view === 'stats');
+      if (dDex) dDex.classList.toggle('primary', view === 'dex');
+      if (mDex) mDex.classList.toggle('primary', view === 'dex');
+
+      if (view === 'stats') renderStatsPage();
+      if (view === 'dex') renderRoasterdex();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleStatsView() {
+      switchMainView(activeMainView === 'stats' ? 'cellar' : 'stats');
+    }
+
+    function toggleDexView() {
+      if (activeMainView === 'dex') {
+        switchMainView('cellar');
       } else {
-        stats.classList.add('view-hidden');
-        cellar.classList.remove('view-hidden');
-        if (dBtn) dBtn.classList.remove('primary');
-        if (mBtn) mBtn.classList.remove('primary');
+        selectedRoasterName = '';
+        switchMainView('dex');
       }
+    }
+
+    function openRoasterPage(roasterName) {
+      selectedRoasterName = roasterName;
+      dexBeanFilter = 'all';
+      dexBeanSearch = '';
+      switchMainView('dex');
+    }
+
+    function buildRoasterDirectory(beans) {
+      const links = getRoasterLinks();
+      const map = {};
+
+      beans.forEach(b => {
+        const name = (b.roaster || '').trim();
+        if (!name) return;
+        if (!map[name]) {
+          map[name] = {
+            name,
+            beans: [],
+            ratings: [],
+            totalGrams: 0,
+            totalSpend: 0,
+            website: links[name] || ''
+          };
+        }
+        map[name].beans.push(b);
+        map[name].totalGrams += Number(b.weight) || 0;
+        if (Number(b.price) > 0) map[name].totalSpend += Number(b.price);
+        if (b.rating != null && b.rating !== '') map[name].ratings.push(Number(b.rating));
+      });
+
+      return Object.values(map).map(r => {
+        const avgRating = r.ratings.length
+          ? (r.ratings.reduce((a, c) => a + c, 0) / r.ratings.length).toFixed(1)
+          : null;
+
+        // Highlight bean: highest rated bean, else favourite, else most recently roasted
+        const sortedHighlight = [...r.beans].sort((a, b) => {
+          const ra = Number(a.rating) || 0;
+          const rb = Number(b.rating) || 0;
+          if (rb !== ra) return rb - ra;
+          if ((b.favourite ? 1 : 0) !== (a.favourite ? 1 : 0)) return (b.favourite ? 1 : 0) - (a.favourite ? 1 : 0);
+          return (b.roastDate || '').localeCompare(a.roastDate || '');
+        });
+        const highlightBean = sortedHighlight[0] || null;
+
+        return {
+          ...r,
+          avgRating,
+          highlightBean
+        };
+      }).sort((a, b) => a.name.localeCompare(b.name));
+    }
+
+    function renderRoasterdex() {
+      const beans = getBeans();
+      const el = document.getElementById('dexView');
+      const directory = buildRoasterDirectory(beans);
+
+      if (selectedRoasterName) {
+        const roaster = directory.find(r => r.name === selectedRoasterName) || {
+          name: selectedRoasterName,
+          beans: [],
+          ratings: [],
+          totalGrams: 0,
+          totalSpend: 0,
+          website: getRoasterLinks()[selectedRoasterName] || '',
+          avgRating: null,
+          highlightBean: null
+        };
+
+        const filteredBeans = roaster.beans.filter(b => {
+          if (dexBeanFilter === 'active' && b.status !== 'active') return false;
+          if (dexBeanFilter === 'finished' && b.status !== 'finished') return false;
+          if (dexBeanFilter === 'fav' && !b.favourite) return false;
+          if (!dexBeanSearch.trim()) return true;
+          const q = dexBeanSearch.trim().toLowerCase();
+          return [b.name, b.origin, b.variety, b.process, b.tastingNotes, b.comment, b.brewMethod]
+            .join(' ')
+            .toLowerCase()
+            .includes(q);
+        }).sort((a, b) => (b.roastDate || '').localeCompare(a.roastDate || ''));
+
+        el.innerHTML = `
+          <div class="dex-header">
+            <button type="button" onclick="selectedRoasterName = ''; renderRoasterdex();">← All Roasters</button>
+            <button type="button" onclick="switchMainView('cellar')">Back to Cellar</button>
+          </div>
+
+          <div class="dex-detail-banner">
+            <div class="dex-detail-top">
+              <div>
+                <div class="roaster">Roaster Profile</div>
+                <h2 style="margin:2px 0 6px;font-size:1.45rem;">${esc(roaster.name)}</h2>
+                <div style="font-size:0.84rem;color:var(--muted);">
+                  ${roaster.beans.length} ${roaster.beans.length === 1 ? 'bag' : 'bags'} · ${(roaster.totalGrams / 1000).toFixed(2)} kg${roaster.totalSpend > 0 ? ` · £${roaster.totalSpend.toFixed(2)} spent` : ''}
+                </div>
+              </div>
+              <div class="dex-count">${roaster.avgRating ? roaster.avgRating + ' ★ avg' : 'Unrated'}</div>
+            </div>
+
+            ${roaster.highlightBean ? `
+              <div class="dex-summary" style="margin-top:12px;">
+                <strong>Highlight Bag:</strong> ${esc(roaster.highlightBean.name)} (${esc(roaster.highlightBean.origin)})${roaster.highlightBean.rating ? ` · ${Number(roaster.highlightBean.rating).toFixed(1)} ★` : ''}
+              </div>
+            ` : ''}
+
+            <div class="dex-url-row">
+              <input id="roasterUrlInput" type="url" value="${esc(roaster.website)}" placeholder="https://roaster-website.com" />
+              <button type="button" class="primary" onclick="saveRoasterWebsite('${esc(roaster.name)}')">Save Website</button>
+              ${roaster.website ? `<a class="dex-link-pill" href="${esc(roaster.website)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>` : ''}
+            </div>
+          </div>
+
+          <section class="controls">
+            <div class="search-wrap">
+              <input id="dexBeanSearchInput" type="search" value="${esc(dexBeanSearch)}" placeholder="Filter ${esc(roaster.name)} beans by lot, origin, variety, notes..." oninput="dexBeanSearch = this.value; renderRoasterdex();" />
+            </div>
+            <div class="filter-pills">
+              <button class="pill ${dexBeanFilter === 'all' ? 'active' : ''}" type="button" onclick="dexBeanFilter = 'all'; renderRoasterdex();">All (${roaster.beans.length})</button>
+              <button class="pill ${dexBeanFilter === 'active' ? 'active' : ''}" type="button" onclick="dexBeanFilter = 'active'; renderRoasterdex();">In Rotation</button>
+              <button class="pill ${dexBeanFilter === 'finished' ? 'active' : ''}" type="button" onclick="dexBeanFilter = 'finished'; renderRoasterdex();">Finished</button>
+              <button class="pill ${dexBeanFilter === 'fav' ? 'active' : ''}" type="button" onclick="dexBeanFilter = 'fav'; renderRoasterdex();">♥ Buy Again</button>
+            </div>
+          </section>
+
+          <section class="grid">
+            ${filteredBeans.length ? filteredBeans.map(b => `
+              <article class="card ${b.status === 'finished' ? 'finished' : ''}">
+                <div>
+                  <div class="card-top">
+                    <div>
+                      <div class="roaster">${esc(b.roaster)}</div>
+                      <h3 class="bean-title">${esc(b.name)}</h3>
+                    </div>
+                    <button class="fav-btn ${b.favourite ? 'active' : ''}" title="Buy again favourite" onclick="toggleFav('${b.id}')">
+                      ${b.favourite ? '♥' : '♡'}
+                    </button>
+                  </div>
+                  <div class="badges">
+                    <span class="badge">${iconSvg('globe', 'ico ico-sm')} ${esc(b.origin)}</span>
+                    ${b.variety ? `<span class="badge">${iconSvg('sprout', 'ico ico-sm')} ${esc(b.variety)}</span>` : ''}
+                    <span class="badge">${iconSvg('flask', 'ico ico-sm')} ${esc(b.process)}</span>
+                    ${b.status === 'finished' ? `<span class="badge">${iconSvg('check', 'ico ico-sm')} Finished ${b.finishedDate || ''}</span>` : ''}
+                  </div>
+                  <div class="meta-line">
+                    Roasted ${b.roastDate || '—'}${b.weight ? ` · ${b.weight}g` : ''}${b.price ? ` · £${Number(b.price).toFixed(2)}` : ''}${b.brewMethod ? ` · ${esc(b.brewMethod)}` : ''}
+                  </div>
+                  ${renderRestBar(b)}
+                  ${renderNoteChips(b.tastingNotes)}
+                  ${b.comment ? `<div class="notes">${iconSvg('comment', 'ico ico-sm')} ${esc(b.comment)}</div>` : ''}
+                  ${b.status === 'finished' && b.rating ? `
+                    <div class="rating-row">
+                      <span style="color:var(--muted)">Rating</span>
+                      <span class="stars">${Number(b.rating).toFixed(1)} / 5.0 ★</span>
+                    </div>` : ''}
+                </div>
+                <div class="card-actions">
+                  ${b.status === 'active'
+                    ? `<button class="primary" onclick="openFinishModal('${b.id}')">Finish &amp; Rate</button>`
+                    : `<button onclick="reopenBean('${b.id}')">Reopen</button>`}
+                  <button onclick="openEditModal('${b.id}')">Edit</button>
+                </div>
+              </article>
+            `).join('') : `<div class="empty full">No beans from ${esc(roaster.name)} match this filter.</div>`}
+          </section>
+        `;
+        return;
+      }
+
+      const filteredDex = directory.filter(r => {
+        if (!dexSearchQuery.trim()) return true;
+        const q = dexSearchQuery.trim().toLowerCase();
+        const beanHay = r.beans.map(b => [b.name, b.origin, b.variety, b.tastingNotes].join(' ')).join(' ').toLowerCase();
+        return r.name.toLowerCase().includes(q) || beanHay.includes(q);
+      });
+
+      el.innerHTML = `
+        <div class="dex-header">
+          <div>
+            <h2>Roasterdex</h2>
+            <small style="color:var(--muted)">${directory.length} roasters logged · Tap any roaster for website &amp; bean list</small>
+          </div>
+          <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+        </div>
+
+        <section class="controls">
+          <div class="search-wrap">
+            <input id="dexSearchInput" type="search" value="${esc(dexSearchQuery)}" placeholder="Search roasters, coffees, origins, or notes..." oninput="dexSearchQuery = this.value; renderRoasterdex();" />
+          </div>
+        </section>
+
+        <section class="dex-grid">
+          ${filteredDex.length ? filteredDex.map(r => `
+            <article class="dex-card" onclick="openRoasterPage('${esc(r.name)}')">
+              <div>
+                <div class="dex-card-top">
+                  <h3 class="dex-name">${esc(r.name)}</h3>
+                  <span class="dex-count">${r.beans.length} ${r.beans.length === 1 ? 'bag' : 'bags'}</span>
+                </div>
+                <div class="dex-summary" style="margin-top:10px;">
+                  <div><strong>Avg Rating:</strong> ${r.avgRating ? r.avgRating + ' ★' : 'Not rated yet'}</div>
+                  <div style="margin-top:3px;"><strong>Highlight:</strong> ${r.highlightBean ? `${esc(r.highlightBean.name)}${r.highlightBean.rating ? ` (${Number(r.highlightBean.rating).toFixed(1)}★)` : ''}` : '—'}</div>
+                </div>
+              </div>
+              <div class="dex-foot">
+                <span>${r.website ? 'Website linked' : 'Add website'}</span>
+                <span>Open →</span>
+              </div>
+            </article>
+          `).join('') : `<div class="empty full">No roasters match "${esc(dexSearchQuery)}".</div>`}
+        </section>
+      `;
     }
 
     function toggleStatsView() {
@@ -2001,7 +2392,7 @@
         <div class="stats-page-header">
           <div>
             <h2>Cellar Stats &amp; Insights</h2>
-            <small style="color:var(--muted)">Build v17 · All-time averages, spending, badges, leaderboards &amp; records across ${beans.length} bags</small>
+            <small style="color:var(--muted)">Build v18 · All-time averages, spending, badges, leaderboards &amp; records across ${beans.length} bags</small>
           </div>
           <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
         </div>
