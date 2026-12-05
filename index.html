@@ -12,6 +12,38 @@
   <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
   <style>
+    /* Mature Minimalist Line Icons */
+    .ico {
+      width: 16px;
+      height: 16px;
+      stroke: currentColor;
+      stroke-width: 1.75;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+    .ico-sm {
+      width: 13px;
+      height: 13px;
+      stroke-width: 1.8;
+    }
+    .ico-lg {
+      width: 20px;
+      height: 20px;
+      stroke-width: 1.7;
+    }
+    .brand-icon svg {
+      width: 19px;
+      height: 19px;
+      stroke: #fff7f0;
+      stroke-width: 1.8;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      fill: none;
+    }
+
     :root {
       --bg: #14100d;
       --surface: #1f1915;
@@ -1082,23 +1114,23 @@
   <header>
     <div class="header-inner">
       <div class="brand">
-        <div class="brand-icon">☕</div>
+        <div class="brand-icon"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M7 4c0 1.2-1 1.6-1 2.8"/><path d="M11 4c0 1.2-1 1.6-1 2.8"/><path d="M14 4c0 1.2-1 1.6-1 2.8"/></svg></div>
         <div>
           <h1>Bean Log</h1>
           <small>Specialty Coffee Cellar &amp; Wrapped</small>
         </div>
       </div>
       <div class="header-actions">
-        <button id="installBtn" type="button">📲 Install</button>
-        <button class="desktop-only" id="desktopStatsBtn" type="button" onclick="toggleStatsView()">📊 Stats</button>
-        <button class="wrapped-btn desktop-only" type="button" onclick="openWrapped()">✨ Coffee Wrapped</button>
+        <button id="installBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg> Install</button>
+        <button class="desktop-only" id="desktopStatsBtn" type="button" onclick="toggleStatsView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="5" y2="11"/><line x1="12" y1="19" x2="12" y2="6"/><line x1="19" y1="19" x2="19" y2="14"/><line x1="3" y1="19" x2="21" y2="19"/></svg> Stats</button>
+        <button class="wrapped-btn desktop-only" type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Coffee Wrapped</button>
         <button class="primary desktop-only" type="button" onclick="openAddModal()">+ Add Beans</button>
         <div class="data-menu-wrap">
-          <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)">⚙ Data ▾</button>
+          <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Data ▾</button>
           <div class="data-dropdown" id="dataDropdown">
-            <button type="button" onclick="closeDataMenu(); exportData()">📤 Export JSON Backup</button>
-            <button type="button" onclick="closeDataMenu(); document.getElementById('importFile').click()">📥 Import JSON Backup</button>
-            <button type="button" onclick="closeDataMenu(); toggleDemoData()">🗓 Demo Year / Clear</button>
+            <button type="button" onclick="closeDataMenu(); exportData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 19h16"/></svg> Export JSON Backup</button>
+            <button type="button" onclick="closeDataMenu(); document.getElementById('importFile').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19h16"/></svg> Import JSON Backup</button>
+            <button type="button" onclick="closeDataMenu(); toggleDemoData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Demo Year / Clear</button>
           </div>
         </div>
         <input id="importFile" type="file" accept=".json" style="display:none" onchange="importData(event)" />
@@ -1108,8 +1140,8 @@
 
   <!-- Mobile Floating Bottom Thumb Dock -->
   <nav class="mobile-dock" aria-label="Primary mobile actions">
-    <button id="mobileStatsBtn" type="button" onclick="toggleStatsView()">📊 Stats</button>
-    <button class="wrapped-btn" type="button" onclick="openWrapped()">✨ Wrapped</button>
+    <button id="mobileStatsBtn" type="button" onclick="toggleStatsView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="5" y2="11"/><line x1="12" y1="19" x2="12" y2="6"/><line x1="19" y1="19" x2="19" y2="14"/><line x1="3" y1="19" x2="21" y2="19"/></svg> Stats</button>
+    <button class="wrapped-btn" type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Wrapped</button>
     <button class="primary" type="button" onclick="openAddModal()">+ Add Beans</button>
   </nav>
 
@@ -1193,8 +1225,8 @@
             <label>Bag / Label Photo</label>
             <div class="photo-picker-box">
               <div class="photo-picker-actions">
-                <button type="button" onclick="document.getElementById('cameraInput').click()">📷 Take Photo</button>
-                <button type="button" onclick="document.getElementById('galleryInput').click()">🖼 Choose Image</button>
+                <button type="button" onclick="document.getElementById('cameraInput').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l1.5-2.5h7L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/></svg> Take Photo</button>
+                <button type="button" onclick="document.getElementById('galleryInput').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg> Choose Image</button>
                 <button type="button" id="removePhotoBtn" class="danger" style="display:none" onclick="clearDraftPhoto()">Remove Photo</button>
               </div>
               <input id="cameraInput" type="file" accept="image/*" capture="environment" style="display:none" onchange="handlePhotoFile(event)" />
@@ -1234,13 +1266,13 @@
   <div class="modal-backdrop lightbox-backdrop" id="shareCardModal" onclick="if(event.target.id==='shareCardModal') closeModal('shareCardModal')">
     <div class="lightbox-box" style="max-width:460px;">
       <div class="modal-header" style="margin-bottom:4px;">
-        <h2>📸 Coffee Wrapped Card</h2>
+        <h2>Coffee Wrapped Card</h2>
         <button type="button" onclick="closeModal('shareCardModal')">✕</button>
       </div>
       <img id="shareCardImg" class="lightbox-img" style="max-height:66dvh;border-radius:14px;" alt="Shareable Coffee Wrapped summary card" />
       <div style="display:flex;gap:8px;justify-content:flex-end;">
-        <button type="button" id="nativeShareBtn" onclick="nativeShareWrappedCard()">📤 Share</button>
-        <button type="button" class="primary" onclick="downloadWrappedCard()">⬇ Save Image</button>
+        <button type="button" id="nativeShareBtn" onclick="nativeShareWrappedCard()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.2" y1="10.8" x2="15.8" y2="6.2"/><line x1="8.2" y1="13.2" x2="15.8" y2="17.8"/></svg> Share</button>
+        <button type="button" class="primary" onclick="downloadWrappedCard()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19h16"/></svg> Save Image</button>
       </div>
     </div>
   </div>
@@ -1299,7 +1331,7 @@
         <div class="story-progress-bars" id="wrappedProgress"></div>
 
         <div class="modal-header" style="margin-bottom:10px;">
-          <h2>✨ Your Coffee Wrapped</h2>
+          <h2>Your Coffee Wrapped</h2>
           <button type="button" onclick="closeModal('wrappedModal')">✕ Close</button>
         </div>
 
@@ -1328,7 +1360,7 @@
           <button type="button" id="viewModeBtn" onclick="toggleWrappedMode()">View Full Grid</button>
           <div class="wrapped-footer-right">
             <button type="button" onclick="copyWrappedSummary()">Copy Text</button>
-            <button type="button" class="primary" onclick="openShareCardModal()">📸 Share Card</button>
+            <button type="button" class="primary" onclick="openShareCardModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg> Share Card</button>
           </div>
         </div>
       </div>
@@ -1531,15 +1563,15 @@
       const peakEnd = Math.max(target + 28, Math.round(target * 2.8));
 
       let stageClass = 'wait';
-      let stageLabel = `⏳ Resting · ${target - age}d to peak`;
+      let stageLabel = `${iconSvg('hourglass', 'ico ico-sm')} Resting · ${target - age}d to peak`;
       let pct = Math.min(100, Math.round((age / peakEnd) * 100));
 
       if (age >= target && age <= peakEnd) {
         stageClass = 'peak';
-        stageLabel = `✨ Peak Window`;
+        stageLabel = `${iconSvg('check', 'ico ico-sm')} Peak Window`;
       } else if (age > peakEnd) {
         stageClass = 'past';
-        stageLabel = `🍂 Mature / Past Peak`;
+        stageLabel = `${iconSvg('leaf', 'ico ico-sm')} Mature / Past Peak`;
         pct = 100;
       }
 
@@ -1597,7 +1629,7 @@
 
       grid.innerHTML = filtered.map(b => {
         const finishedBadge = b.status === 'finished'
-          ? `<span class="badge">✓ Finished ${b.finishedDate || ''}</span>`
+          ? `<span class="badge">${iconSvg('check', 'ico ico-sm')} Finished ${b.finishedDate || ''}</span>`
           : '';
 
         const photoStrip = b.photo
@@ -1623,9 +1655,9 @@
                 </button>
               </div>
               <div class="badges">
-                <span class="badge">🌍 ${esc(b.origin)}</span>
-                ${b.variety ? `<span class="badge">🌱 ${esc(b.variety)}</span>` : ''}
-                <span class="badge">⚗️ ${esc(b.process)}</span>
+                <span class="badge">${iconSvg('globe', 'ico ico-sm')} ${esc(b.origin)}</span>
+                ${b.variety ? `<span class="badge">${iconSvg('sprout', 'ico ico-sm')} ${esc(b.variety)}</span>` : ''}
+                <span class="badge">${iconSvg('flask', 'ico ico-sm')} ${esc(b.process)}</span>
                 ${finishedBadge}
               </div>
               <div class="meta-line">
@@ -1634,7 +1666,7 @@
               ${photoStrip}
               ${renderRestBar(b)}
               ${renderNoteChips(b.tastingNotes)}
-              ${b.comment ? `<div class="notes">💬 ${esc(b.comment)}</div>` : ''}
+              ${b.comment ? `<div class="notes">${iconSvg('comment', 'ico ico-sm')} ${esc(b.comment)}</div>` : ''}
               ${b.status === 'finished' && b.rating ? `
                 <div class="rating-row">
                   <span style="color:var(--muted)">Rating</span>
@@ -1690,7 +1722,7 @@
       if (!beans.length) {
         el.innerHTML = `
           <div class="stats-page-header">
-            <h2>📊 Cellar Stats &amp; Insights</h2>
+            <h2>Cellar Stats &amp; Insights</h2>
             <button type="button" onclick="switchMainView('cellar')">← Back to Beans</button>
           </div>
           <div class="empty">Add some coffee bags first to unlock your cellar stats and records!</div>
@@ -1807,7 +1839,7 @@
       el.innerHTML = `
         <div class="stats-page-header">
           <div>
-            <h2>📊 Cellar Stats &amp; Insights</h2>
+            <h2>Cellar Stats &amp; Insights</h2>
             <small style="color:var(--muted)">All-time averages, spending, leaderboards &amp; records across ${beans.length} bags</small>
           </div>
           <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
@@ -1860,22 +1892,22 @@
         <div class="stats-section-title">Hall of Fame &amp; Fun Records</div>
         <div class="records-grid">
           <div class="record-card">
-            <div class="record-tag">💎 Splurge Bag</div>
+            <div class="record-tag"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="6 4 18 4 22 9 12 20 2 9"/><line x1="2" y1="9" x2="22" y2="9"/></svg> Splurge Bag</div>
             <div class="record-title">${mostExpensive ? esc(mostExpensive.name) : '—'}</div>
             <div class="record-detail">${mostExpensive ? `${esc(mostExpensive.roaster)} · £${Number(mostExpensive.price).toFixed(2)} (${mostExpensive.weight || 250}g)` : 'Add prices to track'}</div>
           </div>
           <div class="record-card">
-            <div class="record-tag">🏷 Best Value / 100g</div>
+            <div class="record-tag"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.2"/></svg> Best Value / 100g</div>
             <div class="record-title">${bestValue ? esc(bestValue.name) : '—'}</div>
             <div class="record-detail">${bestValue ? `${esc(bestValue.roaster)} · £${((Number(bestValue.price) / (Number(bestValue.weight) || 250)) * 100).toFixed(2)} / 100g` : 'Add prices to track'}</div>
           </div>
           <div class="record-card">
-            <div class="record-tag">🏆 Highest-Rated Roaster</div>
+            <div class="record-tag"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M12 15v4"/><path d="M8 19h8"/></svg> Highest-Rated Roaster</div>
             <div class="record-title">${topRatedRoaster ? esc(topRatedRoaster.name) : '—'}</div>
             <div class="record-detail">${topRatedRoaster ? `Avg ${topRatedRoaster.avg.toFixed(2)} ★ across ${topRatedRoaster.ratings.length} rated bags` : 'Rate finished bags to unlock'}</div>
           </div>
           <div class="record-card">
-            <div class="record-tag">⚡ Fastest Bag Finished</div>
+            <div class="record-tag"><svg class="ico ico-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/></svg> Fastest Bag Finished</div>
             <div class="record-title">${fastestBag ? esc(fastestBag.bean.name) : '—'}</div>
             <div class="record-detail">${fastestBag ? `${esc(fastestBag.bean.roaster)} · ${fastestBag.days} days roast-to-empty` : 'Finish a bag to track'}</div>
           </div>
@@ -1944,6 +1976,37 @@
             : `<div style="color:var(--muted);font-size:0.85rem;">No tasting notes logged yet.</div>`}
         </div>
       `;
+    }
+
+
+    function iconSvg(name, cls = 'ico') {
+      const paths = {
+        cup: '<path d="M4 9h12v4a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h2a2 2 0 0 1 0 4h-2"/><path d="M7 4c0 1.2-1 1.6-1 2.8"/><path d="M11 4c0 1.2-1 1.6-1 2.8"/><path d="M14 4c0 1.2-1 1.6-1 2.8"/>',
+        spark: '<path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/><path d="M18.5 15l.7 2 2 .7-2 .7-.7 2-.7-2-2-.7 2-.7.7-2z"/>',
+        plus: '<line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>',
+        chart: '<line x1="5" y1="19" x2="5" y2="11"/><line x1="12" y1="19" x2="12" y2="6"/><line x1="19" y1="19" x2="19" y2="14"/><line x1="3" y1="19" x2="21" y2="19"/>',
+        gear: '<circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>',
+        download: '<path d="M12 4v11"/><path d="M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19h16"/>',
+        upload: '<path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 19h16"/>',
+        calendar: '<rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/>',
+        globe: '<circle cx="12" cy="12" r="9"/><ellipse cx="12" cy="12" rx="4" ry="9"/><line x1="3" y1="12" x2="21" y2="12"/>',
+        sprout: '<path d="M12 20v-7"/><path d="M12 13c0-4-3.5-6.5-7-6.5 0 4 3 6.5 7 6.5z"/><path d="M12 13c0-4 3.5-6.5 7-6.5 0 4-3 6.5-7 6.5z"/>',
+        flask: '<path d="M9 3h6"/><path d="M10 3v5.5L5.5 16.5A2 2 0 0 0 7.3 19.5h9.4a2 2 0 0 0 1.8-3L14 8.5V3"/><line x1="7.5" y1="14.5" x2="16.5" y2="14.5"/>',
+        check: '<polyline points="20 6 9 17 4 12"/>',
+        hourglass: '<path d="M6 4h12"/><path d="M6 20h12"/><path d="M7 4c0 4 5 5.5 5 8s-5 4-5 8"/><path d="M17 4c0 4-5 5.5-5 8s5 4 5 8"/>',
+        leaf: '<path d="M19 5c-8 0-14 5-14 14 9 0 14-6 14-14z"/><path d="M5 19l8-8"/>',
+        camera: '<path d="M4 8h3l1.5-2.5h7L17 8h3a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2z"/><circle cx="12" cy="14" r="3.5"/>',
+        image: '<rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/>',
+        share: '<circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><line x1="8.2" y1="10.8" x2="15.8" y2="6.2"/><line x1="8.2" y1="13.2" x2="15.8" y2="17.8"/>',
+        copy: '<rect x="9" y="9" width="11" height="11" rx="2"/><path d="M5 15V6a2 2 0 0 1 2-2h9"/>',
+        trophy: '<path d="M6 4h12v5a6 6 0 0 1-12 0V4z"/><path d="M6 6H4a2 2 0 0 0 0 4h2"/><path d="M18 6h2a2 2 0 0 1 0 4h-2"/><line x1="12" y1="15" x2="12" y2="19"/><line x1="8" y1="19" x2="16" y2="19"/>',
+        gem: '<polygon points="6 4 18 4 22 9 12 20 2 9"/><line x1="2" y1="9" x2="22" y2="9"/><line x1="12" y1="4" x2="8" y2="9"/><line x1="12" y1="4" x2="16" y2="9"/>',
+        bolt: '<polygon points="13 2 4 14 11 14 10 22 20 10 13 10"/>',
+        tag: '<path d="M20.59 13.41l-7.17 7.17a2 2 0 0 1-2.83 0L2 12V2h10l8.59 8.59a2 2 0 0 1 0 2.82z"/><circle cx="7.5" cy="7.5" r="1.2"/>',
+        comment: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>',
+        install: '<path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/>'
+      };
+      return `<svg class="${cls}" viewBox="0 0 24 24" aria-hidden="true">${paths[name] || ''}</svg>`;
     }
 
     function esc(str) {
@@ -2319,8 +2382,8 @@
           sub: `${(s.totalGrams / 1000).toFixed(2)} kg of specialty beans — roughly ${s.cups} pour-overs across ${s.uniqueRoasters} roasters and ${s.uniqueOrigins} origins.`,
           extra: `
             <div class="persona-pill-row">
-              <div class="persona-stat">💷 £${s.totalSpend} total</div>
-              <div class="persona-stat">☕ £${s.costPerCup} / cup</div>
+              <div class="persona-stat">£${s.totalSpend} total</div>
+              <div class="persona-stat">£${s.costPerCup} / cup</div>
               <div class="persona-stat">♥ ${s.favCount} Buy Again</div>
             </div>
             ${photoReelHtml}`
@@ -2358,7 +2421,7 @@
               <div class="podium-left">
                 ${b.photo ? `<img class="podium-thumb" src="${b.photo}" alt="${esc(b.name)}" />` : ''}
                 <div>
-                  <strong>${['🥇', '🥈', '🥉'][i]} ${esc(b.name)}</strong>
+                  <strong>#${i + 1} ${esc(b.name)}</strong>
                   <div style="font-size:0.78rem;color:var(--muted)">${esc(b.roaster)} · ${esc(b.origin)}</div>
                 </div>
               </div>
@@ -2373,9 +2436,9 @@
           sub: s.persona.desc,
           extra: `
             <div class="persona-pill-row">
-              <div class="persona-stat">🏆 ${esc(s.roasterRanks[0]?.name || '—')}</div>
-              <div class="persona-stat">🌍 ${esc(s.originRanks[0]?.name || '—')}</div>
-              <div class="persona-stat">⚗️ ${esc(s.processRanks[0]?.name || '—')}</div>
+              <div class="persona-stat">#1 Roaster: ${esc(s.roasterRanks[0]?.name || '—')}</div>
+              <div class="persona-stat">Origin: ${esc(s.originRanks[0]?.name || '—')}</div>
+              <div class="persona-stat">Process: ${esc(s.processRanks[0]?.name || '—')}</div>
             </div>`
         }
       ];
@@ -2528,7 +2591,7 @@
     function copyWrappedSummary() {
       const s = getWrappedStats();
       const text = [
-        `☕ Coffee Wrapped (${s.label}) — ${s.persona.title}`,
+        `Bean Wrapped (${s.label}) — ${s.persona.title}`,
         `• Bags: ${s.count} (${(s.totalGrams/1000).toFixed(2)} kg / ~${s.cups} cups · £${s.costPerCup}/cup)`,
         `• Top Roaster: ${s.topRoaster}`,
         `• Top Origin: ${s.topOrigin}`,
@@ -2624,7 +2687,7 @@
       // Header Brand & Period
       ctx.fillStyle = '#d9823b';
       ctx.font = '700 26px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('☕  BEAN LOG · COFFEE WRAPPED', 84, 118);
+      ctx.fillText('BEAN LOG  ·  COFFEE WRAPPED', 84, 118);
 
       ctx.fillStyle = '#f5efe8';
       ctx.font = '800 56px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
@@ -2694,7 +2757,7 @@
 
       ctx.fillStyle = '#ffd466';
       ctx.font = '700 22px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('🥇 CROWN JEWEL OF THE PERIOD', textX, jewelY + 54);
+      ctx.fillText('#1 CROWN JEWEL OF THE PERIOD', textX, jewelY + 54);
 
       if (jewel) {
         ctx.fillStyle = '#f5efe8';
@@ -2720,10 +2783,10 @@
       const boxW = (W - 168 - 20) / 2;
       const boxH = 166;
       const highlights = [
-        { title: '🏆 TOP ROASTER', val: s.topRoaster, accent: '#7ee0ae' },
-        { title: '🌍 TOP ORIGIN', val: s.topOrigin, accent: '#ff94b4' },
-        { title: '⚗️ SIGNATURE PROCESS', val: s.topProcess, accent: '#cfaeff' },
-        { title: '🌱 FAVOURITE VARIETY', val: s.topVariety, accent: '#ffb88c' }
+        { title: 'TOP ROASTER', val: s.topRoaster, accent: '#7ee0ae' },
+        { title: 'TOP ORIGIN', val: s.topOrigin, accent: '#ff94b4' },
+        { title: 'SIGNATURE PROCESS', val: s.topProcess, accent: '#cfaeff' },
+        { title: 'FAVOURITE VARIETY', val: s.topVariety, accent: '#ffb88c' }
       ];
       highlights.forEach((item, i) => {
         const col = i % 2;
@@ -2757,7 +2820,7 @@
 
       ctx.fillStyle = '#d9823b';
       ctx.font = '700 21px -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif';
-      ctx.fillText('✨ RECURRING TASTING NOTES', 112, notesY + 46);
+      ctx.fillText('RECURRING TASTING NOTES', 112, notesY + 46);
 
       const topNotesStr = s.noteRanks.length
         ? s.noteRanks.map(n => n.name).join('   ·   ')
