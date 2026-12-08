@@ -340,6 +340,76 @@
       font-size: 0.8rem;
     }
 
+    /* Light Theme Support & Preferences View */
+    body.theme-light {
+      --bg: #f6f1ea;
+      --surface: #fffdf9;
+      --surface-2: #efe7dc;
+      --border: #d8cbb9;
+      --text: #211812;
+      --muted: #6e5e51;
+      --accent: #c46822;
+      --accent-soft: rgba(196, 104, 34, 0.14);
+      --green: #2d8a5b;
+      --red: #c93b3b;
+      --gold: #c98a12;
+    }
+    body.theme-light header {
+      background: rgba(246, 241, 234, 0.92);
+    }
+    @media (max-width: 680px) {
+      body.theme-light .mobile-dock {
+        background: rgba(246, 241, 234, 0.94);
+      }
+    }
+    .prefs-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .prefs-card h3 {
+      margin: 0 0 4px;
+      font-size: 1rem;
+    }
+    .prefs-card p.prefs-desc {
+      margin: 0 0 12px;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+    .theme-choice-row {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .theme-choice-btn {
+      justify-content: center;
+      padding: 10px 12px;
+    }
+    .theme-choice-btn.active {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+    .toggle-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      padding: 10px 0;
+      border-top: 1px solid var(--border);
+    }
+    .toggle-row:first-of-type {
+      border-top: none;
+      padding-top: 0;
+    }
+    .toggle-row input[type="checkbox"] {
+      width: auto;
+      transform: scale(1.2);
+      accent-color: var(--accent);
+    }
+
     /* Rolodex Visual Cues for Roasterdex */
     .dex-tab-strip {
       display: flex;
@@ -1477,12 +1547,12 @@
         <button id="installBtn" type="button"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v11"/><path d="M8 10l4 4 4-4"/><rect x="4" y="17" width="16" height="3" rx="1.5"/></svg> Install</button>
         <button class="desktop-only" id="desktopStatsBtn" type="button" onclick="toggleStatsView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="5" y2="11"/><line x1="12" y1="19" x2="12" y2="6"/><line x1="19" y1="19" x2="19" y2="14"/><line x1="3" y1="19" x2="21" y2="19"/></svg> Stats</button>
         <button class="desktop-only" id="desktopDexBtn" type="button" onclick="toggleDexView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Roasterdex</button>
-        <button class="wrapped-btn desktop-only" type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Extracted</button>
         <button class="primary desktop-only" type="button" onclick="openAddModal()">+ Add Beans</button>
         <div class="data-menu-wrap">
-          <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Data ▾</button>
+          <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings ▾</button>
           <div class="data-dropdown" id="dataDropdown">
-            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v19 · ROLODEX & EXTRACTED</div>
+            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v20 · PREFERENCES</div>
+            <button type="button" onclick="closeDataMenu(); switchMainView('prefs')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Preferences</button>
             <button type="button" onclick="closeDataMenu(); exportData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 19h16"/></svg> Export JSON Backup</button>
             <button type="button" onclick="closeDataMenu(); document.getElementById('importFile').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19h16"/></svg> Import JSON Backup</button>
             <button type="button" onclick="closeDataMenu(); toggleDemoData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="16" rx="2"/><line x1="16" y1="3" x2="16" y2="7"/><line x1="8" y1="3" x2="8" y2="7"/><line x1="3" y1="10" x2="21" y2="10"/></svg> Demo Year / Clear</button>
@@ -1494,11 +1564,10 @@
   </header>
 
   <!-- Mobile Floating Bottom Thumb Dock -->
-  <nav class="mobile-dock" aria-label="Primary mobile actions">
+  <nav class="mobile-dock" aria-label="Primary mobile actions" style="grid-template-columns:1fr 1fr 1.2fr !important;">
     <button id="mobileStatsBtn" type="button" onclick="toggleStatsView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="19" x2="5" y2="11"/><line x1="12" y1="19" x2="12" y2="6"/><line x1="19" y1="19" x2="19" y2="14"/><line x1="3" y1="19" x2="21" y2="19"/></svg> Stats</button>
     <button id="mobileDexBtn" type="button" onclick="toggleDexView()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg> Dex</button>
-    <button class="wrapped-btn" type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Wrapped</button>
-    <button class="primary" type="button" onclick="openAddModal()">+ Add</button>
+    <button class="primary" type="button" onclick="openAddModal()">+ Add Beans</button>
   </nav>
 
   <main>
@@ -1522,6 +1591,7 @@
 
     <div id="statsView" class="view-hidden"></div>
     <div id="dexView" class="view-hidden"></div>
+    <div id="prefsView" class="view-hidden"></div>
   </main>
 
   <!-- Add / Edit Bean Modal -->
@@ -1800,7 +1870,8 @@
     function saveBeans(list) {
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-        render();
+        applyThemePref();
+    render();
       } catch (err) {
         alert('Storage limit reached! Try removing or compressing a photo, or export a JSON backup first.');
       }
@@ -2024,8 +2095,8 @@
                 Roasted ${b.roastDate || '—'}${b.weight ? ` · ${b.weight}g` : ''}${b.price ? ` · £${Number(b.price).toFixed(2)}` : ''}${b.brewMethod ? ` · ${esc(b.brewMethod)}` : ''}
               </div>
               ${photoStrip}
-              ${renderRestBar(b)}
-              ${renderNoteChips(b.tastingNotes)}
+              ${getPrefs().showRestBars !== false ? renderRestBar(b) : ''}
+              ${getPrefs().showFlavourChips !== false ? renderNoteChips(b.tastingNotes) : ''}
               ${b.comment ? `<div class="notes">${iconSvg('comment', 'ico ico-sm')} ${esc(b.comment)}</div>` : ''}
               ${b.status === 'finished' && b.rating ? `
                 <div class="rating-row">
@@ -2083,11 +2154,113 @@
       renderRoasterdex();
     }
 
+
+    const PREFS_KEY = 'bean_log_prefs_v1';
+    const DEFAULT_PREFS = {
+      theme: 'system',       // 'dark' | 'light' | 'system'
+      brewDoseGrams: 15,     // Typical dose in grams per cup
+      defaultRestDays: 14,   // Default target rest days for new bags
+      currency: '£',         // '£' | '$' | '€'
+      showRestBars: true,    // Show rest-window timeline on active cards
+      showFlavourChips: true // Show colour-coded flavour chips on cards
+    };
+
+    function getPrefs() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+        return { ...DEFAULT_PREFS, ...(parsed || {}) };
+      } catch {
+        return { ...DEFAULT_PREFS };
+      }
+    }
+
+    function savePrefs(nextPrefs) {
+      const merged = { ...DEFAULT_PREFS, ...nextPrefs };
+      localStorage.setItem(PREFS_KEY, JSON.stringify(merged));
+      applyThemePref();
+      render();
+      if (activeMainView === 'prefs') renderPreferences();
+    }
+
+    function applyThemePref() {
+      const p = getPrefs();
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const useLight = p.theme === 'light' || (p.theme === 'system' && prefersLight);
+      document.body.classList.toggle('theme-light', !!useLight);
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+        if (getPrefs().theme === 'system') applyThemePref();
+      });
+    }
+
+    function renderPreferences() {
+      const p = getPrefs();
+      const el = document.getElementById('prefsView');
+      el.innerHTML = `
+        <div class="dex-header">
+          <div>
+            <h2>Preferences</h2>
+            <small style="color:var(--muted)">Build v20 · Brew dose, appearance &amp; cellar defaults</small>
+          </div>
+          <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+        </div>
+
+        <div class="prefs-card">
+          <h3>Appearance Theme</h3>
+          <p class="prefs-desc">Choose espresso dark mode, warm parchment light mode, or follow your device setting.</p>
+          <div class="theme-choice-row">
+            <button type="button" class="theme-choice-btn ${p.theme === 'dark' ? 'active' : ''}" onclick="savePrefs({ ...getPrefs(), theme: 'dark' })">Dark</button>
+            <button type="button" class="theme-choice-btn ${p.theme === 'light' ? 'active' : ''}" onclick="savePrefs({ ...getPrefs(), theme: 'light' })">Light</button>
+            <button type="button" class="theme-choice-btn ${p.theme === 'system' ? 'active' : ''}" onclick="savePrefs({ ...getPrefs(), theme: 'system' })">System</button>
+          </div>
+        </div>
+
+        <div class="prefs-card">
+          <h3>Brewing &amp; Cellar Defaults</h3>
+          <p class="prefs-desc">Used to estimate cup counts, cost per cup, and default values when logging new bags.</p>
+          <div class="form-grid">
+            <div>
+              <label>Typical Brew Dose (grams / cup)</label>
+              <input id="prefDose" type="number" min="5" max="60" step="0.5" value="${p.brewDoseGrams}" onchange="savePrefs({ ...getPrefs(), brewDoseGrams: Math.max(5, Number(this.value) || 15) })" />
+            </div>
+            <div>
+              <label>Default Target Rest (days)</label>
+              <input id="prefRest" type="number" min="0" max="90" value="${p.defaultRestDays}" onchange="savePrefs({ ...getPrefs(), defaultRestDays: Math.max(0, Number(this.value) || 14) })" />
+            </div>
+            <div>
+              <label>Display Currency Symbol</label>
+              <select id="prefCurr" onchange="savePrefs({ ...getPrefs(), currency: this.value })">
+                <option value="£" ${p.currency === '£' ? 'selected' : ''}>£ (GBP)</option>
+                <option value="$" ${p.currency === '$' ? 'selected' : ''}>$ (USD)</option>
+                <option value="€" ${p.currency === '€' ? 'selected' : ''}>€ (EUR)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="prefs-card">
+          <h3>Card Display</h3>
+          <p class="prefs-desc">Toggle optional visual indicators on your coffee cards.</p>
+          <label class="toggle-row">
+            <span>Show rest-window progress bar on active bags</span>
+            <input type="checkbox" ${p.showRestBars ? 'checked' : ''} onchange="savePrefs({ ...getPrefs(), showRestBars: this.checked })" />
+          </label>
+          <label class="toggle-row">
+            <span>Show colour-coded tasting note chips</span>
+            <input type="checkbox" ${p.showFlavourChips ? 'checked' : ''} onchange="savePrefs({ ...getPrefs(), showFlavourChips: this.checked })" />
+          </label>
+        </div>
+      `;
+    }
+
     function switchMainView(view) {
       activeMainView = view;
       const cellar = document.getElementById('cellarView');
       const stats = document.getElementById('statsView');
       const dex = document.getElementById('dexView');
+      const prefs = document.getElementById('prefsView');
 
       const dStats = document.getElementById('desktopStatsBtn');
       const mStats = document.getElementById('mobileStatsBtn');
@@ -2097,6 +2270,7 @@
       cellar.classList.toggle('view-hidden', view !== 'cellar');
       stats.classList.toggle('view-hidden', view !== 'stats');
       dex.classList.toggle('view-hidden', view !== 'dex');
+      if (prefs) prefs.classList.toggle('view-hidden', view !== 'prefs');
 
       if (dStats) dStats.classList.toggle('primary', view === 'stats');
       if (mStats) mStats.classList.toggle('primary', view === 'stats');
@@ -2105,6 +2279,7 @@
 
       if (view === 'stats') renderStatsPage();
       if (view === 'dex') renderRoasterdex();
+      if (view === 'prefs') renderPreferences();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -2268,8 +2443,8 @@
                   <div class="meta-line">
                     Roasted ${b.roastDate || '—'}${b.weight ? ` · ${b.weight}g` : ''}${b.price ? ` · £${Number(b.price).toFixed(2)}` : ''}${b.brewMethod ? ` · ${esc(b.brewMethod)}` : ''}
                   </div>
-                  ${renderRestBar(b)}
-                  ${renderNoteChips(b.tastingNotes)}
+                  ${getPrefs().showRestBars !== false ? renderRestBar(b) : ''}
+                  ${getPrefs().showFlavourChips !== false ? renderNoteChips(b.tastingNotes) : ''}
                   ${b.comment ? `<div class="notes">${iconSvg('comment', 'ico ico-sm')} ${esc(b.comment)}</div>` : ''}
                   ${b.status === 'finished' && b.rating ? `
                     <div class="rating-row">
@@ -2319,7 +2494,11 @@
             <h2>Roasterdex</h2>
             <small style="color:var(--muted)">${directory.length} index cards · Tap a card for website &amp; filtered beans</small>
           </div>
-          <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Extracted Story</button>
+            <button type="button" class="primary" onclick="openShareCardModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg> Extracted Summary Card</button>
+            <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+          </div>
         </div>
 
         <div class="dex-tab-strip" role="navigation" aria-label="Rolodex index tabs">
@@ -2397,13 +2576,14 @@
       const rated = finished.filter(b => b.rating != null && b.rating !== '');
 
       const totalGrams = beans.reduce((s, b) => s + (Number(b.weight) || 0), 0);
-      const estCups = Math.round(totalGrams / 15);
+      const doseG = Math.max(5, Number(getPrefs().brewDoseGrams) || 15);
+      const estCups = Math.round(totalGrams / doseG);
       const pricedBeans = beans.filter(b => Number(b.price) > 0);
       const totalSpend = pricedBeans.reduce((s, b) => s + Number(b.price), 0);
       const avgBagPrice = pricedBeans.length ? (totalSpend / pricedBeans.length) : 0;
       const pricedGrams = pricedBeans.reduce((s, b) => s + (Number(b.weight) || 250), 0);
       const pricePer100g = pricedGrams > 0 ? (totalSpend / (pricedGrams / 100)) : 0;
-      const costPerCup = pricedGrams > 0 ? (totalSpend / (pricedGrams / 15)) : 0;
+      const costPerCup = pricedGrams > 0 ? (totalSpend / (pricedGrams / doseG)) : 0;
       const avgBagWeight = Math.round(totalGrams / beans.length);
 
       const avgRating = rated.length
@@ -2516,7 +2696,7 @@
           <div class="kpi-card">
             <div class="k-label">Estimated Pour-Overs</div>
             <div class="k-val">~${estCups} cups</div>
-            <div class="k-sub">At 15g dose · ${active.length} bags open</div>
+            <div class="k-sub">At ${doseG}g dose · ${active.length} bags open</div>
           </div>
           <div class="kpi-card">
             <div class="k-label">Total Spend &amp; Avg Bag</div>
@@ -2999,6 +3179,7 @@
       document.getElementById('beanForm').reset();
       document.getElementById('beanId').value = '';
       document.getElementById('roastDate').value = new Date().toISOString().slice(0, 10);
+      document.getElementById('restDays').value = getPrefs().defaultRestDays ?? 14;
       updatePhotoDraftUI('');
       openModal('beanModal');
     }
@@ -3248,7 +3429,8 @@
 
       const totalGrams = items.reduce((s, b) => s + (Number(b.weight) || 0), 0);
       const totalSpend = items.reduce((s, b) => s + (Number(b.price) || 0), 0);
-      const cups = Math.round(totalGrams / 15);
+      const wDose = Math.max(5, Number(getPrefs().brewDoseGrams) || 15);
+      const cups = Math.round(totalGrams / wDose);
       const costPerCup = cups > 0 && totalSpend > 0 ? (totalSpend / cups).toFixed(2) : '—';
 
       const rated = items.filter(b => b.rating);

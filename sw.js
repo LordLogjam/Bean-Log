@@ -1,4 +1,4 @@
-const CACHE_NAME = 'bean-log-pwa-v19';
+const CACHE_NAME = 'bean-log-pwa-v20';
 const ASSETS = [
   './',
   './index.html',
