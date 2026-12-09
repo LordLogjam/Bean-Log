@@ -475,7 +475,127 @@
       accent-color: var(--accent);
     }
 
-        .dex-header {
+    .dex-notes-preview {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-style: italic;
+      margin-top: 8px;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .dex-tag-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-top: 8px;
+    }
+    .dex-tag-pill {
+      font-size: 0.7rem;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+    }
+    .dex-tag-btn {
+      font-size: 0.74rem;
+      font-weight: 600;
+      padding: 4px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-2);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .dex-tag-btn.selected {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Rolodex Visual Cues for Roasterdex */
+    .dex-tab-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 5px;
+      margin-bottom: 12px;
+      padding: 8px 10px;
+      background: #191411;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+    .dex-tab {
+      padding: 4px 8px;
+      font-size: 0.74rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      border-radius: 6px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .dex-tab:hover {
+      color: var(--text);
+      border-color: var(--border);
+    }
+    .dex-tab.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      border-color: rgba(217, 130, 59, 0.45);
+    }
+    .dex-card {
+      position: relative;
+      background: linear-gradient(180deg, #251e19 0%, #1f1915 24%, #1c1612 100%) !important;
+      border: 1px solid #44372d !important;
+      border-top: 4px solid #d9823b !important;
+      border-radius: 14px 14px 12px 12px !important;
+      box-shadow: 0 6px 0 #120e0b, 0 12px 24px rgba(0, 0, 0, 0.42);
+    }
+    .dex-card::before {
+      content: "";
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 44px;
+      height: 5px;
+      border-radius: 99px;
+      background: rgba(255, 255, 255, 0.07);
+    }
+    .dex-card-top {
+      padding-top: 8px;
+    }
+    .dex-index-tag {
+      font-size: 0.68rem;
+      font-weight: 800;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: #c89b72;
+      margin-bottom: 3px;
+    }
+    .dex-summary {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(255, 255, 255, 0.03) 0px,
+        rgba(255, 255, 255, 0.03) 1px,
+        transparent 1px,
+        transparent 22px
+      ), #27201a !important;
+      border: 1px solid rgba(255, 255, 255, 0.08) !important;
+    }
+    .dex-detail-banner {
+      position: relative;
+      background: linear-gradient(180deg, #28201a 0%, #1f1915 100%) !important;
+      border-top: 5px solid var(--accent) !important;
+      box-shadow: 0 6px 0 #120e0b, 0 14px 28px rgba(0, 0, 0, 0.45);
+    }
+
+    /* Roasterdex View & Roaster Detail Page */
+    .dex-header {
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
@@ -486,32 +606,34 @@
     .dex-header h2 {
       margin: 0;
       font-size: 1.3rem;
+      letter-spacing: -0.01em;
     }
     .dex-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(295px, 1fr));
       gap: 12px;
     }
     .dex-card {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
-      border-radius: 14px 14px 12px 12px;
+      border-radius: var(--radius);
       padding: 15px;
       cursor: pointer;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
       gap: 10px;
+      transition: border-color 0.18s ease, transform 0.18s ease;
     }
     .dex-card:hover {
       border-color: var(--accent);
+      transform: translateY(-1px);
     }
     .dex-card-top {
       display: flex;
       justify-content: space-between;
       align-items: flex-start;
-      gap: 8px;
+      gap: 10px;
     }
     .dex-name {
       margin: 0;
@@ -529,9 +651,10 @@
       white-space: nowrap;
     }
     .dex-summary {
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       color: var(--muted);
       background: var(--surface-2);
+      border: 1px solid rgba(255, 255, 255, 0.05);
       border-radius: 10px;
       padding: 9px 11px;
       line-height: 1.45;
@@ -549,10 +672,16 @@
     .dex-detail-banner {
       background: var(--surface);
       border: 1px solid var(--border);
-      border-top: 4px solid var(--accent);
       border-radius: var(--radius);
       padding: 16px;
       margin-bottom: 14px;
+    }
+    .dex-detail-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
     }
     .dex-url-row {
       display: flex;
@@ -576,6 +705,18 @@
       background: var(--accent-soft);
       border: 1px solid rgba(217, 130, 59, 0.35);
       font-weight: 600;
+    }
+    @media (max-width: 680px) {
+      .mobile-dock {
+        grid-template-columns: repeat(4, 1fr) !important;
+        gap: 6px !important;
+        padding: 9px 10px calc(9px + env(safe-area-inset-bottom, 0px)) !important;
+      }
+      .mobile-dock button {
+        padding: 10px 4px !important;
+        font-size: 0.76rem !important;
+        gap: 4px !important;
+      }
     }
 
     /* View Switcher & Stats Page Styles */
@@ -1516,7 +1657,7 @@
         <div class="data-menu-wrap">
           <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings ▾</button>
           <div class="data-dropdown" id="dataDropdown">
-            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v23 · CLEAN ROASTERDEX</div>
+            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v24 · v21 + INDEX NOTES</div>
             <button type="button" onclick="closeDataMenu(); switchMainView('prefs')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Preferences</button>
             <button type="button" onclick="closeDataMenu(); exportData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 19h16"/></svg> Export JSON Backup</button>
             <button type="button" onclick="closeDataMenu(); document.getElementById('importFile').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19h16"/></svg> Import JSON Backup</button>
@@ -1836,23 +1977,6 @@
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
         applyThemePref();
-
-    const _origRenderDex = renderRoasterdex;
-    renderRoasterdex = function() {
-      const activeId = document.activeElement ? document.activeElement.id : '';
-      const selStart = document.activeElement && typeof document.activeElement.selectionStart === 'number' ? document.activeElement.selectionStart : null;
-      _origRenderDex();
-      if (activeId === 'dexSearchInput' || activeId === 'dexBeanSearchInput') {
-        const inp = document.getElementById(activeId);
-        if (inp) {
-          inp.focus();
-          if (selStart !== null) {
-            try { inp.setSelectionRange(selStart, selStart); } catch {}
-          }
-        }
-      }
-    };
-
     render();
       } catch (err) {
         alert('Storage limit reached! Try removing or compressing a photo, or export a JSON backup first.');
@@ -2103,34 +2227,211 @@
 
     let activeMainView = 'cellar';
 
-
-
     let selectedRoasterName = '';
     let dexSearchQuery = '';
+    let dexLetterFilter = 'ALL';
     let dexBeanFilter = 'all';
     let dexBeanSearch = '';
-    const ROASTER_LINKS_KEY = 'bean_log_roaster_links_v1';
 
-    function getRoasterLinks() {
+    const ROASTER_META_KEY = 'bean_log_roasters_v1';
+    const ROASTER_TAGS = [
+      'Light / Nordic',
+      'Omni-roast',
+      'Filter Focus',
+      'Espresso / Moka',
+      'Experimental',
+      'Subscription Friendly',
+      'Local / UK'
+    ];
+
+    function getRoasterMeta(roasterName) {
       try {
-        return JSON.parse(localStorage.getItem(ROASTER_LINKS_KEY) || '{}') || {};
+        const all = JSON.parse(localStorage.getItem(ROASTER_META_KEY) || '{}') || {};
+        const entry = all[roasterName];
+        if (!entry) return { website: '', notes: '', tags: [] };
+        if (typeof entry === 'string') return { website: entry, notes: '', tags: [] };
+        return {
+          website: entry.website || '',
+          notes: entry.notes || '',
+          tags: Array.isArray(entry.tags) ? entry.tags : []
+        };
       } catch {
-        return {};
+        return { website: '', notes: '', tags: [] };
       }
     }
 
-    function saveRoasterWebsite(roasterName) {
-      const input = document.getElementById('roasterUrlInput');
-      if (!input || !roasterName) return;
-      let val = input.value.trim();
-      if (val && !/^https?:\/\//i.test(val)) {
-        val = 'https://' + val;
+    function setRoasterMeta(roasterName, patch) {
+      if (!roasterName) return;
+      try {
+        const all = JSON.parse(localStorage.getItem(ROASTER_META_KEY) || '{}') || {};
+        const cur = getRoasterMeta(roasterName);
+        all[roasterName] = { ...cur, ...patch };
+        localStorage.setItem(ROASTER_META_KEY, JSON.stringify(all));
+      } catch {}
+    }
+
+    function saveRoasterDetails(roasterName) {
+      if (!roasterName) return;
+      const urlInput = document.getElementById('roasterUrlInput');
+      const notesInput = document.getElementById('roasterNotesInput');
+      let rawUrl = urlInput ? urlInput.value.trim() : '';
+      if (rawUrl && !/^https?:\/\//i.test(rawUrl)) {
+        rawUrl = 'https://' + rawUrl;
       }
-      const links = getRoasterLinks();
-      if (val) links[roasterName] = val;
-      else delete links[roasterName];
-      localStorage.setItem(ROASTER_LINKS_KEY, JSON.stringify(links));
+      const notes = notesInput ? notesInput.value.trim() : '';
+      setRoasterMeta(roasterName, { website: rawUrl, notes: notes });
       renderRoasterdex();
+    }
+
+    function toggleRoasterTag(roasterName, tag) {
+      const cur = getRoasterMeta(roasterName);
+      const nextTags = cur.tags.includes(tag)
+        ? cur.tags.filter(t => t !== tag)
+        : [...cur.tags, tag];
+      setRoasterMeta(roasterName, { tags: nextTags });
+      renderRoasterdex();
+    }
+
+
+    const PREFS_KEY = 'bean_log_prefs_v1';
+    const DEFAULT_PREFS = {
+      theme: 'system',       // 'dark' | 'light' | 'system'
+      brewDoseGrams: 15,     // Typical dose in grams per cup
+      defaultRestDays: 14,   // Default target rest days for new bags
+      currency: '£',         // '£' | '$' | '€'
+      showRestBars: true,    // Show rest-window timeline on active cards
+      showFlavourChips: true // Show colour-coded flavour chips on cards
+    };
+
+    function getPrefs() {
+      try {
+        const parsed = JSON.parse(localStorage.getItem(PREFS_KEY) || '{}');
+        return { ...DEFAULT_PREFS, ...(parsed || {}) };
+      } catch {
+        return { ...DEFAULT_PREFS };
+      }
+    }
+
+    function savePrefs(nextPrefs) {
+      const merged = { ...DEFAULT_PREFS, ...nextPrefs };
+      localStorage.setItem(PREFS_KEY, JSON.stringify(merged));
+      applyThemePref();
+      render();
+      if (activeMainView === 'prefs') renderPreferences();
+    }
+
+    function applyThemePref() {
+      const p = getPrefs();
+      const prefersLight = window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches;
+      const useLight = p.theme === 'light' || (p.theme === 'system' && prefersLight);
+      document.body.classList.toggle('theme-light', !!useLight);
+    }
+
+    if (window.matchMedia) {
+      window.matchMedia('(prefers-color-scheme: light)').addEventListener('change', () => {
+        if (getPrefs().theme === 'system') applyThemePref();
+      });
+    }
+
+    function renderPreferences() {
+      const p = getPrefs();
+      const el = document.getElementById('prefsView');
+      el.innerHTML = `
+        <div class="dex-header">
+          <div>
+            <h2>Preferences</h2>
+            <small style="color:var(--muted)">Build v24 · Brew dose, appearance &amp; cellar defaults</small>
+          </div>
+          <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+        </div>
+
+        <div class="prefs-card">
+          <h3>Appearance Theme</h3>
+          <p class="prefs-desc">Choose espresso dark mode, warm parchment light mode, or follow your device setting.</p>
+          <div class="theme-choice-row">
+            <button type="button" class="theme-choice-btn ${p.theme === 'dark' ? 'active' : ''}" onclick="savePrefs({ ...getPrefs(), theme: 'dark' })">Dark</button>
+            <button type="button" class="theme-choice-btn ${p.theme === 'light' ? 'active' : ''}" onclick="savePrefs({ ...getPrefs(), theme: 'light' })">Light</button>
+            <button type="button" class="theme-choice-btn ${p.theme === 'system' ? 'active' : ''}" onclick="savePrefs({ ...getPrefs(), theme: 'system' })">System</button>
+          </div>
+        </div>
+
+        <div class="prefs-card">
+          <h3>Brewing &amp; Cellar Defaults</h3>
+          <p class="prefs-desc">Used to estimate cup counts, cost per cup, and default values when logging new bags.</p>
+          <div class="form-grid">
+            <div>
+              <label>Typical Brew Dose (grams / cup)</label>
+              <input id="prefDose" type="number" min="5" max="60" step="0.5" value="${p.brewDoseGrams}" onchange="savePrefs({ ...getPrefs(), brewDoseGrams: Math.max(5, Number(this.value) || 15) })" />
+            </div>
+            <div>
+              <label>Default Target Rest (days)</label>
+              <input id="prefRest" type="number" min="0" max="90" value="${p.defaultRestDays}" onchange="savePrefs({ ...getPrefs(), defaultRestDays: Math.max(0, Number(this.value) || 14) })" />
+            </div>
+            <div>
+              <label>Display Currency Symbol</label>
+              <select id="prefCurr" onchange="savePrefs({ ...getPrefs(), currency: this.value })">
+                <option value="£" ${p.currency === '£' ? 'selected' : ''}>£ (GBP)</option>
+                <option value="$" ${p.currency === '$' ? 'selected' : ''}>$ (USD)</option>
+                <option value="€" ${p.currency === '€' ? 'selected' : ''}>€ (EUR)</option>
+              </select>
+            </div>
+          </div>
+        </div>
+
+        <div class="prefs-card">
+          <h3>Card Display</h3>
+          <p class="prefs-desc">Toggle optional visual indicators on your coffee cards.</p>
+          <label class="toggle-row">
+            <span>Show rest-window progress bar on active bags</span>
+            <input type="checkbox" ${p.showRestBars ? 'checked' : ''} onchange="savePrefs({ ...getPrefs(), showRestBars: this.checked })" />
+          </label>
+          <label class="toggle-row">
+            <span>Show colour-coded tasting note chips</span>
+            <input type="checkbox" ${p.showFlavourChips ? 'checked' : ''} onchange="savePrefs({ ...getPrefs(), showFlavourChips: this.checked })" />
+          </label>
+        </div>
+      `;
+    }
+
+    function switchMainView(view) {
+      activeMainView = view;
+      const cellar = document.getElementById('cellarView');
+      const stats = document.getElementById('statsView');
+      const dex = document.getElementById('dexView');
+      const prefs = document.getElementById('prefsView');
+
+      const dStats = document.getElementById('desktopStatsBtn');
+      const mStats = document.getElementById('mobileStatsBtn');
+      const dDex = document.getElementById('desktopDexBtn');
+      const mDex = document.getElementById('mobileDexBtn');
+
+      cellar.classList.toggle('view-hidden', view !== 'cellar');
+      stats.classList.toggle('view-hidden', view !== 'stats');
+      dex.classList.toggle('view-hidden', view !== 'dex');
+      if (prefs) prefs.classList.toggle('view-hidden', view !== 'prefs');
+
+      if (dStats) dStats.classList.toggle('primary', view === 'stats');
+      if (mStats) mStats.classList.toggle('primary', view === 'stats');
+      if (dDex) dDex.classList.toggle('primary', view === 'dex');
+      if (mDex) mDex.classList.toggle('primary', view === 'dex');
+
+      if (view === 'stats') renderStatsPage();
+      if (view === 'dex') renderRoasterdex();
+      if (view === 'prefs') renderPreferences();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleStatsView() {
+      switchMainView(activeMainView === 'stats' ? 'cellar' : 'stats');
+    }
+
+    function toggleDexView() {
+      if (activeMainView === 'dex') {
+        switchMainView('cellar');
+      } else {
+        selectedRoasterName = '';
+        switchMainView('dex');
+      }
     }
 
     function openRoasterPage(roasterName) {
@@ -2140,33 +2441,29 @@
       switchMainView('dex');
     }
 
-    function flipRandomRoaster() {
-      const list = buildRoasterDirectory(getBeans());
-      if (!list.length) return;
-      const choices = list.length > 1 ? list.filter(r => r.name !== selectedRoasterName) : list;
-      const pick = choices[Math.floor(Math.random() * choices.length)];
-      if (pick) openRoasterPage(pick.name);
-    }
-
     function buildRoasterDirectory(beans) {
-      const links = getRoasterLinks();
       const map = {};
 
       beans.forEach(b => {
         const name = (b.roaster || '').trim();
         if (!name) return;
         if (!map[name]) {
+          const meta = getRoasterMeta(name);
           map[name] = {
-            name: name,
+            name,
             beans: [],
             ratings: [],
-            website: links[name] || ''
+            totalGrams: 0,
+            totalSpend: 0,
+            website: meta.website,
+            notes: meta.notes,
+            tags: meta.tags
           };
         }
         map[name].beans.push(b);
-        if (b.rating != null && b.rating !== '') {
-          map[name].ratings.push(Number(b.rating));
-        }
+        map[name].totalGrams += Number(b.weight) || 0;
+        if (Number(b.price) > 0) map[name].totalSpend += Number(b.price);
+        if (b.rating != null && b.rating !== '') map[name].ratings.push(Number(b.rating));
       });
 
       return Object.values(map).map(r => {
@@ -2174,22 +2471,20 @@
           ? (r.ratings.reduce((a, c) => a + c, 0) / r.ratings.length).toFixed(1)
           : null;
 
-        const rankedBeans = [...r.beans].sort((a, b) => {
+        // Highlight bean: highest rated bean, else favourite, else most recently roasted
+        const sortedHighlight = [...r.beans].sort((a, b) => {
           const ra = Number(a.rating) || 0;
           const rb = Number(b.rating) || 0;
           if (rb !== ra) return rb - ra;
-          if ((b.favourite ? 1 : 0) !== (a.favourite ? 1 : 0)) {
-            return (b.favourite ? 1 : 0) - (a.favourite ? 1 : 0);
-          }
+          if ((b.favourite ? 1 : 0) !== (a.favourite ? 1 : 0)) return (b.favourite ? 1 : 0) - (a.favourite ? 1 : 0);
           return (b.roastDate || '').localeCompare(a.roastDate || '');
         });
+        const highlightBean = sortedHighlight[0] || null;
 
         return {
-          name: r.name,
-          beans: r.beans,
-          avgRating: avgRating,
-          highlightBean: rankedBeans[0] || null,
-          website: r.website
+          ...r,
+          avgRating,
+          highlightBean
         };
       }).sort((a, b) => a.name.localeCompare(b.name));
     }
@@ -2200,12 +2495,18 @@
       const directory = buildRoasterDirectory(beans);
 
       if (selectedRoasterName) {
+        const fallbackMeta = getRoasterMeta(selectedRoasterName);
         const roaster = directory.find(r => r.name === selectedRoasterName) || {
           name: selectedRoasterName,
           beans: [],
+          ratings: [],
+          totalGrams: 0,
+          totalSpend: 0,
+          website: fallbackMeta.website,
+          notes: fallbackMeta.notes,
+          tags: fallbackMeta.tags,
           avgRating: null,
-          highlightBean: null,
-          website: getRoasterLinks()[selectedRoasterName] || ''
+          highlightBean: null
         };
 
         const filteredBeans = roaster.beans.filter(b => {
@@ -2223,32 +2524,52 @@
         el.innerHTML = `
           <div class="dex-header">
             <button type="button" onclick="selectedRoasterName = ''; renderRoasterdex();">← All Roasters</button>
-            <button type="button" onclick="flipRandomRoaster()">Random Card</button>
+            <button type="button" onclick="switchMainView('cellar')">Back to Cellar</button>
           </div>
 
           <div class="dex-detail-banner">
-            <div class="dex-card-top">
+            <div class="dex-detail-top">
               <div>
-                <div class="roaster">Roaster Page</div>
-                <h2 style="margin:2px 0 4px;font-size:1.4rem;">${esc(roaster.name)}</h2>
+                <div class="roaster">Roaster Profile</div>
+                <h2 style="margin:2px 0 6px;font-size:1.45rem;">${esc(roaster.name)}</h2>
                 <div style="font-size:0.84rem;color:var(--muted);">
-                  Avg Rating: <strong>${roaster.avgRating ? roaster.avgRating + ' ★' : 'Not rated yet'}</strong>
-                  ${roaster.highlightBean ? ` · Highlight: <strong>${esc(roaster.highlightBean.name)}</strong>` : ''}
+                  ${roaster.beans.length} ${roaster.beans.length === 1 ? 'bag' : 'bags'} · ${(roaster.totalGrams / 1000).toFixed(2)} kg${roaster.totalSpend > 0 ? ` · £${roaster.totalSpend.toFixed(2)} spent` : ''}
                 </div>
               </div>
-              <span class="dex-count">${roaster.beans.length} ${roaster.beans.length === 1 ? 'bag' : 'bags'}</span>
+              <div class="dex-count">${roaster.avgRating ? roaster.avgRating + ' ★ avg' : 'Unrated'}</div>
+            </div>
+
+            ${roaster.highlightBean ? `
+              <div class="dex-summary" style="margin-top:12px;">
+                <strong>Highlight Bag:</strong> ${esc(roaster.highlightBean.name)} (${esc(roaster.highlightBean.origin)})${roaster.highlightBean.rating ? ` · ${Number(roaster.highlightBean.rating).toFixed(1)} ★` : ''}
+              </div>
+            ` : ''}
+
+            <div style="margin-top:12px;">
+              <label>Roast Style &amp; Shipping Tags</label>
+              <div class="dex-tag-row">
+                ${ROASTER_TAGS.map(tag => {
+                  const isSel = (roaster.tags || []).includes(tag);
+                  return `<button type="button" class="dex-tag-btn ${isSel ? 'selected' : ''}" onclick="toggleRoasterTag('${esc(roaster.name)}', '${esc(tag)}')">${isSel ? '✓ ' : '+ '}${esc(tag)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+
+            <div style="margin-top:12px;">
+              <label>Index Notes &amp; First Impressions</label>
+              <textarea id="roasterNotesInput" placeholder="e.g. Great for washed East African filter, ships quickly in UK, needs 2.5 weeks rest...">${esc(roaster.notes || '')}</textarea>
             </div>
 
             <div class="dex-url-row">
               <input id="roasterUrlInput" type="url" value="${esc(roaster.website)}" placeholder="https://roaster-website.com" />
-              <button type="button" class="primary" onclick="saveRoasterWebsite('${esc(roaster.name)}')">Save Website</button>
+              <button type="button" class="primary" onclick="saveRoasterDetails('${esc(roaster.name)}')">Save Card</button>
               ${roaster.website ? `<a class="dex-link-pill" href="${esc(roaster.website)}" target="_blank" rel="noopener noreferrer">Visit Website ↗</a>` : ''}
             </div>
           </div>
 
           <section class="controls">
             <div class="search-wrap">
-              <input id="dexBeanSearchInput" type="search" value="${esc(dexBeanSearch)}" placeholder="Filter ${esc(roaster.name)} beans..." oninput="dexBeanSearch = this.value; renderRoasterdex();" />
+              <input id="dexBeanSearchInput" type="search" value="${esc(dexBeanSearch)}" placeholder="Filter ${esc(roaster.name)} beans by lot, origin, variety, notes..." oninput="dexBeanSearch = this.value; renderRoasterdex();" />
             </div>
             <div class="filter-pills">
               <button class="pill ${dexBeanFilter === 'all' ? 'active' : ''}" type="button" onclick="dexBeanFilter = 'all'; renderRoasterdex();">All (${roaster.beans.length})</button>
@@ -2303,73 +2624,82 @@
       }
 
       const filteredDex = directory.filter(r => {
+        if (dexLetterFilter && dexLetterFilter !== 'ALL') {
+          const firstChar = (r.name || '').charAt(0).toUpperCase();
+          if (dexLetterFilter === '#') {
+            if (/[A-Z]/.test(firstChar)) return false;
+          } else if (firstChar !== dexLetterFilter) {
+            return false;
+          }
+        }
         if (!dexSearchQuery.trim()) return true;
         const q = dexSearchQuery.trim().toLowerCase();
         const beanHay = r.beans.map(b => [b.name, b.origin, b.variety, b.tastingNotes].join(' ')).join(' ').toLowerCase();
-        return r.name.toLowerCase().includes(q) || beanHay.includes(q);
+        const metaHay = [r.notes || '', ...(r.tags || [])].join(' ').toLowerCase();
+        return r.name.toLowerCase().includes(q) || beanHay.includes(q) || metaHay.includes(q);
       });
+
+      const activeLetters = new Set(
+        directory.map(r => {
+          const ch = (r.name || '').charAt(0).toUpperCase();
+          return /[A-Z]/.test(ch) ? ch : '#';
+        })
+      );
+      const alphabet = ['ALL', ...'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split(''), '#'];
 
       el.innerHTML = `
         <div class="dex-header">
           <div>
             <h2>Roasterdex</h2>
-            <small style="color:var(--muted)">${directory.length} roasters · Search and tap a roaster to open their page</small>
+            <small style="color:var(--muted)">${directory.length} index cards · Tap a card for website &amp; filtered beans</small>
           </div>
-          <div style="display:flex;gap:8px;">
-            <button type="button" onclick="flipRandomRoaster()">Random Card</button>
-            <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
-          </div>
+          <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+        </div>
+
+        <div class="dex-tab-strip" role="navigation" aria-label="Rolodex index tabs">
+          ${alphabet.map(L => {
+            const hasItems = L === 'ALL' || activeLetters.has(L);
+            const isAct = dexLetterFilter === L;
+            return `<button type="button" class="dex-tab ${isAct ? 'active' : ''}" style="${hasItems ? '' : 'opacity:0.35'}" onclick="dexLetterFilter = '${L}'; renderRoasterdex();">${L}</button>`;
+          }).join('')}
         </div>
 
         <section class="controls">
           <div class="search-wrap">
-            <input id="dexSearchInput" type="search" value="${esc(dexSearchQuery)}" placeholder="Search roasters, coffees, origins, or notes..." oninput="dexSearchQuery = this.value; renderRoasterdex();" />
+            <input id="dexSearchInput" type="search" value="${esc(dexSearchQuery)}" placeholder="Search index cards by roaster, coffee, origin, or notes..." oninput="dexSearchQuery = this.value; renderRoasterdex();" />
           </div>
         </section>
 
         <section class="dex-grid">
-          ${filteredDex.length ? filteredDex.map(r => `
+          ${filteredDex.length ? filteredDex.map((r, idx) => {
+            const cardLetter = /[A-Z]/.test((r.name || '').charAt(0).toUpperCase()) ? r.name.charAt(0).toUpperCase() : '#';
+            return `
             <article class="dex-card" onclick="openRoasterPage('${esc(r.name)}')">
               <div>
                 <div class="dex-card-top">
-                  <h3 class="dex-name">${esc(r.name)}</h3>
+                  <div>
+                    <div class="dex-index-tag">Tab ${cardLetter} · Card #${String(idx + 1).padStart(2, '0')}</div>
+                    <h3 class="dex-name">${esc(r.name)}</h3>
+                  </div>
                   <span class="dex-count">${r.beans.length} ${r.beans.length === 1 ? 'bag' : 'bags'}</span>
                 </div>
+                ${(r.tags && r.tags.length) ? `<div class="dex-tag-row">${r.tags.slice(0, 3).map(t => `<span class="dex-tag-pill">${esc(t)}</span>`).join('')}</div>` : ''}
                 <div class="dex-summary" style="margin-top:10px;">
                   <div><strong>Avg Rating:</strong> ${r.avgRating ? r.avgRating + ' ★' : 'Not rated yet'}</div>
-                  <div style="margin-top:3px;"><strong>Highlight Bean:</strong> ${r.highlightBean ? `${esc(r.highlightBean.name)}${r.highlightBean.rating ? ` (${Number(r.highlightBean.rating).toFixed(1)}★)` : ''}` : '—'}</div>
+                  <div style="margin-top:3px;"><strong>Highlight:</strong> ${r.highlightBean ? `${esc(r.highlightBean.name)}${r.highlightBean.rating ? ` (${Number(r.highlightBean.rating).toFixed(1)}★)` : ''}` : '—'}</div>
                 </div>
+                ${r.notes ? `<div class="dex-notes-preview">“${esc(r.notes)}”</div>` : ''}
               </div>
               <div class="dex-foot">
-                <span>${r.website ? 'Website saved' : 'No website yet'}</span>
-                <span>Open →</span>
+                <span>${r.website ? 'Website on file' : 'No website yet'}</span>
+                <span>Flip Card →</span>
               </div>
             </article>
-          `).join('') : `<div class="empty full">No roasters match "${esc(dexSearchQuery)}".</div>`}
+          `;
+          }).join('') : `<div class="empty full">No roaster cards match this filter.</div>`}
         </section>
       `;
     }
-
-    function toggleStatsView() {
-      switchMainView(activeMainView === 'stats' ? 'cellar' : 'stats');
-    }
-
-    function toggleDexView() {
-      if (activeMainView === 'dex') {
-        switchMainView('cellar');
-      } else {
-        selectedRoasterName = '';
-        switchMainView('dex');
-      }
-    }
-
-    function openRoasterPage(roasterName) {
-      selectedRoasterName = roasterName;
-      dexBeanFilter = 'all';
-      dexBeanSearch = '';
-      switchMainView('dex');
-    }
-
 
     function toggleStatsView() {
       switchMainView(activeMainView === 'stats' ? 'cellar' : 'stats');
@@ -2508,7 +2838,7 @@
         <div class="stats-page-header">
           <div>
             <h2>Cellar Stats &amp; Insights</h2>
-            <small style="color:var(--muted)">Build v21 · All-time averages, spending, badges, leaderboards &amp; records across ${beans.length} bags</small>
+            <small style="color:var(--muted)">Build v24 · All-time averages, spending, badges, leaderboards &amp; records across ${beans.length} bags</small>
           </div>
           <div style="display:flex;flex-wrap:wrap;gap:8px;">
             <button type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Extracted Story</button>
