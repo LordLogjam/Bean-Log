@@ -362,6 +362,71 @@
         background: rgba(246, 241, 234, 0.94);
       }
     }
+    body.theme-light .notes {
+      color: #2c2119;
+      background: #efe7dc;
+      border: 1px solid #dfd3c3;
+    }
+    body.theme-light .flavour-citrus {
+      background: rgba(196, 134, 8, 0.16);
+      border-color: rgba(168, 110, 4, 0.42);
+      color: #7d4e00;
+    }
+    body.theme-light .flavour-berry {
+      background: rgba(190, 38, 86, 0.14);
+      border-color: rgba(175, 32, 78, 0.38);
+      color: #8f163e;
+    }
+    body.theme-light .flavour-stone {
+      background: rgba(196, 86, 26, 0.15);
+      border-color: rgba(180, 74, 18, 0.38);
+      color: #8c3709;
+    }
+    body.theme-light .flavour-floral {
+      background: rgba(124, 68, 196, 0.14);
+      border-color: rgba(112, 56, 184, 0.38);
+      color: #552396;
+    }
+    body.theme-light .flavour-sweet {
+      background: rgba(145, 84, 34, 0.15);
+      border-color: rgba(132, 74, 26, 0.4);
+      color: #69360e;
+    }
+    body.theme-light .flavour-spice {
+      background: rgba(34, 128, 84, 0.15);
+      border-color: rgba(28, 114, 74, 0.38);
+      color: #165c3b;
+    }
+    body.theme-light .flavour-default {
+      background: #ebe2d5;
+      border-color: #d2c3af;
+      color: #3a2d23;
+    }
+    body.theme-light .rest-stage-wait { color: #8c5a00; }
+    body.theme-light .rest-stage-peak { color: #1a6b42; }
+    body.theme-light .rest-stage-past { color: #8f3f14; }
+    body.theme-light .dex-tab-strip {
+      background: #efe7dc;
+    }
+    body.theme-light .dex-card {
+      background: linear-gradient(180deg, #fffdf9 0%, #f9f3eb 100%) !important;
+      border-color: #d8cbb9 !important;
+      box-shadow: 0 5px 0 #dfd3c3, 0 10px 20px rgba(33, 24, 18, 0.08);
+    }
+    body.theme-light .dex-summary {
+      background: repeating-linear-gradient(
+        to bottom,
+        rgba(33, 24, 18, 0.04) 0px,
+        rgba(33, 24, 18, 0.04) 1px,
+        transparent 1px,
+        transparent 22px
+      ), #f5ede2 !important;
+      border-color: #dfd3c3 !important;
+    }
+    body.theme-light .dex-detail-banner {
+      background: linear-gradient(180deg, #fffdf9 0%, #f7f0e6 100%) !important;
+      box-shadow: 0 5px 0 #dfd3c3, 0 10px 20px rgba(33, 24, 18, 0.08);
+    }
     .prefs-card {
       background: var(--surface);
       border: 1px solid var(--border);
@@ -1551,7 +1616,7 @@
         <div class="data-menu-wrap">
           <button type="button" id="dataMenuBtn" onclick="toggleDataMenu(event)"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Settings ▾</button>
           <div class="data-dropdown" id="dataDropdown">
-            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v20 · PREFERENCES</div>
+            <div style="padding:6px 11px 8px;border-bottom:1px solid var(--border);margin-bottom:4px;font-size:0.74rem;color:var(--muted);font-weight:700;letter-spacing:0.04em;">BUILD v21 · LIGHT MODE & STATS</div>
             <button type="button" onclick="closeDataMenu(); switchMainView('prefs')"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg> Preferences</button>
             <button type="button" onclick="closeDataMenu(); exportData()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 15V4"/><path d="M7.5 8.5L12 4l4.5 4.5"/><path d="M4 19h16"/></svg> Export JSON Backup</button>
             <button type="button" onclick="closeDataMenu(); document.getElementById('importFile').click()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v11"/><path d="M7.5 11l4.5 4.5L16.5 11"/><path d="M4 19h16"/></svg> Import JSON Backup</button>
@@ -2202,7 +2267,7 @@
         <div class="dex-header">
           <div>
             <h2>Preferences</h2>
-            <small style="color:var(--muted)">Build v20 · Brew dose, appearance &amp; cellar defaults</small>
+            <small style="color:var(--muted)">Build v21 · Brew dose, appearance &amp; cellar defaults</small>
           </div>
           <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
         </div>
@@ -2494,11 +2559,7 @@
             <h2>Roasterdex</h2>
             <small style="color:var(--muted)">${directory.length} index cards · Tap a card for website &amp; filtered beans</small>
           </div>
-          <div style="display:flex;flex-wrap:wrap;gap:8px;">
-            <button type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Extracted Story</button>
-            <button type="button" class="primary" onclick="openShareCardModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg> Extracted Summary Card</button>
-            <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
-          </div>
+          <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
         </div>
 
         <div class="dex-tab-strip" role="navigation" aria-label="Rolodex index tabs">
@@ -2681,9 +2742,13 @@
         <div class="stats-page-header">
           <div>
             <h2>Cellar Stats &amp; Insights</h2>
-            <small style="color:var(--muted)">Build v19 · All-time averages, spending, badges, leaderboards &amp; records across ${beans.length} bags</small>
+            <small style="color:var(--muted)">Build v21 · All-time averages, spending, badges, leaderboards &amp; records across ${beans.length} bags</small>
           </div>
-          <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+          <div style="display:flex;flex-wrap:wrap;gap:8px;">
+            <button type="button" onclick="openWrapped()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l1.7 4.8L18.5 9.5l-4.8 1.7L12 16l-1.7-4.8L5.5 9.5l4.8-1.7L12 3z"/></svg> Extracted Story</button>
+            <button type="button" class="primary" onclick="openShareCardModal()"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="8.5" cy="9" r="1.5"/><path d="M21 15l-5-5L5 20"/></svg> Extracted Summary Card</button>
+            <button type="button" onclick="switchMainView('cellar')">← Back to Cellar</button>
+          </div>
         </div>
 
         <div class="stats-section-title">Totals &amp; Averages</div>
