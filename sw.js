@@ -1,7 +1,14 @@
-const CACHE_NAME = 'bean-log-pwa-v24';
+const CACHE_NAME = 'bean-log-pwa-v25';
 const ASSETS = [
   './',
   './index.html',
+  './styles.css',
+  './storage.js',
+  './cellar.js',
+  './roasterdex.js',
+  './stats.js',
+  './extracted.js',
+  './app.js',
   './manifest.json',
   './icon-192.png',
   './icon-512.png',
