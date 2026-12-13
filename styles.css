@@ -1623,3 +1623,84 @@ textarea { min-height: 68px; resize: vertical; }
   border: 1px dashed var(--border);
   border-radius: var(--radius);
 }
+
+
+/* Light Mode Overrides for Extracted Story Overlay */
+body.theme-light .wrapped-backdrop {
+  background: var(--bg);
+}
+body.theme-light .wrapped-modal {
+  background: radial-gradient(circle at top right, #efe2d1 0%, #f6f1ea 72%);
+}
+body.theme-light .progress-seg {
+  background: rgba(33, 24, 18, 0.16);
+}
+body.theme-light .theme-amber {
+  background: radial-gradient(circle at 90% 10%, rgba(217, 130, 59, 0.24), rgba(255, 253, 249, 0.97) 70%);
+  border: 1px solid rgba(196, 104, 34, 0.45);
+}
+body.theme-light .theme-emerald {
+  background: radial-gradient(circle at 90% 10%, rgba(45, 138, 91, 0.22), rgba(255, 253, 249, 0.97) 70%);
+  border: 1px solid rgba(45, 138, 91, 0.42);
+}
+body.theme-light .theme-berry {
+  background: radial-gradient(circle at 90% 10%, rgba(190, 38, 86, 0.2), rgba(255, 253, 249, 0.97) 70%);
+  border: 1px solid rgba(190, 38, 86, 0.4);
+}
+body.theme-light .theme-violet {
+  background: radial-gradient(circle at 90% 10%, rgba(124, 68, 196, 0.2), rgba(255, 253, 249, 0.97) 70%);
+  border: 1px solid rgba(124, 68, 196, 0.4);
+}
+body.theme-light .theme-gold {
+  background: radial-gradient(circle at 90% 10%, rgba(201, 138, 18, 0.24), rgba(255, 253, 249, 0.97) 70%);
+  border: 1px solid rgba(201, 138, 18, 0.45);
+}
+body.theme-light .theme-persona {
+  background: radial-gradient(circle at 85% 15%, rgba(217, 110, 52, 0.25), rgba(255, 253, 249, 0.97) 72%);
+  border: 1px solid rgba(196, 104, 34, 0.48);
+}
+body.theme-light .theme-emerald .story-kicker { color: #1d6f46; }
+body.theme-light .theme-berry .story-kicker { color: #9c1b44; }
+body.theme-light .theme-violet .story-kicker { color: #5b289e; }
+body.theme-light .theme-gold .story-kicker { color: #8c5c00; }
+body.theme-light .theme-persona .story-kicker { color: #9c4714; }
+body.theme-light .story-sub {
+  color: #4f4035;
+}
+body.theme-light .wrapped-reel-card {
+  background: rgba(33, 24, 18, 0.05);
+  border-color: var(--border);
+}
+body.theme-light .wrapped-reel-card span {
+  color: var(--text);
+}
+body.theme-light .rank-item {
+  background: rgba(33, 24, 18, 0.045);
+  border-color: var(--border);
+}
+body.theme-light .rank-badge {
+  background: rgba(33, 24, 18, 0.09);
+  color: var(--text);
+}
+body.theme-light .rank-bar-bg {
+  background: rgba(33, 24, 18, 0.1);
+}
+body.theme-light .podium-row {
+  background: rgba(33, 24, 18, 0.045);
+  border-color: var(--border);
+}
+body.theme-light .podium-row.first {
+  background: rgba(201, 138, 18, 0.14);
+  border-color: rgba(201, 138, 18, 0.5);
+}
+body.theme-light .persona-stat {
+  background: rgba(33, 24, 18, 0.05);
+  border-color: var(--border);
+  color: var(--text);
+}
+body.theme-light .story-nav {
+  border-top-color: var(--border);
+}
+body.theme-light .sum-box {
+  background: var(--surface);
+}
